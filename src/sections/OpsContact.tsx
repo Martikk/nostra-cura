@@ -69,6 +69,7 @@ export default function OpsContact() {
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [failure, setFailure] = useState("");
   const [extras, setExtras] = useState(false);
+  const [received, setReceived] = useState(false);
   const done = useRef<HTMLHeadingElement>(null);
   const {
     register,
@@ -133,6 +134,12 @@ export default function OpsContact() {
     }).toString();
     try {
       await submitContact(body);
+      // The button confirms receipt before the confirmation replaces the form.
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setReceived(true);
+        await new Promise(resolve => setTimeout(resolve, 650));
+        setReceived(false);
+      }
       reset(blank);
       setExtras(false);
       setSentTo(data.name.trim().split(/\s+/)[0] ?? "");
@@ -251,8 +258,10 @@ export default function OpsContact() {
             {failure && <p className="oc-alert" role="alert">{failure}</p>}
 
             <button type="submit" className="oc-submit" disabled={isSubmitting}>
-              <span>{isSubmitting ? "Sending your request…" : text.button}</span>
-              {isSubmitting ? <span className="oc-spinner" aria-hidden="true" /> : <Arrow />}
+              <span>{received ? "Request received" : isSubmitting ? "Sending your request…" : text.button}</span>
+              {received
+                ? <svg className="oc-tick" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6" pathLength={1} /></svg>
+                : isSubmitting ? <span className="oc-spinner" aria-hidden="true" /> : <Arrow />}
             </button>
 
             <p className="oc-note">We use your details only to reply to your enquiry. <a href="/privacy/?from=operations">Privacy Policy</a></p>

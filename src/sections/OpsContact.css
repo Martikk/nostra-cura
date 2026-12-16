@@ -6,7 +6,7 @@
   --oc-gold: #e6ba43;
   --oc-gold-warm: #f1c95c;
   --oc-error: #ffb0a6;
-  --oc-ease: cubic-bezier(.23, 1, .32, 1);
+  --oc-ease: var(--ease-out);
   position: relative; box-sizing: border-box; min-height: 100svh; display: grid; align-items: center;
   padding: calc(var(--nav-h, 72px) + clamp(20px, 5vw, 72px)) clamp(12px, 4vw, 48px) clamp(28px, 6vw, 88px);
   background: #081b29 url("/images/operations/contact.webp") center / cover no-repeat;
@@ -52,9 +52,9 @@
 }
 .oc select.oc-control option { color: #10212d; background: #fff; }
 .oc .oc-control::placeholder { color: #9db0be; opacity: 1; font: inherit; }
-.oc .oc-control:focus, .oc .oc-control:focus-visible { border-color: var(--oc-gold); background-color: var(--oc-field-on); box-shadow: 0 0 0 3px rgba(230, 186, 67, .28); }
+.oc .oc-control:focus, .oc .oc-control:focus-visible { border-color: var(--oc-gold); background-color: var(--oc-field-on); box-shadow: 0 0 0 1px var(--oc-gold); }
 .oc .oc-control[aria-invalid="true"] { border-color: var(--oc-error); }
-.oc .oc-control[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(255, 176, 166, .3); }
+.oc .oc-control[aria-invalid="true"]:focus { box-shadow: 0 0 0 1px var(--oc-error); }
 .oc .oc-error { margin-top: 7px; font: 500 14px/1.4 var(--o-sans); color: var(--oc-error); }
 @media (hover: hover) and (pointer: fine) {
   .oc .oc-control:hover:not(:focus) { border-color: rgba(255, 255, 255, .34); background-color: var(--oc-field); }
@@ -92,7 +92,8 @@
 /* Confirmation */
 .oc-done { align-self: center; text-align: center; padding: 24px 0; }
 .oc-check { color: var(--oc-gold); }
-.oc-check path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.oc-check path, .oc-tick path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.oc-tick { flex: none; }
 .oc .oc-done h3 { margin-top: 22px; font: 600 clamp(28px, 2.8vw, 38px)/1.12 var(--o-serif); letter-spacing: -.012em; color: #fff; outline-offset: 6px; }
 .oc .oc-done > p { margin: 14px auto 0; max-width: 32ch; font: 400 17px/1.55 var(--o-sans); color: rgba(255, 255, 255, .86); }
 .oc .oc-done > .oc-note { font-size: 14px; color: #e9cd7e; }
@@ -105,7 +106,8 @@
   .oc-fade { animation: oc-fade .15s ease-out both; }
   .oc .oc-error, .oc .oc-alert { animation: oc-fade .15s ease-out both; }
   .oc-done { animation: oc-arrive .35s var(--oc-ease) both; }
-  .oc-check path { animation: oc-draw .35s cubic-bezier(.65, 0, .35, 1) .12s both; }
+  .oc-check path { animation: oc-draw .35s var(--ease-in-out) .12s both; }
+  .oc-tick path { animation: oc-draw .3s var(--ease-in-out) both; }
 }
 @keyframes oc-fade { from { opacity: 0; } }
 @keyframes oc-arrive { from { opacity: 0; transform: translateY(6px); } }

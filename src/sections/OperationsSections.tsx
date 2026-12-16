@@ -1,5 +1,5 @@
-import { useState } from "react";
-import type { KeyboardEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import "@fontsource-variable/source-serif-4";
 import "@fontsource-variable/manrope";
@@ -72,36 +72,61 @@ const services: { key: Service; short: string; title: string; accent: string; te
 /** All three services stay visible: a list beside one panel on wide screens, an accordion on phones. */
 export function OpsServices() {
   const [open, setOpen] = useState<number | null>(0);
+  // Keyboard changes are immediate; pointer changes are shown moving.
+  const [instant, setInstant] = useState(false);
+  const anchor = useRef(0);
   const wide = () => window.matchMedia("(min-width: 861px)").matches;
-  const choose = (i: number) => setOpen(prev => (prev === i && !wide() ? null : i));
+  useEffect(() => () => cancelAnimationFrame(anchor.current), []);
+
+  /** While sections above it close, keep the heading the visitor tapped where they tapped it. */
+  const holdInPlace = (tab: HTMLElement) => {
+    cancelAnimationFrame(anchor.current);
+    const top = tab.getBoundingClientRect().top;
+    const started = performance.now();
+    const follow = (now: number) => {
+      const drift = tab.getBoundingClientRect().top - top;
+      if (Math.abs(drift) >= 1) window.scrollTo({ top: window.scrollY + drift, behavior: "instant" });
+      if (now - started < 320) anchor.current = requestAnimationFrame(follow);
+    };
+    anchor.current = requestAnimationFrame(follow);
+  };
+
+  const choose = (i: number) => (e: MouseEvent<HTMLButtonElement>) => {
+    setInstant(e.detail === 0);
+    if (wide()) { setOpen(i); return; }
+    if (open !== null && open < i) holdInPlace(e.currentTarget);
+    setOpen(open === i ? null : i);
+  };
   const onKey = (i: number) => (e: KeyboardEvent<HTMLButtonElement>) => {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     e.preventDefault();
     const next = (i + (e.key === "ArrowDown" ? 1 : services.length - 1)) % services.length;
     document.getElementById(`osvc-tab-${next}`)?.focus();
-    if (wide()) setOpen(next);
+    if (wide()) { setInstant(true); setOpen(next); }
   };
   return (
     <section id="services" className="o-section o-services" aria-labelledby="osvc-heading">
       <div className="o-wrap">
         <h2 id="osvc-heading">Our services</h2>
         <p className="o-lede">Practical support for your construction business.</p>
-        <div className="o-svc">
+        <div className="o-svc" data-instant={instant}>
           {services.map((service, i) => (
             <div className="o-svc__item" key={service.key}>
               <h3 className="o-svc__heading">
                 <button id={`osvc-tab-${i}`} type="button" className="o-svc__tab" aria-expanded={open === i} aria-controls={`osvc-panel-${i}`}
-                  onClick={() => choose(i)} onKeyDown={onKey(i)}>
+                  onClick={choose(i)} onKeyDown={onKey(i)}>
                   <span>{service.short}</span>
                   <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
                 </button>
               </h3>
-              <div id={`osvc-panel-${i}`} className="o-svc__panel" role="region" aria-labelledby={`osvc-tab-${i}`} hidden={open !== i}>
-                <p className="o-svc__title">{service.title}</p>
-                <p className="o-svc__accent">{service.accent}</p>
-                <p>{service.text}</p>
-                <ul>{service.tasks.map(task => <li key={task}>{task}</li>)}</ul>
-                <ContactLink className="o-btn o-btn--navy" intent={{ topic: "proposal", service: service.key }}>Request a proposal<Arrow /></ContactLink>
+              <div id={`osvc-panel-${i}`} className="o-svc__panel" role="region" aria-labelledby={`osvc-tab-${i}`} data-open={open === i}>
+                <div className="o-svc__body">
+                  <p className="o-svc__title">{service.title}</p>
+                  <p className="o-svc__accent">{service.accent}</p>
+                  <p>{service.text}</p>
+                  <ul>{service.tasks.map(task => <li key={task}>{task}</li>)}</ul>
+                  <ContactLink className="o-btn o-btn--navy" intent={{ topic: "proposal", service: service.key }}>Request a proposal<Arrow /></ContactLink>
+                </div>
               </div>
             </div>
           ))}
@@ -137,11 +162,26 @@ const steps = [
 ];
 
 export function OpsApproach() {
+  // The line joining the three steps is drawn once, when the steps are first seen.
+  const list = useRef<HTMLOListElement>(null);
+  const [line, setLine] = useState<"shown" | "waiting" | "drawn">("shown");
+  useEffect(() => {
+    const el = list.current;
+    if (!el || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setLine("waiting");
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setLine("drawn");
+      io.disconnect();
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
     <section className="o-section o-approach" aria-labelledby="oapproach-heading">
       <div className="o-wrap">
         <h2 id="oapproach-heading">Our approach</h2>
-        <ol className="o-steps">
+        <ol className="o-steps" ref={list} data-line={line}>
           {steps.map((step, i) => (
             <li key={step.title}>
               <span className="o-steps__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>

@@ -3,7 +3,6 @@
   --navy: #081b29;
   --gold: #d7ad38;
   --focus-gold: #f0c65b;
-  --ease-out: cubic-bezier(.23, 1, .32, 1);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   min-height: 100vh;
@@ -23,10 +22,16 @@
 .entrance__choices {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  position: relative;
   gap: 1px;                       /* the seam */
-  background: var(--gold);
+  background: var(--navy);
   min-height: 0;
 }
+/* The gold seam between the two ways in. */
+.entrance__choices::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: calc(50% - .5px); width: 1px; background: var(--gold); transform-origin: center top; pointer-events: none; }
+/* Warm light on the photograph of the panel being pointed at. */
+.entrance__panel::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none;
+  background: radial-gradient(58% 46% at 60% 36%, rgba(255, 233, 184, .17), rgba(255, 233, 184, 0) 72%); transition: opacity 240ms ease; }
 
 .entrance__panel {
   position: relative;
@@ -91,13 +96,19 @@
   .entrance__image, .entrance__arrow { transition: transform 200ms ease; }
   .entrance__panel:hover .entrance__image { transform: scale(1.025); }
   .entrance__panel:hover .entrance__arrow { transform: translateX(15%); }
+  .entrance__panel:hover::after { opacity: 1; }
 }
 
 /* Entrance refinement: labels and links never wait for motion; only the photographs settle. */
 @media (prefers-reduced-motion: no-preference) {
-  .entrance__image { animation: entrance-settle 900ms var(--ease-out) both; }
+  .entrance__image { animation: entrance-settle var(--motion-cinematic) var(--ease-out) both; }
+  .entrance__brand img { animation: entrance-fade 500ms ease-out both; }
+  .entrance__choices::after { animation: entrance-seam var(--motion-draw) var(--ease-in-out) 150ms both; }
+  .entrance__arrow { animation: entrance-fade 400ms ease-out 650ms both; }
 }
-@keyframes entrance-settle { from { scale: 1.06; } }
+@keyframes entrance-settle { from { scale: 1.04; } }
+@keyframes entrance-fade { from { opacity: 0; } }
+@keyframes entrance-seam { from { transform: scaleY(0); } }
 
 /* Phones: People above Operations, both reachable without scrolling on a typical screen. */
 @media (max-width: 720px) {
@@ -108,13 +119,19 @@
   .entrance__image--people { object-position: 50% 62%; }
   .entrance__image--operations { object-position: 58% 34%; }
   .entrance__arrow { margin-bottom: 4px; }
+  .entrance__choices::after { top: calc(50% - .5px); bottom: auto; left: 0; right: 0; width: auto; height: 1px; transform-origin: left center; }
+  @media (prefers-reduced-motion: no-preference) { .entrance__choices::after { animation-name: entrance-seam-across; } }
 }
+@keyframes entrance-seam-across { from { transform: scaleX(0); } }
 
 /* Chosen photograph grows into the division hero; everything else cross-fades. */
-::view-transition-group(division-stage) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+::view-transition-group(division-stage) { animation-duration: 560ms; animation-timing-function: var(--ease-in-out); z-index: 1; }
 ::view-transition-old(division-stage), ::view-transition-new(division-stage) { height: 100%; width: 100%; object-fit: cover; }
-::view-transition-old(root) { animation: 180ms ease both vt-fade-out; }
-::view-transition-new(root) { animation: 260ms ease 60ms both vt-fade-in; }
+/* The photograph opens to the full screen first; the page behind it changes underneath. */
+::view-transition-old(division-stage) { animation: 320ms ease 240ms both vt-fade-out; }
+::view-transition-new(division-stage) { animation: 320ms ease 240ms both vt-fade-in; }
+::view-transition-old(root) { animation: 300ms ease both vt-fade-out; }
+::view-transition-new(root) { animation: 300ms ease 260ms both vt-fade-in; }
 @keyframes vt-fade-out { to { opacity: 0; } }
 @keyframes vt-fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
@@ -125,5 +142,5 @@
 /* Pointing at one way in lets the other step back. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .entrance__panel { transition: opacity .2s ease-out; }
-  .entrance__choices:has(.entrance__panel:hover) .entrance__panel:not(:hover) { opacity: .62; }
+  .entrance__choices:has(.entrance__panel:hover) .entrance__panel:not(:hover) { opacity: .84; }
 }

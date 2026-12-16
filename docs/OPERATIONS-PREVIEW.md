@@ -97,3 +97,21 @@ Built from the V2 design and motion review; V2 stays on `codex/operations-v2`.
 
 Draft copy awaiting Liam's approval in V3: the three contact headings and their lead lines,
 field labels and error messages, the confirmation text.
+
+## Operations V4 (branch `codex/operations-v4`)
+
+Motion pass over V3; the visual design is unchanged. V3 stays on `codex/operations-v3`.
+
+- Motion tokens live in `src/index.css` (`--ease-out`, `--ease-in-out`, `--motion-*`).
+- Services accordion (phones): sections open and close together over 250 ms, and the
+  heading that was tapped is held in place while sections above it close
+  (`holdInPlace` in `OperationsSections.tsx`). Keyboard changes are immediate.
+- Entrance: logo fades in, the gold seam is drawn once, arrows follow; pointing at one
+  panel dims the other to 84% and warms the photograph.
+- Entrance to hero: the chosen photograph opens to full screen through a View Transition
+  (shared name `division-stage`); browsers without it change page immediately.
+- Hero line settles to half strength after it is drawn.
+- Our approach: one gold line joins the three steps when they are first seen
+  (horizontal on wide screens, vertical on phones). Text never waits for it.
+- Contact: the send button reads "Request received" before the confirmation appears;
+  field focus is a crisp gold border without a glow.
