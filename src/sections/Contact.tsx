@@ -67,7 +67,7 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
   };
 
   return (
-    <section className="contact" id="contact">
+    <section className={"contact contact--" + division} id="contact">
       {/* <h2 className="contact__title">Get in touch</h2> */}
 
       <div className="contactcard">

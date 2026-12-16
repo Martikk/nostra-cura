@@ -7,13 +7,13 @@ try {
   const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
   const cloud = 'https://res.cloudinary.com/dzytbkc5l/image/upload/';
   const peopleHero = 'v1766885184/liam/hero_2_m5kicm.png';
-  const operationsHero = '/images/operations/structure-preview.webp';
+  const operationsLanding = '/images/operations/landing.webp';
   const preload = (href, extra = '') => `<link rel="preload" as="image" href="${href}"${extra} fetchpriority="high">`;
   // Each route preloads only the photograph it paints first.
   const preloads = {
-    '/': preload(`${cloud}f_auto,q_auto,w_700/${peopleHero}`, ' media="(max-width:720px)"') + preload(`${cloud}f_auto,q_auto,w_1200/${peopleHero}`, ' media="(min-width:721px)"') + preload(operationsHero),
+    '/': preload(`${cloud}f_auto,q_auto,w_700/${peopleHero}`, ' media="(max-width:720px)"') + preload(`${cloud}f_auto,q_auto,w_1200/${peopleHero}`, ' media="(min-width:721px)"') + preload(operationsLanding),
     '/people': preload(`${cloud}f_auto,q_auto,w_900/${peopleHero}`, ' media="(max-width:700px)"') + preload(`${cloud}f_auto,q_auto,w_1600/${peopleHero}`, ' media="(min-width:701px)"'),
-    '/operations': preload(operationsHero),
+    '/operations': preload('/images/operations/hero-mobile.webp', ' media="(max-width:700px)"') + preload('/images/operations/hero.webp', ' media="(min-width:701px)"'),
   };
   for (const path of [...publicPaths, '/404']) {
     const meta = pageMetadata(path);

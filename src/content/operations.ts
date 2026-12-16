@@ -6,8 +6,14 @@ import type { CarouselSlide } from "../components/SectionCarousel";
  * awaiting Liam's approval. No client results, statistics or testimonials are stated.
  */
 export const operationsImages = {
-  structure: "/images/operations/structure-preview.webp",
-  towers: "/images/operations/towers-preview.webp",
+  landing: "/images/operations/landing.webp",
+  hero: "/images/operations/hero.webp",
+  heroMobile: "/images/operations/hero-mobile.webp",
+  about: "/images/operations/about.webp",
+  services: "/images/operations/services.webp",
+  team: "/images/operations/team.webp",
+  work: "/images/operations/work.webp",
+  contact: "/images/operations/contact.webp",
 };
 
 export const operationsAbout: CarouselSlide[] = [

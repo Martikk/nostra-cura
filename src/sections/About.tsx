@@ -20,6 +20,6 @@ const slides: CarouselSlide[] = [
   }
 ];
 export default function About({ division = "people" }: { division?: DivisionKey }) {
- if (division === "operations") return <SectionCarousel id="about" title="ABOUT US" background={operationsImages.towers} slides={operationsAbout} />;
+ if (division === "operations") return <SectionCarousel id="about" title="ABOUT US" background={operationsImages.about} slides={operationsAbout} />;
  return <SectionCarousel id="about" title="ABOUT US" background="https://res.cloudinary.com/dzytbkc5l/image/upload/v1760976788/liam/2nd_dag9lb.png" slides={slides} />;
 }

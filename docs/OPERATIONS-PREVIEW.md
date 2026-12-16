@@ -47,9 +47,9 @@ Content awaiting Liam's approval:
 
 Assets:
 
-- `public/images/operations/structure-preview.webp` and `towers-preview.webp` are 612 px
-  composition previews taken from the brief. They are not licensed for release. Replace
-  them with licensed, high-resolution photographs (separate desktop and mobile crops).
+- `public/images/operations/` holds the eight photographs supplied for the preview
+  (landing, hero, hero-mobile, about, services, team, work, contact; 1672 px wide).
+  Confirm the usage rights for each before launch.
 - The brief's other two references carry stock watermarks and were not used.
 - Marked drawings or a scheduling desk for Services, as the brief asks, still need sourcing.
 - Open Graph image is still the logo for every route.

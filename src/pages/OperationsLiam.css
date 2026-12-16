@@ -4,7 +4,7 @@
   padding: calc(var(--nav-h, 72px) + clamp(32px, 7vh, 88px)) clamp(20px, 5vw, 72px) clamp(48px, 8vh, 96px);
   background:
     linear-gradient(180deg, rgba(8,27,41,.94), rgba(8,27,41,.985)),
-    url("/images/operations/structure-preview.webp") center / cover no-repeat;
+    url("/images/operations/hero.webp") center / cover no-repeat;
   color: #f5f5f2;
   display: flex;
   align-items: center;

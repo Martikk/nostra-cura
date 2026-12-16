@@ -412,3 +412,5 @@ textarea:not(:placeholder-shown) {
 }
 .contactcard__form select:focus-visible { outline: none; border-color: rgba(255,255,255,.70); box-shadow: 0 0 0 3px rgba(255,255,255,.14); }
 .contactcard__form select option { color: #111; }
+
+.contact--operations { background: url("/images/operations/contact.webp") center/cover no-repeat; }

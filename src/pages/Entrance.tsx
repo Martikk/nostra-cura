@@ -62,8 +62,8 @@ export default function Entrance() {
         <Link className="entrance__panel" to={divisions.operations.base} onClick={enter("operations")}>
           <img
             className="entrance__image entrance__image--operations"
-            src={operationsImages.structure}
-            alt="" width={612} height={408} fetchPriority="high" decoding="async"
+            src={operationsImages.landing}
+            alt="" width={1122} height={1402} fetchPriority="high" decoding="async"
           />
           <span className="entrance__label">Operations <br />Consulting</span>
           <Arrow />
