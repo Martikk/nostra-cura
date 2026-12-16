@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { Toaster, toast } from "react-hot-toast";
 import { divisions } from "../divisions";
 import type { DivisionKey } from "../divisions";
+import { getIntent } from "../lib/intent";
 import "./Contact.css";
 
 const staging = import.meta.env.VITE_STAGING === "true";
@@ -18,6 +19,14 @@ type FormData = {
   message: string;
   company?: string;
   topic?: string;
+  service?: string;
+};
+
+const serviceNames: Record<string, string> = { "project-management": "Project Management", estimating: "Estimating", operations: "Operations" };
+const headings: Record<string, { title: string; text: string; button: string }> = {
+  consultation: { title: "Request a Consultation", text: "Tell us about your company and what you need support with. We will reply to arrange a first conversation.", button: "Request a Consultation" },
+  proposal: { title: "Request a Proposal", text: "Send us the scope, drawings or dates you are working with. We will reply with how we can support it.", button: "Request a Proposal" },
+  question: { title: "Ask a Question", text: "Ask us anything about how we work with construction businesses. We will reply as soon as possible.", button: "Send Question" },
 };
 
 export default function Contact({ division = "people" }: { division?: DivisionKey }) {
@@ -28,6 +37,7 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
     handleSubmit,
     reset,
     setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<FormData>();
 
@@ -35,10 +45,20 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
   // The call-to-action routes above the form preselect what the visitor asked for.
   useEffect(() => {
     if (!operations) return;
-    const onTopic = (event: Event) => setValue("topic", (event as CustomEvent<string>).detail);
-    window.addEventListener("nccg:topic", onTopic);
-    return () => window.removeEventListener("nccg:topic", onTopic);
+    const apply = () => {
+      const intent = getIntent();
+      if (!intent) return;
+      setSent(false);
+      setValue("topic", intent.topic);
+      setValue("service", intent.service ?? "unsure");
+    };
+    apply();
+    window.addEventListener("nccg:intent", apply);
+    return () => window.removeEventListener("nccg:intent", apply);
   }, [operations, setValue]);
+  const topic = watch("topic") || "consultation";
+  const service = watch("service") || "unsure";
+  const heading = headings[topic] ?? headings.consultation;
 
   // helper: url-encode
   const encode = (data: Record<string, string>) =>
@@ -73,9 +93,9 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
       <div className="contactcard">
         <div className="contactcard__info">
           <p className="contactcard__division">{divisions[division].name}</p>
-          <h2>{operations ? "Book a Consultation" : "Start a Conversation"}</h2>
+          <h2>{operations ? heading.title : "Start a Conversation"}{operations && topic === "proposal" && serviceNames[service] && <span className="contactcard__service">{serviceNames[service]}</span>}</h2>
           <p>{operations
-            ? "Tell us about your company and what you need support with. We will reply to arrange a first conversation."
+            ? heading.text
             : "Whether you have a question, an idea, or would like to learn more about our services, we would be happy to hear from you."}</p>
 
           <div className="contactcard__email-row">
@@ -104,6 +124,28 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
           {/* скрытое поле form-name для Netlify */}
           <input type="hidden" name="form-name" value={formName} />
 
+          {operations && (
+            <label>
+              How can we help?
+              <select {...register("topic")} defaultValue="consultation">
+                <option value="consultation">Request a consultation</option>
+                <option value="proposal">Request a proposal</option>
+                <option value="question">Ask a question</option>
+              </select>
+            </label>
+          )}
+          {operations && topic === "proposal" && (
+            <label>
+              Which service?
+              <select {...register("service")} defaultValue="unsure">
+                <option value="project-management">Project Management Support</option>
+                <option value="estimating">Estimating Support</option>
+                <option value="operations">Operations Support</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </label>
+          )}
+
           <label>
             Name
             <input
@@ -115,7 +157,7 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
 
           {operations && (
             <label>
-              Company
+              <span>Company <span className="contactcard__optional">(optional)</span></span>
               <input {...register("company", { maxLength: { value: 160, message: "Company name is too long" } })}
                 autoComplete="organization" enterKeyHint="next" placeholder="Your company" />
               {errors.company && <span className="error">{errors.company.message}</span>}
@@ -123,7 +165,7 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
           )}
 
           <label>
-            Phone
+            <span>Phone{operations && <span className="contactcard__optional"> (optional)</span>}</span>
             <input
               {...register("phone", {
 
@@ -155,17 +197,6 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
             {errors.email && <span className="error">{errors.email.message}</span>}
           </label>
 
-          {operations && (
-            <label>
-              How can we help?
-              <select {...register("topic")} defaultValue="consultation">
-                <option value="consultation">Book a consultation</option>
-                <option value="proposal">Request a proposal</option>
-                <option value="question">Ask a question</option>
-              </select>
-            </label>
-          )}
-
           <label>
             {operations ? "What do you need support with?" : "What would you like to discuss?"}
             <textarea
@@ -180,7 +211,7 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
 
 
           <button type="submit" className="btn btn--submit" disabled={isSubmitting}>
-            <FiSend aria-hidden="true" />{isSubmitting ? "Sending..." : operations ? "Request a Consultation" : "Send Message"}
+            <FiSend aria-hidden="true" />{isSubmitting ? "Sending..." : operations ? heading.button : "Send Message"}
           </button>
 
           <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <a href={`/privacy/?from=${division}`}>Privacy Policy</a>.</p>

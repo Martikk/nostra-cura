@@ -6,8 +6,7 @@ import About from "./sections/About";
 import Services from "./sections/Services";
 import Team from "./sections/Team";
 import YourStories from "./sections/YourStories";
-import OurWork from "./sections/OurWork";
-import OperationsCta from "./sections/OperationsCta";
+import { OpsHero, OpsServices, OpsAbout, OpsApproach, OpsTeam } from "./sections/OperationsSections";
 import Contact from "./sections/Contact";
 import Footer from "./components/layout/Footer";
 import LiamStory from "./pages/LiamStory";
@@ -20,15 +19,28 @@ import type { DivisionKey } from "./divisions";
 
 /** One scrolling page per division, built from the shared sections. */
 function DivisionHome({ division }: { division: DivisionKey }) {
+  // Operations has its own page rhythm: services first, then who we are and how we work.
+  if (division === "operations") return (
+    <div className="ops">
+      <main id="main-content">
+        <OpsHero />
+        <OpsServices />
+        <OpsAbout />
+        <OpsApproach />
+        <OpsTeam />
+        <Contact division="operations" />
+      </main>
+      <Footer social={false} />
+    </div>
+  );
   return (
     <>
-      {division === "operations" && <div className="ops-progress" aria-hidden="true" />}
       <main id="main-content">
         <Hero division={division} />
         <About division={division} />
         <Services division={division} />
         <Team division={division} />
-        {division === "people" ? <YourStories /> : <><OurWork /><OperationsCta /></>}
+        <YourStories />
         <Contact division={division} />
       </main>
       <Footer />

@@ -414,3 +414,6 @@ textarea:not(:placeholder-shown) {
 .contactcard__form select option { color: #111; }
 
 .contact--operations { background: url("/images/operations/contact.webp") center/cover no-repeat; }
+
+.contactcard__optional { font-weight: 400; opacity: .72; }
+.contactcard__service { display: block; margin-top: 6px; font-size: .58em; font-weight: 600; color: #d7ad38; letter-spacing: 0; }

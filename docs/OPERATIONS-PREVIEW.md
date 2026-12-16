@@ -59,3 +59,21 @@ Not yet done:
 - Usability check with five visitors, VoiceOver pass, real-device testing.
 - Lighthouse and Core Web Vitals field measurement on the preview URL.
 - Analytics events for service selection and division switch.
+
+## Operations V2 (branch `codex/operations-v2`)
+
+Built from the UX audit; V1 stays on `codex/operations-consulting` for comparison.
+
+- Page order: Hero, Services, About, Our approach, Team, Contact. Sections live in
+  `src/sections/OperationsSections.tsx` and `Operations.css`.
+- Type: Source Serif 4 (headings) and Manrope (text), self-hosted, Operations pages only.
+- Services: all three stay visible (list beside a panel; accordion under 861 px).
+- Contact intent: links call `setIntent` (`src/lib/intent.ts`); the form heading, request
+  type, service and button follow it. Company and phone are optional.
+- Our Work is hidden (section and navigation) until an approved engagement exists.
+- Footer social icons are hidden on Operations until real profile links exist.
+- Motion: photograph settles once, one gold line is drawn along the steel column
+  (coordinates are tied to `hero.webp`; redraw the path if the photograph changes).
+
+Draft copy awaiting Liam's approval in V2: hero sentence, service accents and task lists,
+About heading, the three "Our approach" steps, contact headings.

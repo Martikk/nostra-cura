@@ -14,3 +14,4 @@ scroll-padding-top: 72px;
 section[id] {
 scroll-margin-top: calc(var(--nav-h) + 20px);
 }
+section[tabindex="-1"]:focus { outline: none; }

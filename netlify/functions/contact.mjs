@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 const recipients = { 'contact-main': 'info@nccg.ca', 'contact-operations': 'info@nccg.ca', 'contact-liam': 'liam@nccg.ca' };
 const subjects = { 'contact-main': 'NCCG — New website enquiry', 'contact-operations': 'NCCG Operations — New website enquiry', 'contact-liam': 'NCCG — New enquiry for Liam' };
 const pages = { 'contact-main': 'https://nccg.ca/people/', 'contact-operations': 'https://nccg.ca/operations/', 'contact-liam': 'https://nccg.ca/liam/' };
-const topics = { consultation: 'Book a consultation', proposal: 'Request a proposal', question: 'Ask a question' };
+const topics = { consultation: 'Request a consultation', proposal: 'Request a proposal', question: 'Ask a question' };
+const services = { 'project-management': 'Project Management Support', estimating: 'Estimating Support', operations: 'Operations Support' };
 const allowedOrigins = new Set(['https://nccg.ca', 'https://www.nccg.ca']);
 const reply = (status, error) => Response.json(error ? { error } : { ok: true }, {
   status, headers: { 'Cache-Control': 'no-store' },
@@ -33,6 +34,7 @@ export function createContactHandler({ env = process.env, send = fetch } = {}) {
     const message = (data.get('message') || '').trim();
     const company = (data.get('company') || '').trim();
     const topic = topics[data.get('topic')] || '';
+    const service = data.get('topic') === 'proposal' ? services[data.get('service')] || '' : '';
     if (!name || name.length > 120 || /[\r\n]/.test(name) || !email || email.length > 254 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || !message || message.length > 5000 || phone.length > 40 || (phone && !/^[+\d\s().-]{7,40}$/.test(phone)) || company.length > 160 || /[\r\n]/.test(company)) {
       return reply(400, 'Please check your name, email, phone and message (up to 5,000 characters).');
     }
@@ -43,7 +45,7 @@ export function createContactHandler({ env = process.env, send = fetch } = {}) {
       to: [recipients[form]],
       reply_to: email,
       subject: subjects[form],
-      text: `Name: ${name}\n${company ? `Company: ${company}\n` : ''}Email: ${email}\nPhone: ${phone || 'Not provided'}\n${topic ? `Request: ${topic}\n` : ''}Page: ${pages[form]}\n\n${message}`,
+      text: `Name: ${name}\n${company ? `Company: ${company}\n` : ''}Email: ${email}\nPhone: ${phone || 'Not provided'}\n${topic ? `Request: ${topic}${service ? ` (${service})` : ''}\n` : ''}Page: ${pages[form]}\n\n${message}`,
     };
     // Identical retries within ten minutes share a provider idempotency key.
     const key = createHash('sha256').update(JSON.stringify(payload) + Math.floor(Date.now() / 600000)).digest('hex');

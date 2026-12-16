@@ -111,7 +111,9 @@ test('legacy People anchors resolve to /people/ before the entrance renders', as
 });
 
 test('operations page carries its own content and keeps People content out', () => {
- for (const text of ['BUSINESSES IN', 'Slow Down. See Clearly. Operate Better.', 'Project Management Support', 'Estimating Support', 'Operations Support', 'OUR WORK', 'id="work"']) assert.ok(operations.includes(text), text);
+ for (const text of ['Building better businesses in construction.', 'Slow Down. See Clearly. Operate Better.', 'Project Management Support', 'Estimating Support', 'Operations Support', 'Quantity takeoffs', 'Our approach']) assert.ok(operations.includes(text), text);
+ // Our Work stays hidden until an approved engagement can be shown.
+ assert.ok(!operations.includes('id="work"'));
  assert.ok(!operations.includes('id="stories"'));
  assert.ok(!home.includes('id="work"'));
  assert.ok(home.includes('LIVES IN') && home.includes('id="stories"'));

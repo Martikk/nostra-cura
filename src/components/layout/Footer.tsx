@@ -8,7 +8,8 @@ import {
 } from "react-icons/fa6";
 import "./Footer.css";
 
-export default function Footer() {
+/** `social={false}` hides the icon row until real profile links exist. */
+export default function Footer({ social = true }: { social?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -47,7 +48,7 @@ export default function Footer() {
         </a>
 
         {/* СОЦСЕТИ */}
-        <nav className="social" aria-label="Social links">
+        {social && <nav className="social" aria-label="Social links">
           <a
             className="social__link"
             href="https://facebook.com"
@@ -93,7 +94,7 @@ export default function Footer() {
           >
             <FaTiktok />
           </a>
-        </nav>
+        </nav>}
       </div>
       <nav className="footer__legal" aria-label="Legal"><a href="/privacy/">Privacy Policy</a></nav>
     </footer>

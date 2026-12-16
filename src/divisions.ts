@@ -39,10 +39,9 @@ export const divisions: Record<DivisionKey, Division> = {
     form: "contact-operations",
     sections: [
       { id: "home", label: "Home" },
-      { id: "about", label: "About" },
       { id: "services", label: "Services" },
+      { id: "about", label: "About" },
       { id: "team", label: "Team" },
-      { id: "work", label: "Work" },
       { id: "contact", label: "Contact" },
     ],
   },

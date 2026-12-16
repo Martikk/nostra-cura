@@ -7,6 +7,11 @@ export function scrollToSection(id: string) {
   // Sections reserve their own header space; Home must always return to zero.
   const top = id === "home" ? 0 : el.getBoundingClientRect().top + window.scrollY;
   window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  // Keyboard and screen-reader users continue from the section they asked for.
+  if (id !== "home") {
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  }
 }
 
 export function useHashScroll() {
