@@ -1,7 +1,7 @@
 import ContactSuccess from "../components/ContactSuccess";
 import { submitContact } from "../contact";
 import { FiMail, FiUsers, FiSend, FiLock } from "react-icons/fi";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Toaster, toast } from "react-hot-toast";
 import { divisions } from "../divisions";
@@ -16,6 +16,8 @@ type FormData = {
   "bot-field": string;
   email: string;
   message: string;
+  company?: string;
+  topic?: string;
 };
 
 export default function Contact({ division = "people" }: { division?: DivisionKey }) {
@@ -25,8 +27,18 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<FormData>();
+
+  const operations = division === "operations";
+  // The call-to-action routes above the form preselect what the visitor asked for.
+  useEffect(() => {
+    if (!operations) return;
+    const onTopic = (event: Event) => setValue("topic", (event as CustomEvent<string>).detail);
+    window.addEventListener("nccg:topic", onTopic);
+    return () => window.removeEventListener("nccg:topic", onTopic);
+  }, [operations, setValue]);
 
   // helper: url-encode
   const encode = (data: Record<string, string>) =>
@@ -61,8 +73,10 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
       <div className="contactcard">
         <div className="contactcard__info">
           <p className="contactcard__division">{divisions[division].name}</p>
-          <h2>Start a Conversation</h2>
-          <p>Whether you have a question, an idea, or would like to learn more about our services, we would be happy to hear from you.</p>
+          <h2>{operations ? "Book a Consultation" : "Start a Conversation"}</h2>
+          <p>{operations
+            ? "Tell us about your company and what you need support with. We will reply to arrange a first conversation."
+            : "Whether you have a question, an idea, or would like to learn more about our services, we would be happy to hear from you."}</p>
 
           <div className="contactcard__email-row">
             <span className="contactcard__icon"><FiMail aria-hidden="true" /></span>
@@ -99,6 +113,15 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
             {errors.name && <span className="error">{errors.name.message}</span>}
           </label>
 
+          {operations && (
+            <label>
+              Company
+              <input {...register("company", { maxLength: { value: 160, message: "Company name is too long" } })}
+                autoComplete="organization" enterKeyHint="next" placeholder="Your company" />
+              {errors.company && <span className="error">{errors.company.message}</span>}
+            </label>
+          )}
+
           <label>
             Phone
             <input
@@ -132,11 +155,22 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
             {errors.email && <span className="error">{errors.email.message}</span>}
           </label>
 
+          {operations && (
+            <label>
+              How can we help?
+              <select {...register("topic")} defaultValue="consultation">
+                <option value="consultation">Book a consultation</option>
+                <option value="proposal">Request a proposal</option>
+                <option value="question">Ask a question</option>
+              </select>
+            </label>
+          )}
+
           <label>
-            What would you like to discuss?
+            {operations ? "What do you need support with?" : "What would you like to discuss?"}
             <textarea
               {...register("message", { required: "Message is required" })}
-              placeholder="Tell us about your situation, question, or how we can help."
+              placeholder={operations ? "Project type, timelines and where your team needs help." : "Tell us about your situation, question, or how we can help."}
               rows={4}
             />
             {errors.message && <span className="error">{errors.message.message}</span>}
@@ -146,7 +180,7 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
 
 
           <button type="submit" className="btn btn--submit" disabled={isSubmitting}>
-            <FiSend aria-hidden="true" />{isSubmitting ? "Sending..." : "Send Message"}
+            <FiSend aria-hidden="true" />{isSubmitting ? "Sending..." : operations ? "Request a Consultation" : "Send Message"}
           </button>
 
           <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <a href={`/privacy/?from=${division}`}>Privacy Policy</a>.</p>

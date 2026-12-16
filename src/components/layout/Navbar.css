@@ -361,7 +361,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
   .nav__services { display: grid; gap: 2px; padding: 10px 10px 8px; border-bottom: 1px solid rgba(255,255,255,.14); }
   .nav__service { padding: 12px 18px; font-size: 20px; }
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .nav__inner { padding: 0 16px; gap: 8px; }
   .nav .brand { padding: 6px 0; }
   .nav .brand__nccg { width: 128px; height: 44px; }

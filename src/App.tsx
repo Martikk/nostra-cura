@@ -7,6 +7,7 @@ import Services from "./sections/Services";
 import Team from "./sections/Team";
 import YourStories from "./sections/YourStories";
 import OurWork from "./sections/OurWork";
+import OperationsCta from "./sections/OperationsCta";
 import Contact from "./sections/Contact";
 import Footer from "./components/layout/Footer";
 import LiamStory from "./pages/LiamStory";
@@ -21,12 +22,13 @@ import type { DivisionKey } from "./divisions";
 function DivisionHome({ division }: { division: DivisionKey }) {
   return (
     <>
+      {division === "operations" && <div className="ops-progress" aria-hidden="true" />}
       <main id="main-content">
         <Hero division={division} />
         <About division={division} />
         <Services division={division} />
         <Team division={division} />
-        {division === "people" ? <YourStories /> : <OurWork />}
+        {division === "people" ? <YourStories /> : <><OurWork /><OperationsCta /></>}
         <Contact division={division} />
       </main>
       <Footer />

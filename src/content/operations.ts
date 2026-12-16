@@ -29,25 +29,27 @@ export const operationsAbout: CarouselSlide[] = [
 ];
 
 const contact = { label: "Contact Us", href: "/operations/#contact" };
+const proposal = { label: "Request a Proposal", href: "/operations/#contact" };
+const consultation = { label: "Book a Consultation", href: "/operations/#contact" };
 
 export const operationsServices: CarouselSlide[] = [
   {
     title: "Project Management Support",
     lead: "Get help tracking costs, coordinating trades and closing out a job.",
     text: "Demanding projects stretch even experienced teams. We support your project managers with coordination, cost tracking and closeout, so the job keeps moving and nothing is left open at the end.\n\nSupport can cover a single phase or run alongside your team for the length of the job.",
-    action: contact,
+    action: proposal,
   },
   {
     title: "Estimating Support",
     lead: "Get a quantity takeoff and scope review before the tender closes.",
     text: "When bids stack up, estimating becomes the bottleneck. We help with quantity takeoffs, scope checks and tender preparation, so your numbers are complete before they go out.\n\nSend us the drawings and the closing date, and we will tell you what we can take on.",
-    action: contact,
+    action: proposal,
   },
   {
     title: "Operations Support",
     lead: "Clarify who owns each handoff from estimating to delivery.",
     text: "Work often slips in the gaps between people: between the estimate and the project team, between the office and the site. We help map those handoffs, agree who owns each one and set up simple routines that keep them working.\n\nThe aim is fewer surprises on a busy week.",
-    action: contact,
+    action: proposal,
   },
 ];
 
@@ -71,6 +73,6 @@ export const operationsWork: CarouselSlide[] = [
     title: "Project examples",
     lead: "We publish examples of our work only with each client’s permission.",
     text: "Each example will set out the challenge the client faced, what NCCG contributed and the result. Examples for Operations Consulting will be added here as they are approved.\n\nIn the meantime, we are glad to talk through relevant experience directly.",
-    action: contact,
+    action: consultation,
   },
 ];
