@@ -1,10 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+// Preview builds (VITE_STAGING=true) are deliberately kept out of search engines.
+const preview = process.env.VITE_STAGING === 'true';
+const entrance = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+// The People page keeps every guarantee the former home page had.
+const home = await readFile(new URL('../dist/people/index.html', import.meta.url), 'utf8');
+const operations = await readFile(new URL('../dist/operations/index.html', import.meta.url), 'utf8');
+const operationsLiam = await readFile(new URL('../dist/operations/liam/index.html', import.meta.url), 'utf8');
 const liam = await readFile(new URL('../dist/liam/index.html', import.meta.url), 'utf8');
 const notFound = await readFile(new URL('../dist/404.html', import.meta.url), 'utf8');
-for (const [name, html, path] of [['home',home,'/'],['liam',liam,'/liam/']]) {
+for (const [name, html, path] of [['people',home,'/people/'],['operations',operations,'/operations/'],['liam',liam,'/liam/']]) {
   test(`${name}: crawlable HTML, unique heading and canonical`, () => {
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
     assert.ok(html.includes(`rel="canonical" href="https://nccg.ca${path}"`));
@@ -20,12 +26,15 @@ test('routes have distinct titles and descriptions before JavaScript runs', () =
   assert.ok(liam.includes('Lessons Along the Way'));
 });
 test('404 is excluded from indexing and sitemap has exactly the live routes', async () => {
-  assert.ok(notFound.includes('content="noindex,follow"'));
+  assert.ok(notFound.includes(preview ? 'content="noindex,nofollow"' : 'content="noindex,follow"'));
   const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url),'utf8');
-  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),['https://nccg.ca/','https://nccg.ca/liam/','https://nccg.ca/privacy/']);
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),['https://nccg.ca/','https://nccg.ca/liam/','https://nccg.ca/operations/','https://nccg.ca/operations/liam/','https://nccg.ca/people/','https://nccg.ca/privacy/']);
 });
 test('service calls to action do not link to missing pages', () => {
-  assert.ok(home.includes('href="/#contact"'));
+  assert.ok(home.includes('href="/people/#contact"'));
+  assert.ok(!home.includes('href="/#contact"'));
+  assert.ok(operations.includes('href="/operations/#contact"'));
+  assert.ok(!operations.includes('href="/people/#'));
   assert.ok(!home.includes('href="/Contact-Us"'));
   assert.ok(!home.includes('href="/workbooks"'));
 });
@@ -46,7 +55,7 @@ test('structured data matches each route and identifies the company', () => {
  const schema = html => JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
  const a=schema(home)['@graph'], b=schema(liam)['@graph'];
  assert.ok(a.some(node=>node['@type']==='Organization' && node.name==='Nostra Cura Consulting Group Inc.'));
- assert.ok(a.some(node=>node['@type']==='WebPage' && node.url==='https://nccg.ca/'));
+ assert.ok(a.some(node=>node['@type']==='WebPage' && node.url==='https://nccg.ca/people/'));
  assert.ok(b.some(node=>node['@type']==='ProfilePage' && node.mainEntity.name==='Liam Dillon'));
 });
 test('home prioritizes responsive hero images and defers section backgrounds', () => {
@@ -71,7 +80,64 @@ test('privacy policy is prerendered and linked from both forms and footers', asy
  const privacy = await readFile(new URL('../dist/privacy/index.html', import.meta.url), 'utf8');
  assert.ok(privacy.includes('<h1>Privacy Policy</h1>'));
  assert.ok(privacy.includes('rel="canonical" href="https://nccg.ca/privacy/"'));
- assert.ok(privacy.includes('name="robots" content="index,follow'));
+ assert.ok(privacy.includes(preview ? 'name="robots" content="noindex,nofollow' : 'name="robots" content="index,follow'));
  for (const term of ['Netlify','Resend','Microsoft 365','local storage','outside Canada','info@nccg.ca']) assert.ok(privacy.includes(term),term);
- for (const html of [home,liam]) assert.ok((html.match(/href="\/privacy\/"/g)||[]).length >= 2);
+ for (const html of [home,liam]) assert.ok((html.match(/href="\/privacy\/["?]/g)||[]).length >= 2);
+});
+
+test('entrance offers two ordinary links and nothing else to read', () => {
+ assert.equal((entrance.match(/<h1[ >]/g) || []).length, 1);
+ assert.ok(entrance.includes('rel="canonical" href="https://nccg.ca/"'));
+ for (const [href, label] of [['/people/','People'],['/operations/','Operations']]) {
+  assert.match(entrance, new RegExp(`<a class="entrance__panel" href="${href}"[^>]*>[\\s\\S]*?${label}`));
+ }
+ assert.ok(!entrance.includes('class="nav"'), 'the entrance has no section navigation');
+ assert.ok(!entrance.includes('nc-section'), 'the entrance does not load either division page');
+});
+
+test('legacy People anchors resolve to /people/ before the entrance renders', async () => {
+ const script = entrance.match(/<script data-legacy-anchors>([\s\S]*?)<\/script>/)[1];
+ assert.ok(entrance.indexOf('data-legacy-anchors') < entrance.indexOf('<div id="root">'));
+ const visit = (pathname, hash, search = '') => {
+  let target = null;
+  new Function('location', script)({ pathname, hash, search, replace: url => { target = url; } });
+  return target;
+ };
+ assert.equal(visit('/', '#contact'), '/people/#contact');
+ assert.equal(visit('/', '#stories', '?utm_source=mail'), '/people/?utm_source=mail#stories');
+ assert.equal(visit('/', ''), null);
+ assert.equal(visit('/', '#work'), null);
+ assert.equal(visit('/operations/', '#contact'), null);
+});
+
+test('operations page carries its own content and keeps People content out', () => {
+ for (const text of ['BUSINESSES IN', 'Slow Down. See Clearly. Operate Better.', 'Project Management Support', 'Estimating Support', 'Operations Support', 'OUR WORK', 'id="work"']) assert.ok(operations.includes(text), text);
+ assert.ok(!operations.includes('id="stories"'));
+ assert.ok(!home.includes('id="work"'));
+ assert.ok(home.includes('LIVES IN') && home.includes('id="stories"'));
+ assert.ok(operations.includes('href="/operations/liam/"'));
+});
+
+test('every page offers both divisions and names the current one', () => {
+ for (const [html, current] of [[home,'/people/'],[operations,'/operations/'],[liam,'/people/'],[operationsLiam,'/operations/']]) {
+  for (const href of ['/people/','/operations/']) assert.ok(html.includes(`href="${href}"`), href);
+  assert.match(html, new RegExp(`<a[^>]*class="switcher__item is-current"[^>]*href="${current}"`));
+ }
+ assert.ok(operationsLiam.includes('href="/operations/#team"'));
+});
+
+test('routing rules serve each prerendered division route', async () => {
+ const rules = await readFile(new URL('../dist/_redirects', import.meta.url), 'utf8');
+ for (const path of ['/people','/operations','/operations/liam','/liam','/privacy']) assert.ok(rules.includes(`${path} ${path}/index.html 200`), path);
+});
+
+test('production builds stay indexable; preview builds opt out', async () => {
+ const robots = await readFile(new URL('../dist/robots.txt', import.meta.url), 'utf8');
+ if (preview) {
+  assert.ok(robots.includes('Disallow: /'));
+  for (const html of [entrance, home, operations]) assert.ok(html.includes('name="robots" content="noindex,nofollow"'));
+ } else {
+  assert.ok(!robots.includes('Disallow: /'));
+  for (const html of [entrance, home, operations]) assert.ok(html.includes('name="robots" content="index,follow'));
+ }
 });

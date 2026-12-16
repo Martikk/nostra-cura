@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <!-- Legacy People links (/#contact, /#services…) open the People page before the entrance renders. -->
+    <script data-legacy-anchors>(function(l){if(l.pathname==="/"&&/^#(home|about|services|team|stories|contact)$/.test(l.hash))l.replace("/people/"+l.search+l.hash)})(location)</script>
+
     <!-- SEO -->
   <title>Nostra Cura — Building Better Lives in Construction</title>
   <meta name="description" content="Helping construction professionals thrive, find balance, and enjoy a healthier life." />

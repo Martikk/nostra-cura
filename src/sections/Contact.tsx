@@ -4,7 +4,11 @@ import { FiMail, FiUsers, FiSend, FiLock } from "react-icons/fi";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Toaster, toast } from "react-hot-toast";
+import { divisions } from "../divisions";
+import type { DivisionKey } from "../divisions";
 import "./Contact.css";
+
+const staging = import.meta.env.VITE_STAGING === "true";
 
 type FormData = {
   name: string;
@@ -14,7 +18,8 @@ type FormData = {
   message: string;
 };
 
-export default function Contact() {
+export default function Contact({ division = "people" }: { division?: DivisionKey }) {
+  const formName = divisions[division].form;
   const [sent, setSent] = useState(false);
   const {
     register,
@@ -32,7 +37,7 @@ export default function Contact() {
   const onSubmit = async (data: FormData) => {
     setSent(false);
     const payload = {
-      "form-name": "contact-main", // ОБЯЗАТЕЛЬНО: имя формы для Netlify
+      "form-name": formName, // ОБЯЗАТЕЛЬНО: имя формы для Netlify
       ...data,
     };
 
@@ -55,6 +60,7 @@ export default function Contact() {
 
       <div className="contactcard">
         <div className="contactcard__info">
+          <p className="contactcard__division">{divisions[division].name}</p>
           <h2>Start a Conversation</h2>
           <p>Whether you have a question, an idea, or would like to learn more about our services, we would be happy to hear from you.</p>
 
@@ -68,7 +74,7 @@ export default function Contact() {
         {/* ВАЖНО: имя формы и атрибуты Netlify */}
         {sent ? <ContactSuccess onReset={() => setSent(false)} /> : (
         <form
-          name="contact-main"
+          name={formName}
           method="POST"
           data-netlify="true"
           data-netlify-honeypot="bot-field"
@@ -82,7 +88,7 @@ export default function Contact() {
           </p>
 
           {/* скрытое поле form-name для Netlify */}
-          <input type="hidden" name="form-name" value="contact-main" />
+          <input type="hidden" name="form-name" value={formName} />
 
           <label>
             Name
@@ -143,7 +149,8 @@ export default function Contact() {
             <FiSend aria-hidden="true" />{isSubmitting ? "Sending..." : "Send Message"}
           </button>
 
-          <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <a href="/privacy/">Privacy Policy</a>.</p>
+          <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <a href={`/privacy/?from=${division}`}>Privacy Policy</a>.</p>
+          {staging && <p className="contactcard__preview">Preview site: this form is in test mode and does not send email.</p>}
         </form>
         )}
       </div>

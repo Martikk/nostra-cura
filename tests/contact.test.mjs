@@ -7,7 +7,7 @@ const request = (fields = {}, origin = 'https://nccg.ca') => new Request('https:
  body: new URLSearchParams({ 'form-name': 'contact-main', name: 'Test Visitor', email: 'visitor@example.com', message: 'A website enquiry.', ...fields }),
 });
 test('routes each form to its fixed recipient and puts visitor in Reply-To', async () => {
- for (const [form, to] of [['contact-main','info@nccg.ca'],['contact-liam','liam@nccg.ca']]) {
+ for (const [form, to] of [['contact-main','info@nccg.ca'],['contact-operations','info@nccg.ca'],['contact-liam','liam@nccg.ca']]) {
   let payload;
   const handler=createContactHandler({ env, send: async (url, options) => {
    assert.equal(url,'https://api.resend.com/emails'); payload=JSON.parse(options.body);
@@ -37,4 +37,21 @@ test('configuration and upstream failures never report a successful send',async(
 });
 test('rejects oversized payloads',async()=>{
  assert.equal((await createContactHandler({env})(request({message:'x'.repeat(25000)}))).status,413);
+});
+test('operations enquiries are labelled with their division', async () => {
+ let payload;
+ const handler=createContactHandler({env,send:async(_,options)=>{payload=JSON.parse(options.body);return Response.json({id:'accepted'});}});
+ assert.equal((await handler(request({'form-name':'contact-operations'}))).status,200);
+ assert.ok(payload.subject.includes('Operations'));
+ assert.ok(payload.text.includes('https://nccg.ca/operations/'));
+});
+test('preview dry run validates same-origin requests and never sends email', async () => {
+ const handler=createContactHandler({env:{CONTACT_DRY_RUN:'true'},send:()=>assert.fail('must not send')});
+ const preview=(fields={},origin='https://nccg-preview.netlify.app')=>new Request('https://nccg-preview.netlify.app/.netlify/functions/contact',{
+  method:'POST',headers:{origin,'Content-Type':'application/x-www-form-urlencoded'},
+  body:new URLSearchParams({'form-name':'contact-operations',name:'Test Visitor',email:'visitor@example.com',message:'A preview enquiry.',...fields}),
+ });
+ assert.equal((await handler(preview())).status,200);
+ assert.equal((await handler(preview({email:'invalid'}))).status,400);
+ assert.equal((await handler(preview({},'https://other.example'))).status,403);
 });

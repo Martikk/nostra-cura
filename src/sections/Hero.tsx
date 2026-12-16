@@ -1,9 +1,17 @@
 import { CardAction } from "../components/SectionCarousel";
 import React, { useRef } from "react";
+import { sectionHref } from "../divisions";
+import type { DivisionKey } from "../divisions";
 import "./Hero.css";
 
-export default function Hero() {
+const copy: Record<DivisionKey, { lines: [string, string, string]; tagline: string }> = {
+  people: { lines: ["BUILDING BETTER", "LIVES IN", "CONSTRUCTION"], tagline: "Slow Down. See Clearly. Live Better." },
+  operations: { lines: ["BUILDING BETTER", "BUSINESSES IN", "CONSTRUCTION"], tagline: "Slow Down. See Clearly. Operate Better." },
+};
+
+export default function Hero({ division = "people" }: { division?: DivisionKey }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const { lines, tagline } = copy[division];
 
   const onMove = (e: React.MouseEvent) => {
     const el = sectionRef.current;
@@ -16,27 +24,23 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="hero" ref={sectionRef} onMouseMove={onMove}>
+    <section id="home" className={"hero hero--" + division} ref={sectionRef} onMouseMove={onMove}>
       <div className="hero__rays" aria-hidden="true" />
       <div className="hero__glow" aria-hidden="true" />
       <div className="hero__inner">
         <h1 className="hero__title">
-          BUILDING BETTER<br />LIVES IN<br />CONSTRUCTION
+          {lines[0]}<br />{lines[1]}<br />{lines[2]}
         </h1>
         <div className="hero__actions">
-          <CardAction action={{ label: "Explore Services", href: "/#services" }} />
-          <CardAction action={{ label: "Contact Us", href: "/#contact" }} />
+          <CardAction action={{ label: "Explore Services", href: sectionHref(division, "services") }} />
+          <CardAction action={{ label: "Contact Us", href: sectionHref(division, "contact") }} />
         </div>
-  </div>
-    <div className="hero__tagline" aria-label="Slow Down. See Clearly. Live Better.">
-
-    <span className="hero__tagline-line" />
-
-    <span>Slow Down. See Clearly. Live Better.</span>
-
-    <span className="hero__tagline-line" />
-
-  </div>
+      </div>
+      <div className="hero__tagline" aria-label={tagline}>
+        <span className="hero__tagline-line" />
+        <span>{tagline}</span>
+        <span className="hero__tagline-line" />
+      </div>
     </section>
   );
 }

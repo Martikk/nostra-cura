@@ -1,6 +1,9 @@
 import { createHash } from 'node:crypto';
 
-const recipients = { 'contact-main': 'info@nccg.ca', 'contact-liam': 'liam@nccg.ca' };
+// Operations enquiries share the main inbox until Liam confirms a dedicated recipient.
+const recipients = { 'contact-main': 'info@nccg.ca', 'contact-operations': 'info@nccg.ca', 'contact-liam': 'liam@nccg.ca' };
+const subjects = { 'contact-main': 'NCCG — New website enquiry', 'contact-operations': 'NCCG Operations — New website enquiry', 'contact-liam': 'NCCG — New enquiry for Liam' };
+const pages = { 'contact-main': 'https://nccg.ca/people/', 'contact-operations': 'https://nccg.ca/operations/', 'contact-liam': 'https://nccg.ca/liam/' };
 const allowedOrigins = new Set(['https://nccg.ca', 'https://www.nccg.ca']);
 const reply = (status, error) => Response.json(error ? { error } : { ok: true }, {
   status, headers: { 'Cache-Control': 'no-store' },
@@ -9,7 +12,11 @@ const reply = (status, error) => Response.json(error ? { error } : { ok: true },
 export function createContactHandler({ env = process.env, send = fetch } = {}) {
   return async request => {
     if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
-    if (!allowedOrigins.has(request.headers.get('origin'))) return reply(403, 'Please send your message from nccg.ca.');
+    // Preview sites set CONTACT_DRY_RUN=true: same-origin requests are validated but never emailed.
+    const dryRun = env.CONTACT_DRY_RUN === 'true';
+    const origin = request.headers.get('origin');
+    const sameOrigin = Boolean(origin) && origin === new URL(request.url).origin;
+    if (!(dryRun ? sameOrigin : allowedOrigins.has(origin))) return reply(403, 'Please send your message from nccg.ca.');
     if (!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')) return reply(415, 'Unsupported form format.');
     if (Number(request.headers.get('content-length')) > 24000) return reply(413, 'Your message is too long.');
     let body;
@@ -26,13 +33,14 @@ export function createContactHandler({ env = process.env, send = fetch } = {}) {
     if (!name || name.length > 120 || /[\r\n]/.test(name) || !email || email.length > 254 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || !message || message.length > 5000 || phone.length > 40 || (phone && !/^[+\d\s().-]{7,40}$/.test(phone))) {
       return reply(400, 'Please check your name, email, phone and message (up to 5,000 characters).');
     }
+    if (dryRun) return reply(200);
     if (!env.RESEND_API_KEY || !env.CONTACT_FROM_EMAIL) return reply(503, 'Email is temporarily unavailable. Please email us directly.');
     const payload = {
       from: env.CONTACT_FROM_EMAIL,
       to: [recipients[form]],
       reply_to: email,
-      subject: form === 'contact-liam' ? 'NCCG — New enquiry for Liam' : 'NCCG — New website enquiry',
-      text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nPage: ${form === 'contact-liam' ? 'https://nccg.ca/liam/' : 'https://nccg.ca/'}\n\n${message}`,
+      subject: subjects[form],
+      text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nPage: ${pages[form]}\n\n${message}`,
     };
     // Identical retries within ten minutes share a provider idempotency key.
     const key = createHash('sha256').update(JSON.stringify(payload) + Math.floor(Date.now() / 600000)).digest('hex');

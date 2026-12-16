@@ -1,0 +1,61 @@
+# Operations Consulting preview
+
+Branch `codex/operations-consulting` adds Operations Consulting beside the existing
+People Consulting site. Production (`nccg.ca`, Netlify project `nostracura`) is untouched.
+
+## Routes
+
+| Route | Page |
+|---|---|
+| `/` | Entrance: logo and two equal links |
+| `/people/` | Existing People page (`#home #about #services #team #stories #contact`) |
+| `/operations/` | Operations page (`#home #about #services #team #work #contact`) |
+| `/liam/` | People biography, unchanged |
+| `/operations/liam/` | Operations profile |
+| `/privacy/` | Shared; `?from=people|operations` adds a link back to that contact form |
+
+Legacy root anchors (`/#home`, `/#about`, `/#services`, `/#team`, `/#stories`, `/#contact`)
+are resolved to `/people/#…` by an inline script in `index.html` before anything renders.
+Query parameters are preserved and the history entry is replaced.
+
+Division labels, routes and section anchors live in `src/divisions.ts`.
+Operations copy and image paths live in `src/content/operations.ts`.
+
+## Preview builds
+
+Set these on the preview Netlify project only:
+
+- `VITE_STAGING=true` (build): every page gets `noindex,nofollow`, `robots.txt` disallows
+  everything, an `X-Robots-Tag` header is added, and the contact forms show a test-mode note.
+- `CONTACT_DRY_RUN=true` (functions): the contact function validates same-origin requests
+  and returns success without sending email. No Resend key is needed on the preview.
+
+Without these variables the build behaves as production.
+
+## Outstanding before launch
+
+Content awaiting Liam's approval:
+
+- Operations About, Services, Team and profile paragraphs are drafts. Service leads come
+  from the Phase 1 designer brief; the Phase 1 guide itself was not available to the build.
+- Our Work shows a holding card. Replace it with one approved engagement, or hide the
+  section and the `Work` navigation item together.
+- Operations profile restates only facts already on `/liam/`. Liam to verify role, dates
+  and credentials.
+- Operations enquiries go to `info@nccg.ca`. Confirm the recipient.
+- Privacy Policy still describes two forms; update the wording once routing is confirmed.
+
+Assets:
+
+- `public/images/operations/structure-preview.webp` and `towers-preview.webp` are 612 px
+  composition previews taken from the brief. They are not licensed for release. Replace
+  them with licensed, high-resolution photographs (separate desktop and mobile crops).
+- The brief's other two references carry stock watermarks and were not used.
+- Marked drawings or a scheduling desk for Services, as the brief asks, still need sourcing.
+- Open Graph image is still the logo for every route.
+
+Not yet done:
+
+- Usability check with five visitors, VoiceOver pass, real-device testing.
+- Lighthouse and Core Web Vitals field measurement on the preview URL.
+- Analytics events for service selection and division switch.

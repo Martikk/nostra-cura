@@ -300,3 +300,76 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
 .nav__menu-btn.is-open .nav__menu-label { font-size: 0; }
 .nav__menu-btn.is-open .nav__menu-label::after { content: 'Close'; font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { .nav__sheet, .nav__backdrop, .nav__burger::before, .nav__burger::after { transition: none; } }
+
+/* ===== Service switcher: the current division beside the logo ===== */
+.nav__inner { justify-content: flex-start; }
+.nav__links--desktop { margin-left: auto; }
+.nav__menu-btn { margin-left: auto; }
+.switcher { position: relative; flex: none; }
+.switcher__btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(8,27,41,.35);
+  color: #fff; font: 600 16px/1.2 Georgia, "Times New Roman", serif; letter-spacing: .01em; white-space: nowrap; cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 140ms cubic-bezier(.23,1,.32,1);
+}
+.switcher__btn:active { transform: scale(.97); }
+.switcher__btn[aria-expanded="true"] { border-color: #f0c65b; background: rgba(8,27,41,.7); }
+.switcher__chevron { color: #f0c65b; transition: transform 180ms cubic-bezier(.23,1,.32,1); }
+.switcher__btn[aria-expanded="true"] .switcher__chevron { transform: rotate(180deg); }
+.switcher__menu {
+  position: absolute; top: calc(100% + 10px); left: 0; z-index: 5; min-width: 280px; padding: 8px;
+  background: rgba(10,24,36,.97); border: 1px solid rgba(255,255,255,.16); border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(0,0,0,.34);
+  visibility: hidden; opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top left;
+  transition: opacity 150ms ease-out, transform 150ms cubic-bezier(.23,1,.32,1), visibility 0s 150ms;
+}
+.switcher__menu.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.switcher__title { margin: 6px 12px 8px; font: 400 13px/1.3 system-ui, sans-serif; color: rgba(255,255,255,.66); }
+.switcher__item, .nav__service {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 10px 12px;
+  border-radius: 10px; color: #f5f5f2; text-decoration: none; font: 600 17px/1.25 Georgia, "Times New Roman", serif;
+  transition: background-color 140ms ease;
+}
+.switcher__item.is-current, .nav__service.is-current { color: #f0c65b; background: rgba(240,198,91,.09); }
+.switcher__check { flex: none; }
+.nav__division { display: none; }
+.nav__services { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .switcher__btn:hover { border-color: rgba(255,255,255,.5); }
+  .switcher__item:hover, .nav__service:hover { background: rgba(255,255,255,.08); }
+}
+
+/* Mid-width desktops: keep logo, switcher and six links on one line. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav__inner { gap: 16px; }
+  .nav .brand__nccg { width: 168px; height: 54px; }
+  .nav__links--desktop { gap: 20px; }
+  .nav__links--desktop a { font-size: 16px; }
+  .switcher__btn { font-size: 15px; padding-inline: 12px; }
+}
+
+/* Phones and tablets: choices lead the menu; the current name stays in the header. */
+@media (max-width: 900px) {
+  .switcher { display: none; }
+  .nav__inner { gap: 12px; }
+  .nav__division {
+    display: inline-block; flex: none; padding: 5px 10px; border: 1px solid rgba(240,198,91,.5); border-radius: 999px;
+    color: #f0c65b; font: 600 14px/1.2 Georgia, "Times New Roman", serif; white-space: nowrap;
+  }
+  .nav__sheet { flex-direction: column; align-items: stretch; }
+  .nav__services { display: grid; gap: 2px; padding: 10px 10px 8px; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .nav__service { padding: 12px 18px; font-size: 20px; }
+}
+@media (max-width: 420px) {
+  .nav__inner { padding: 0 16px; gap: 8px; }
+  .nav .brand { padding: 6px 0; }
+  .nav .brand__nccg { width: 128px; height: 44px; }
+  .nav__division { font-size: 13px; padding: 4px 8px; }
+  .nav__menu-btn { padding: 8px 4px; }
+  .nav__menu-label { display: none; }
+  .nav__menu-btn.is-open .nav__menu-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .switcher__menu, .switcher__btn, .switcher__chevron { transition: none; }
+}

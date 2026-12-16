@@ -1,7 +1,12 @@
 import Footer from '../components/layout/Footer';
+import { useLocation } from 'react-router-dom';
+import { divisionFromLocation, divisions, sectionHref } from '../divisions';
 import './PrivacyPolicy.css';
 
 export default function PrivacyPolicy() {
+  const { pathname, search } = useLocation();
+  // Visitors arriving from a form get an explicit way back to it.
+  const from = divisionFromLocation(pathname, search);
   return <>
     <main className="privacy-page" id="main-content">
       <article>
@@ -31,7 +36,9 @@ export default function PrivacyPolicy() {
         <h2>Your choices and privacy questions</h2>
         <p>You can choose not to submit a form. To ask about information you have provided, request access or correction, request deletion, or ask us to stop further follow-up, email <a href="mailto:info@nccg.ca">info@nccg.ca</a>. We may need to verify your identity. Some information may need to be retained for legal or business-record purposes.</p>
         <p>We may update this policy when the website or our information-handling practices change. The date above identifies the latest version.</p>
-        <a className="privacy-page__back" href="/">Back to NCCG</a>
+        {from
+          ? <a className="privacy-page__back" href={sectionHref(from, "contact")}>Back to {divisions[from].name} contact form</a>
+          : <a className="privacy-page__back" href="/">Back to NCCG</a>}
       </article>
     </main>
     <Footer />

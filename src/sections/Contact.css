@@ -398,3 +398,6 @@ textarea:not(:placeholder-shown) {
   cursor: not-allowed; /* или default */
   opacity: 0.7;
 }
+/* The enquiry always names the division it belongs to. */
+.contactcard__division { margin: 0 0 8px; color: #e6ba43; font: 600 16px/1.3 Georgia, "Times New Roman", serif; }
+.contactcard__preview { margin: 4px 0 0; padding: 10px 12px; border: 1px dashed rgba(240,198,91,.6); border-radius: 8px; color: #f0c65b; font: 400 14px/1.45 system-ui, sans-serif; }

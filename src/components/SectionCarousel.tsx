@@ -1,4 +1,6 @@
 import { flushSync } from "react-dom";
+import { Link, useLocation } from "react-router-dom";
+import { scrollToSection } from "../hooks/useHashScroll";
 import { useEffect, useId, useRef, useState } from "react";
 import "./SectionCarousel.css";
 
@@ -9,8 +11,13 @@ export type CarouselSlide = {
 function Chevron({ back = false }: { back?: boolean }) {
  return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d={back ? "m15 5-7 7 7 7" : "m9 5 7 7-7 7"} /></svg>;
 }
+const trim = (path: string) => path.replace(/\/+$/, "") || "/";
 export function CardAction({ action }: { action: NonNullable<CarouselSlide["action"]> }) {
- return <a className="nc-action" href={action.href}>{action.label}</a>;
+ const { pathname } = useLocation();
+ if (!action.href.startsWith("/")) return <a className="nc-action" href={action.href}>{action.label}</a>;
+ const [path, hash] = action.href.split("#");
+ // Client-side navigation keeps the visitor inside the chosen division without a reload.
+ return <Link className="nc-action" to={action.href} onClick={() => { if (hash && trim(path) === trim(pathname)) scrollToSection(hash); }}>{action.label}</Link>;
 }
 export default function SectionCarousel({ id, title, background, slides }: {
  id: string; title: string; background: string; slides: CarouselSlide[];
