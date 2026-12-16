@@ -118,6 +118,9 @@ test('operations page carries its own content and keeps People content out', () 
  assert.ok(!home.includes('id="work"'));
  assert.ok(home.includes('LIVES IN') && home.includes('id="stories"'));
  assert.ok(operations.includes('href="/operations/liam/"'));
+ // The contact form opens with the request, not with thanks that have not been earned yet.
+ for (const text of ['discuss your project.', 'Add company and phone', 'Prefer email?']) assert.ok(operations.includes(text), text);
+ assert.ok(!operations.includes('Thank you for reaching out'));
 });
 
 test('every page offers both divisions and names the current one', () => {

@@ -19,9 +19,9 @@ section[tabindex="-1"]:focus { outline: none; }
 
 /* Buttons and links */
 .o-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 26px; border-radius: 999px; background: var(--o-gold); color: var(--o-navy);
-  font: 600 16px/1 var(--o-sans); text-decoration: none; transition: transform .16s var(--o-ease), background-color .18s ease; }
+  font: 600 16px/1 var(--o-sans); text-decoration: none; transition: transform .1s ease-out, background-color .18s ease; }
 .o-btn--navy { background: var(--o-navy); color: #fff; }
-.o-btn:active { transform: scale(.97); }
+.o-btn:active { transform: scale(.98); }
 .o-btn:focus-visible, .o-textlink:focus-visible, .o-inline:focus-visible, .o-svc__tab:focus-visible { outline: 3px solid var(--o-gold); outline-offset: 3px; }
 .o-services .o-btn:focus-visible, .o-team :focus-visible, .o-svc__tab:focus-visible { outline-color: var(--o-navy); }
 .o-textlink { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: #fff; font: 600 16px/1 var(--o-sans); text-decoration: underline transparent; text-underline-offset: 6px; transition: text-decoration-color .18s ease; }
@@ -31,7 +31,7 @@ section[tabindex="-1"]:focus { outline: none; }
 @media (hover: hover) and (pointer: fine) {
   .o-btn:hover { background: #e6ba43; }
   .o-btn--navy:hover { background: #12304a; }
-  .o-btn:hover .o-arrow, .o-textlink:hover .o-arrow { transform: translateX(5px); }
+  .o-btn:hover .o-arrow, .o-textlink:hover .o-arrow { transform: translateX(4px); }
   .o-textlink:hover { text-decoration-color: currentColor; }
 }
 
@@ -137,7 +137,3 @@ section[tabindex="-1"]:focus { outline: none; }
 
 /* Shared pieces inside the Operations page */
 html:has(.ops) .nav { background: rgba(8,27,41,.94) !important; }
-.ops .contactcard, .ops .contactcard__form, .ops .contactcard__form input, .ops .contactcard__form textarea, .ops .contactcard__form select, .ops .btn--submit, .ops .contactcard__division { font-family: var(--o-sans); }
-.ops .contactcard h2 { font-family: var(--o-serif); }
-.ops .contactcard__info, .ops .contactcard__form { color: #fff; }
-.ops .contactcard__form label { font-family: var(--o-sans); }

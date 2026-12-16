@@ -48,7 +48,7 @@ export default function Navbar() {
       if (!el) return;
       const io = new IntersectionObserver(
         ([entry]) => entry.isIntersecting && setActive(id),
-        { threshold: 0.5, rootMargin: `-${Math.max(0, NAV_OFFSET - 8)}px 0px -20% 0px` }
+        { threshold: 0, rootMargin: "-40% 0px -59% 0px" }
       );
       io.observe(el);
       observers.push(io);

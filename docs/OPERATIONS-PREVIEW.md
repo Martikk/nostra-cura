@@ -77,3 +77,23 @@ Built from the UX audit; V1 stays on `codex/operations-consulting` for compariso
 
 Draft copy awaiting Liam's approval in V2: hero sentence, service accents and task lists,
 About heading, the three "Our approach" steps, contact headings.
+
+## Operations V3 (branch `codex/operations-v3`)
+
+Built from the V2 design and motion review; V2 stays on `codex/operations-v2`.
+
+- The Operations contact form is its own component: `src/sections/OpsContact.tsx` and
+  `OpsContact.css`. People keeps `Contact.tsx` unchanged.
+- Type rule: Source Serif 4 for the heading and the confirmation, Manrope for labels,
+  fields, buttons and helper text.
+- Field order is required first (request type, name, email, details), then company and
+  phone. On phones the two optional fields open from "Add company and phone".
+- States: inline errors tied to their fields, a fixed-width sending state, an inline
+  failure message, and a confirmation that takes focus and greets the visitor by name.
+- Motion is CSS only: 250 ms field reveal, 150 ms heading and error fade, 350 ms
+  confirmation. All of it is off under `prefers-reduced-motion`.
+- The navigation highlights the section crossing a line 40% down the viewport, so tall
+  sections such as Contact are marked correctly (applies to People as well).
+
+Draft copy awaiting Liam's approval in V3: the three contact headings and their lead lines,
+field labels and error messages, the confirmation text.

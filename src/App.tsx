@@ -8,6 +8,7 @@ import Team from "./sections/Team";
 import YourStories from "./sections/YourStories";
 import { OpsHero, OpsServices, OpsAbout, OpsApproach, OpsTeam } from "./sections/OperationsSections";
 import Contact from "./sections/Contact";
+import OpsContact from "./sections/OpsContact";
 import Footer from "./components/layout/Footer";
 import LiamStory from "./pages/LiamStory";
 import OperationsLiam from "./pages/OperationsLiam";
@@ -28,7 +29,7 @@ function DivisionHome({ division }: { division: DivisionKey }) {
         <OpsAbout />
         <OpsApproach />
         <OpsTeam />
-        <Contact division="operations" />
+        <OpsContact />
       </main>
       <Footer social={false} />
     </div>
