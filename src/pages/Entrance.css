@@ -93,13 +93,11 @@
   .entrance__panel:hover .entrance__arrow { transform: translateX(15%); }
 }
 
-/* Entrance refinement: everything is usable at first paint; the photographs only settle. */
+/* Entrance refinement: labels and links never wait for motion; only the photographs settle. */
 @media (prefers-reduced-motion: no-preference) {
   .entrance__image { animation: entrance-settle 900ms var(--ease-out) both; }
-  .entrance__label, .entrance__arrow { animation: entrance-rise 520ms var(--ease-out) both; }
 }
 @keyframes entrance-settle { from { scale: 1.06; } }
-@keyframes entrance-rise { from { opacity: .001; translate: 0 10px; } }
 
 /* Phones: People above Operations, both reachable without scrolling on a typical screen. */
 @media (max-width: 720px) {
