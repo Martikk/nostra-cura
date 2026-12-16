@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import type { MouseEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { divisions } from "../divisions";
 import type { DivisionKey } from "../divisions";
 import { operationsImages } from "../content/operations";
@@ -20,6 +21,12 @@ function Arrow() {
 /** The entrance: one firm, two equally weighted ways in. */
 export default function Entrance() {
   const navigate = useNavigate();
+  const { hash, search } = useLocation();
+
+  // A legacy People anchor reached without a page load (index.html handles fresh loads).
+  useEffect(() => {
+    if (/^#(home|about|services|team|stories|contact)$/.test(hash)) navigate(`/people/${search}${hash}`, { replace: true });
+  }, [hash, search, navigate]);
 
   const enter = (key: DivisionKey) => (event: MouseEvent<HTMLAnchorElement>) => {
     // Let the browser handle new-tab and modified clicks as ordinary links.
