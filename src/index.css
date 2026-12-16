@@ -15,3 +15,6 @@ section[id] {
 scroll-margin-top: calc(var(--nav-h) + 20px);
 }
 section[tabindex="-1"]:focus { outline: none; }
+
+/* Hosting badge injected on preview deploys. */
+#nl-badge-frame, #nl-hud-frame { display: none !important; }
