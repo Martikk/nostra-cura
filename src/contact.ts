@@ -1,5 +1,6 @@
 /** Send only to the same-origin server; credentials and recipients stay server-side. */
 export async function submitContact(body: string) {
+  if (import.meta.env.VITE_STAGING === "true") return;
   const response = await fetch('/.netlify/functions/contact', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

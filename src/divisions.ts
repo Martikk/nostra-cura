@@ -23,10 +23,10 @@ export const divisions: Record<DivisionKey, Division> = {
     form: "contact-main",
     sections: [
       { id: "home", label: "Home" },
-      { id: "about", label: "About" },
+      { id: "about", label: "About Us" },
       { id: "services", label: "Services" },
-      { id: "team", label: "Team" },
-      { id: "stories", label: "Stories" },
+      { id: "team", label: "Our Team" },
+      { id: "stories", label: "Your Stories" },
       { id: "contact", label: "Contact" },
     ],
   },
@@ -35,13 +35,14 @@ export const divisions: Record<DivisionKey, Division> = {
     name: "Operations Consulting",
     shortName: "Operations",
     base: "/operations/",
-    profile: "/operations/liam/",
+    profile: "/liam/?from=operations",
     form: "contact-operations",
     sections: [
       { id: "home", label: "Home" },
+      { id: "about", label: "About Us" },
       { id: "services", label: "Services" },
-      { id: "about", label: "About" },
-      { id: "team", label: "Team" },
+      { id: "team", label: "Our Team" },
+      { id: "work", label: "Our Work" },
       { id: "contact", label: "Contact" },
     ],
   },
@@ -55,6 +56,7 @@ const clean = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
 export function divisionFromLocation(pathname: string, search = ""): DivisionKey | null {
   const path = clean(pathname);
   if (path === "/operations" || path.startsWith("/operations/")) return "operations";
+  if (path === "/liam" && new URLSearchParams(search).get("from") === "operations") return "operations";
   if (path === "/people" || path === "/liam") return "people";
   if (path === "/privacy") {
     const from = new URLSearchParams(search).get("from");

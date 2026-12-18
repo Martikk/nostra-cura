@@ -1,8 +1,5 @@
-import { operationsServices, operationsImages } from "../content/operations";
-import type { DivisionKey } from "../divisions";
-import SectionCarousel from "../components/SectionCarousel";
 import type { CarouselSlide } from "../components/SectionCarousel";
-const slides: CarouselSlide[] = [
+export const peopleServices: CarouselSlide[] = [
   {
     "title": "Individuals",
     "lead": "Practical support for personal and professional challenges.",
@@ -31,7 +28,3 @@ const slides: CarouselSlide[] = [
     }
   }
 ];
-export default function Services({ division = "people" }: { division?: DivisionKey }) {
- if (division === "operations") return <SectionCarousel id="services" title="OUR SERVICES" background={operationsImages.services} slides={operationsServices} />;
- return <SectionCarousel id="services" title="OUR SERVICES" background="https://res.cloudinary.com/dzytbkc5l/image/upload/v1760976795/liam/Services_xctjkn.jpg" slides={slides} />;
-}

@@ -1,105 +1,20 @@
 import ContactSuccess from "../components/ContactSuccess";
 import { submitContact } from "../contact";
 import { FiMail, FiUsers, FiSend, FiLock } from "react-icons/fi";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Footer from "../components/layout/Footer";
 import "./LiamStory.css";
 import { Toaster, toast } from 'react-hot-toast';
 
-/* === Магнитные бейджи/пиллы — отключаем на тач, оптимизируем через rAF === */
-function useMagnetic() {
-
-  const hoverCapable =
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(hover: hover) and (pointer: fine)").matches &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (!hoverCapable) {
-    return {
-      onMove: () => {},
-      onLeave: () => {},
-    };
-  }
-
-  let raf = 0;
-  const onMove = (e: React.PointerEvent<HTMLElement>) => {
-    const el = e.currentTarget as HTMLElement;
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      el.style.setProperty("--x", `${x}px`);
-      el.style.setProperty("--y", `${y}px`);
-      const mx = (x / rect.width - 0.5) * 2; // -1..1
-      const my = (y / rect.height - 0.5) * 2;
-      el.style.setProperty("--mx", `${mx}`);
-      el.style.setProperty("--my", `${my}`);
-    });
-  };
-
-  const onLeave = (e: React.PointerEvent<HTMLElement>) => {
-    const el = e.currentTarget as HTMLElement;
-    el.style.removeProperty("--x");
-    el.style.removeProperty("--y");
-    el.style.removeProperty("--mx");
-    el.style.removeProperty("--my");
-  };
-
-  return { onMove, onLeave };
-}
-
 export default function LiamStory() {
-  const rootRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const marquee=rootRef.current?.querySelector(".marquee");
-    if (!marquee) return;
-    const observer=new IntersectionObserver(([entry])=>marquee.classList.toggle("is-visible",entry.isIntersecting));
-    observer.observe(marquee); return ()=>observer.disconnect();
-  }, []);
-
-
-  type Theme = "light" | "dark";
-  const [theme, setTheme] = useState<Theme>("light");
-  useEffect(() => {
-    try { const saved = localStorage.getItem("liamTheme"); if (saved === "dark" || saved === "light") setTheme(saved); } catch { /* Storage may be unavailable. */ }
-  }, []);
-  const toggleTheme = () => setTheme((t) => {
-    const next = t === "light" ? "dark" : "light";
-    try { localStorage.setItem("liamTheme", next); } catch { /* Theme still works without storage. */ }
-    return next;
-  });
-
-
-
-  const magnet = useMagnetic();
-
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
 
   return (
     <main
       id="main-content"
-      ref={rootRef}
-      className={`liam ${theme === "light" ? "liam--light" : "liam--dark"}`}
+      className="liam liam--light"
     >
-      {/* Theme toggle */}
-      <button
-        type="button"
-        className="theme-toggle"
-        onClick={toggleTheme}
-        aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
-      >
-        <span className="theme-toggle__knob" />
-        <span className="theme-toggle__sun" aria-hidden>
-          ☀️
-        </span>
-        <span className="theme-toggle__moon" aria-hidden>
-          🌙
-        </span>
-      </button>
-
       {/* ===== WELCOME (split) ===== */}
       <section className="liam__welcome">
         <div className="welcome__inner container">
@@ -148,30 +63,30 @@ export default function LiamStory() {
 
           <div className="liam__badges">
             <span
-              className="badge is-magnetic"
-              onPointerMove={magnet.onMove}
-              onPointerLeave={magnet.onLeave}
+              className="badge"
+
+
             >
               15+ Years <em>in Construction</em>
             </span>
             <span
-              className="badge is-magnetic"
-              onPointerMove={magnet.onMove}
-              onPointerLeave={magnet.onLeave}
+              className="badge"
+
+
             >
               Red Seal Endorsed <em>Refrigeration Mechanic</em>
             </span>
             <span
-              className="badge is-magnetic"
-              onPointerMove={magnet.onMove}
-              onPointerLeave={magnet.onLeave}
+              className="badge"
+
+
             >
               PMP Certified <em>Project Manager</em>
             </span>
             <span
-              className="badge is-magnetic"
-              onPointerMove={magnet.onMove}
-              onPointerLeave={magnet.onLeave}
+              className="badge"
+
+
             >
               Founder &amp; Consultant <em>NCCG Inc.</em>
             </span>
@@ -343,7 +258,10 @@ export default function LiamStory() {
   <label htmlFor="name">Name*
     <input id="name" name="name" type="text" autoComplete="name" enterKeyHint="next" required placeholder="Your name" />
   </label>
-  <label htmlFor="phone">Phone
+  <label htmlFor="company">Company (optional)
+    <input id="company" name="company" autoComplete="organization" maxLength={160} placeholder="Your company" />
+  </label>
+  <label htmlFor="phone">Phone (optional)
     <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" placeholder="Your phone number" />
   </label>
   <label htmlFor="email">Email Address*
@@ -358,6 +276,7 @@ export default function LiamStory() {
 
   <button type="submit" disabled={sending} className="btn btn--submit"><FiSend aria-hidden="true" />{sending ? "Sending..." : "Send Message"}</button>
   <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <a href="/privacy/">Privacy Policy</a>.</p>
+  {import.meta.env.VITE_STAGING === "true" && <p className="contactcard__preview">Preview only. No email will be sent.</p>}
 </form>
 
           )}
@@ -365,7 +284,7 @@ export default function LiamStory() {
         </div>
       </section>
 <Toaster position="top-right" />
-      <Footer />
+      <Footer social={false} />
     </main>
   );
 }

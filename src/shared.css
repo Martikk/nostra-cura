@@ -1,0 +1,90 @@
+:root {
+  --paper: #f5f3ee;
+  --ink: #081b29;
+  --accent: #e6ba43;
+  --reading: "Manrope Variable", system-ui, sans-serif;
+  --headline: "Source Serif 4 Variable", Georgia, serif;
+}
+body { font-family:var(--reading); color:var(--paper) }
+body .nav .nav__links a,body .nav .switcher__btn {font-family:var(--reading);font-weight:600}
+body .entrance__image,body .footer {animation:none;transform:none;opacity:1}
+body .entrance__choices .entrance__panel:not(:hover){opacity:1}
+body .footer {background:#04111c}
+.cover,.tile-section,.work {box-sizing:border-box;padding:clamp(72px,8vw,124px) 6vw}
+.cover {
+  min-height:100svh;display:flex;align-items:center;
+  background:var(--ink) center/cover no-repeat;
+  color:var(--paper);padding-top:calc(72px + 6vw);
+}
+.cover--people {background-image:url(https://res.cloudinary.com/dzytbkc5l/image/upload/f_auto,q_auto,w_1600/v1766885184/liam/hero_2_m5kicm.png)}
+.cover--operations {background-image:url(/images/operations/hero.webp);background-position:70% center}
+.cover {box-shadow:inset 0 0 0 100vmax rgb(4 17 28 / 48%)}
+.cover h1 {font:600 clamp(38px,5.25vw,80px)/1.04 var(--headline);letter-spacing:-.025em;max-width:14ch;text-wrap:balance;margin:0}
+.cover p {font:500 clamp(17px,1.44vw,22px)/1.55 var(--reading);max-width:44ch;margin:24px 0 32px}
+.cover-actions {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+body .nc-action,body .nc-action:visited {font:650 16px/1.35 var(--reading);background:var(--accent);color:var(--ink);min-height:48px}
+body .cover-actions .nc-action:nth-child(2){background:var(--ink);color:var(--paper);border:1px solid var(--paper)}
+.tile-section,.work,#team.nc-section,#contact.contact {background:var(--ink);color:var(--paper)}
+.tile-section h2,.work h2,body .nc-section__title {font:600 clamp(36px,4vw,56px)/1.14 var(--headline);text-align:center;letter-spacing:-.02em;text-shadow:none;margin:0;color:inherit}
+.philosophy {display:flex;align-items:center;justify-content:center;text-align:center;gap:18px;color:var(--accent);font:bold clamp(19px,2vw,28px)/1.4 Georgia,serif;margin:18px auto 0}
+.philosophy:before,.philosophy:after {content:"";width:6vw;height:1px;background:currentColor}
+.tile-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:4%;max-width:1320px;margin:52px auto 0}
+.tile-grid article {display:flex;flex-direction:column;border-top:1px solid #83909a;padding-top:24px;align-items:flex-start}
+.tile-grid h3 {font:600 clamp(24px,2.1vw,33px)/1.15 var(--headline);margin:0;text-wrap:balance}
+.tile-grid p,.work p {font:450 17px/1.65 var(--reading);margin:0 0 18px}
+.tile-grid .tile-lead {font-weight:700;color:var(--accent);margin:18px 0;line-height:1.45}
+.tile-grid .nc-action {margin-top:auto}
+#services,#stories,#work {background:var(--paper);color:var(--ink)}
+#services .tile-lead {color:#755705}
+body :is(#services,#work) .nc-action {background:var(--ink);color:var(--paper)}
+body .nc-action:hover,body :is(#services,#work) .nc-action:hover {background:#f6d88b;color:var(--ink)}
+body .nc-section {min-height:0;padding:clamp(72px,8vw,116px) 5vw}
+.nc-section:before,#contact.contact:before,#contact.contact:after,.footer__topline {display:none}
+body .nc-stage {background:none;border:0;backdrop-filter:none;perspective:none}
+#stories .nc-card__text,#stories .nc-card__copy,#stories .nc-card__text p {color:var(--ink);text-shadow:none}
+#stories :is(.nc-arrow,.nc-dot:before,.nc-dot:after) {background:var(--ink);color:var(--paper)}
+.work {text-align:center}
+.work p {max-width:58ch;margin:24px auto 32px;white-space:pre-line}
+#contact.contact {min-height:calc(100svh - 72px);padding:96px 5vw 34px;box-sizing:border-box}
+#contact .contactcard,#contact-liam .contactcard {background:none;box-shadow:none;backdrop-filter:none;animation:none;border:0;padding:12px 0}
+:is(#contact,#contact-liam) .contactcard__form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+:is(#contact,#contact-liam) .contactcard__form > * {grid-column:1/-1}
+:is(#contact,#contact-liam) .contactcard__form > label:nth-of-type(-n+4) {grid-column:auto;min-width:0}
+:is(#contact,#contact-liam) .contactcard__form :is(input,textarea,label,button) {font:500 16px/1.4 var(--reading);box-sizing:border-box}
+:is(#contact,#contact-liam) .contactcard__form :is(input,textarea) {width:100%;min-width:0;padding:10px 12px}
+:is(#contact,#contact-liam) .contactcard__privacy {display:block;line-height:1.5}
+:is(#contact,#contact-liam) .contactcard__privacy svg {margin-right:6px}
+body .liam.liam--light,body .liam.liam--light section {background:var(--paper);color:var(--ink)}
+.liam .liam__hero-bg,.liam .liam__hero-glow,.liam .marquee,.liam section:before,.liam section:after {display:none}
+body .liam.liam--light :is(h1,h2,h3,p,blockquote,.contactcard__info p,.contactcard__email,.contactcard__privacy a,label,.contactcard__icon) {color:var(--ink);text-shadow:none}
+#contact-liam .contactcard__form :is(input,textarea) {color:var(--ink);background:#fff;border:1px solid #657581}
+#contact-liam .contactcard__form ::placeholder {color:#455461}
+#contact-liam .contactcard__form .btn {background:var(--ink);color:var(--paper)}
+body .liam .reveal {opacity:1;transform:none;animation:none}
+@media(max-width:960px){
+ .tile-grid {grid-template-columns:1fr;gap:28px;max-width:640px;margin-top:32px}
+}
+@media(max-width:700px){
+ .cover--operations {background-image:url(/images/operations/hero-mobile.webp)}
+ .cover--people {background-image:url(https://res.cloudinary.com/dzytbkc5l/image/upload/f_auto,q_auto,w_900/v1766885184/liam/hero_2_m5kicm.png)}
+ .cover-actions {gap:10px}
+ :is(#contact,#contact-liam) .contactcard__form {grid-template-columns:1fr}
+ .cover h1 {font-size:clamp(32px,9.5vw,50px)}
+}
+/* Keep navigation and form contrast independent of the surface underneath. */
+body header.nav {background:var(--ink);backdrop-filter:none}
+#stories .nc-dot::after {background:#83909a}
+#stories .nc-dot[aria-pressed=true]::after {background:var(--ink)}
+#stories .nc-arrow svg {color:var(--paper)}
+#contact-liam .contactcard :is(p,label,a,.contactcard__icon,.contactcard__welcome strong,.contactcard__privacy,.contactcard__info h3) {color:var(--ink)}
+#contact-liam .contactcard :is(.contactcard__icon,.contactcard__form,.contactcard__email-row) {border-color:#ab9564}
+#contact-liam .contactcard__form :is(input,textarea)::placeholder {color:#455461;opacity:1}
+#contact-liam .contactcard__form :focus-visible,#services :focus-visible,#stories :focus-visible,#work :focus-visible {outline:3px solid #805b0a;outline-offset:3px}
+#contact .contactcard__form :is(input,textarea) {border-color:#82919e}
+#contact-liam .contactcard__form .btn:focus-visible {outline-color:#805b0a}
+.tile-grid h3,.tile-grid .tile-lead {text-wrap:pretty}
+@media(min-width:961px){
+ .tile-grid {grid-template-rows:auto auto 1fr;column-gap:4%;row-gap:0}
+ .tile-grid article {display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:start}
+ .tile-grid .tile-body {display:flex;flex-direction:column;align-items:flex-start;height:100%}
+}

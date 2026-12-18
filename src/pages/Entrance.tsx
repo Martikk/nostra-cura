@@ -1,10 +1,7 @@
 import { useEffect } from "react";
-import type { MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { divisions } from "../divisions";
-import type { DivisionKey } from "../divisions";
 import { operationsImages } from "../content/operations";
-import { withViewTransition } from "../lib/transition";
 import "./Entrance.css";
 
 const peopleImage = (width: number) =>
@@ -28,16 +25,6 @@ export default function Entrance() {
     if (/^#(home|about|services|team|stories|contact)$/.test(hash)) navigate(`/people/${search}${hash}`, { replace: true });
   }, [hash, search, navigate]);
 
-  const enter = (key: DivisionKey) => (event: MouseEvent<HTMLAnchorElement>) => {
-    // Let the browser handle new-tab and modified clicks as ordinary links.
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const image = event.currentTarget.querySelector<HTMLElement>(".entrance__image");
-    // Only the chosen photograph carries the shared name, so it grows into that division's hero.
-    if (image) image.style.viewTransitionName = "division-stage";
-    withViewTransition(() => navigate(divisions[key].base));
-  };
-
   return (
     <main id="main-content" className="entrance">
       <header className="entrance__header">
@@ -47,7 +34,7 @@ export default function Entrance() {
       </header>
 
       <nav className="entrance__choices" aria-label="Choose a service">
-        <Link className="entrance__panel" to={divisions.people.base} onClick={enter("people")}>
+        <Link className="entrance__panel" to={divisions.people.base} >
           <img
             className="entrance__image entrance__image--people"
             src={peopleImage(1200)}
@@ -59,7 +46,7 @@ export default function Entrance() {
           <Arrow />
         </Link>
 
-        <Link className="entrance__panel" to={divisions.operations.base} onClick={enter("operations")}>
+        <Link className="entrance__panel" to={divisions.operations.base} >
           <img
             className="entrance__image entrance__image--operations"
             src={operationsImages.landing}

@@ -11,8 +11,8 @@ export default function ContactSuccess({ personal = false, onReset }: { personal
   return (
     <div className="contact-confirmation" role="status" tabIndex={-1} ref={confirmation}>
       <span className="contact-confirmation__icon"><FiCheck aria-hidden="true" /></span>
-      <h3>Message sent</h3>
-      <p>Thank you for reaching out.<br />{personal ? 'I’ll' : 'We’ll'} get back to you as soon as possible.</p>
+      <h3>{import.meta.env.VITE_STAGING === "true" ? "Test complete — no email sent" : "Message sent"}</h3>
+      {import.meta.env.VITE_STAGING !== "true" && <p>Thank you for reaching out.<br />{personal ? 'I’ll' : 'We’ll'} get back to you as soon as possible.</p>}
       <button type="button" className="btn" onClick={onReset}>Send another message</button>
     </div>
   );

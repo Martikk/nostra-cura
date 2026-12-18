@@ -1,10 +1,5 @@
 import type { CarouselSlide } from "../components/SectionCarousel";
 
-/**
- * Draft Operations Consulting copy for the preview site.
- * Service leads come from the Phase 1 designer brief; the paragraphs are drafts
- * awaiting Liam's approval. No client results, statistics or testimonials are stated.
- */
 export const operationsImages = {
   landing: "/images/operations/landing.webp",
   hero: "/images/operations/hero.webp",
@@ -19,43 +14,40 @@ export const operationsImages = {
 export const operationsAbout: CarouselSlide[] = [
   {
     title: "Our Vision",
-    lead: "Better construction businesses, built on clear operations.",
-    text: "Every project depends on the business behind it: how work is estimated, planned, tracked and handed over. When those basics are clear, teams spend less time reacting and more time building.\n\nWe believe well-run construction businesses create better projects, steadier workplaces and stronger communities.",
+    lead: "Better communities built by people in construction.",
+    text: "We believe that strong, well-managed construction businesses play an important role in building better communities. When businesses have the resources, systems and support they need to operate effectively, they are better positioned to provide stable employment, deliver quality work and create opportunities for others. Our vision is to contribute to a stronger construction industry that positively impacts the communities in which we live and work.",
   },
   {
     title: "Our Mission",
-    lead: "Helping construction businesses slow down, see clearly and operate better.",
-    text: "Running projects and a business at the same time leaves little room to step back. Estimates, schedules, costs and handoffs compete for the same attention.\n\nOur mission is to give owners and project teams practical support with the work behind the building, so decisions are made with clear information.",
+    lead: "Helping construction businesses navigate operational demands and responsibilities with confidence.",
+    text: "Operating a construction business comes with a wide range of demands, responsibilities and challenges. We believe businesses should have access to experienced professional support without the financial commitment of expanding their permanent workforce. Our mission is to provide practical and flexible support that helps businesses manage their workloads, make informed decisions and develop the capacity to operate effectively and grow with confidence.",
   },
   {
     title: "What We Do",
-    lead: "Practical operations support for construction businesses.",
-    text: "Nostra Cura Consulting Group Inc. works alongside owners, estimators and project teams. We provide project management support, estimating support and operations support, sized to what a job or a business needs.\n\nWe work with your existing team and systems and help where the pressure is highest.",
+    lead: "Flexible professional support for construction businesses.",
+    text: "We provide professional consulting services through three core areas: Project Management Support, Estimating Support and Operations Support. We work alongside business owners, management teams and existing personnel to provide additional resources, experience and expertise where needed. Whether assisting with individual assignments, ongoing workloads or operational improvements, our services are structured around the specific needs of each business and the level of support required.",
   },
 ];
 
 const contact = { label: "Contact Us", href: "/operations/#contact" };
-const proposal = { label: "Request a Proposal", href: "/operations/#contact" };
-const consultation = { label: "Book a Consultation", href: "/operations/#contact" };
-
 export const operationsServices: CarouselSlide[] = [
   {
     title: "Project Management Support",
-    lead: "Get help tracking costs, coordinating trades and closing out a job.",
-    text: "Demanding projects stretch even experienced teams. We support your project managers with coordination, cost tracking and closeout, so the job keeps moving and nothing is left open at the end.\n\nSupport can cover a single phase or run alongside your team for the length of the job.",
-    action: proposal,
+    lead: "Helping businesses manage project demands and responsibilities.",
+    text: "We provide project management support to construction businesses requiring additional resources, experience or expertise. From project planning and coordination to financial tracking and project closeout, we work alongside existing teams to help manage project demands and responsibilities. Our flexible approach allows businesses to access professional project management support when needed, without the commitment or additional overhead associated with increasing their permanent workforce.",
+    action: contact,
   },
   {
     title: "Estimating Support",
-    lead: "Get a quantity takeoff and scope review before the tender closes.",
-    text: "When bids stack up, estimating becomes the bottleneck. We help with quantity takeoffs, scope checks and tender preparation, so your numbers are complete before they go out.\n\nSend us the drawings and the closing date, and we will tell you what we can take on.",
-    action: proposal,
+    lead: "Helping businesses increase capacity and pursue new opportunities.",
+    text: "We provide estimating support to construction businesses looking to increase their estimating capacity or supplement their existing resources. From quantity takeoffs and cost development to scope reviews and tender preparation, we assist businesses in developing thorough and competitive estimates. Our flexible approach allows businesses to respond to fluctuating workloads and pursue new opportunities without the need to maintain additional permanent estimating resources.",
+    action: contact,
   },
   {
     title: "Operations Support",
-    lead: "Clarify who owns each handoff from estimating to delivery.",
-    text: "Work often slips in the gaps between people: between the estimate and the project team, between the office and the site. We help map those handoffs, agree who owns each one and set up simple routines that keep them working.\n\nThe aim is fewer surprises on a busy week.",
-    action: proposal,
+    lead: "Helping businesses improve processes and operational performance.",
+    text: "We provide operational support to construction businesses looking to improve how they function, manage responsibilities and address challenges. From reviewing existing processes and developing systems to organizational structure and performance management, we work alongside business owners and management teams to identify and implement practical improvements. Our flexible approach provides access to professional experience and expertise without the need to expand existing management teams.",
+    action: contact,
   },
 ];
 
@@ -65,7 +57,7 @@ export const operationsTeam: CarouselSlide[] = [
     lead: "Founder & Consultant",
     image: "https://res.cloudinary.com/dzytbkc5l/image/upload/f_auto,q_auto,w_440/liam/68ee59cb1509a05d8708757d_main_Liam_ewlmpq.jpg",
     imageAlt: "Liam Dillon portrait",
-    action: { label: "Liam’s Operations Profile", href: "/operations/liam/" },
+    action: { label: "Read Liam’s Story", href: "/liam/?from=operations" },
   },
   {
     title: "Join our team",
@@ -74,11 +66,5 @@ export const operationsTeam: CarouselSlide[] = [
   },
 ];
 
-export const operationsWork: CarouselSlide[] = [
-  {
-    title: "Project examples",
-    lead: "We publish examples of our work only with each client’s permission.",
-    text: "Each example will set out the challenge the client faced, what NCCG contributed and the result. Examples for Operations Consulting will be added here as they are approved.\n\nIn the meantime, we are glad to talk through relevant experience directly.",
-    action: consultation,
-  },
-];
+// Temporary copy until the first client-approved example is available.
+export const operationsWork = "We share project examples with client permission. Contact us to discuss experience relevant to your project.";

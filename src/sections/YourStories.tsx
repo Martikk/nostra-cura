@@ -15,5 +15,5 @@ const slides: CarouselSlide[] = [
   }
 ];
 export default function YourStories() {
- return <SectionCarousel id="stories" title="YOUR STORIES" background="https://res.cloudinary.com/dzytbkc5l/image/upload/v1760976796/liam/story_rmz1og.png" slides={slides} />;
+ return <SectionCarousel id="stories" title="Your Stories" slides={slides} />;
 }

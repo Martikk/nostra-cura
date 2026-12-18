@@ -7,7 +7,6 @@ const entrance = await readFile(new URL('../dist/index.html', import.meta.url), 
 // The People page keeps every guarantee the former home page had.
 const home = await readFile(new URL('../dist/people/index.html', import.meta.url), 'utf8');
 const operations = await readFile(new URL('../dist/operations/index.html', import.meta.url), 'utf8');
-const operationsLiam = await readFile(new URL('../dist/operations/liam/index.html', import.meta.url), 'utf8');
 const liam = await readFile(new URL('../dist/liam/index.html', import.meta.url), 'utf8');
 const notFound = await readFile(new URL('../dist/404.html', import.meta.url), 'utf8');
 for (const [name, html, path] of [['people',home,'/people/'],['operations',operations,'/operations/'],['liam',liam,'/liam/']]) {
@@ -28,7 +27,7 @@ test('routes have distinct titles and descriptions before JavaScript runs', () =
 test('404 is excluded from indexing and sitemap has exactly the live routes', async () => {
   assert.ok(notFound.includes(preview ? 'content="noindex,nofollow"' : 'content="noindex,follow"'));
   const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url),'utf8');
-  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),['https://nccg.ca/','https://nccg.ca/liam/','https://nccg.ca/operations/','https://nccg.ca/operations/liam/','https://nccg.ca/people/','https://nccg.ca/privacy/']);
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),['https://nccg.ca/','https://nccg.ca/liam/','https://nccg.ca/operations/','https://nccg.ca/people/','https://nccg.ca/privacy/']);
 });
 test('service calls to action do not link to missing pages', () => {
   assert.ok(home.includes('href="/people/#contact"'));
@@ -58,10 +57,10 @@ test('structured data matches each route and identifies the company', () => {
  assert.ok(a.some(node=>node['@type']==='WebPage' && node.url==='https://nccg.ca/people/'));
  assert.ok(b.some(node=>node['@type']==='ProfilePage' && node.mainEntity.name==='Liam Dillon'));
 });
-test('home prioritizes responsive hero images and defers section backgrounds', () => {
+test('home prioritizes responsive hero images and removes section backgrounds', () => {
  assert.ok(home.includes('rel="preload" as="image"'));
  assert.ok(home.includes('fetchpriority="high"'));
- assert.ok(home.includes('class="nc-section__background"'));
+ assert.ok(!home.includes('class="nc-section__background"'));
  assert.ok(home.includes('loading="lazy"'));
  assert.ok(home.includes('Read Liam’s Story'));
 });
@@ -110,30 +109,34 @@ test('legacy People anchors resolve to /people/ before the entrance renders', as
  assert.equal(visit('/operations/', '#contact'), null);
 });
 
-test('operations page carries its own content and keeps People content out', () => {
- for (const text of ['Building better businesses in construction.', 'Slow Down. See Clearly. Operate Better.', 'Project Management Support', 'Estimating Support', 'Operations Support', 'Quantity takeoffs', 'Our approach']) assert.ok(operations.includes(text), text);
- // Our Work stays hidden until an approved engagement can be shown.
- assert.ok(!operations.includes('id="work"'));
- assert.ok(!operations.includes('id="stories"'));
- assert.ok(!home.includes('id="work"'));
- assert.ok(home.includes('LIVES IN') && home.includes('id="stories"'));
- assert.ok(operations.includes('href="/operations/liam/"'));
- // The contact form opens with the request, not with thanks that have not been earned yet.
- for (const text of ['discuss your project.', 'Add company and phone', 'Prefer email?']) assert.ok(operations.includes(text), text);
- assert.ok(!operations.includes('Thank you for reaching out'));
+test('Rev1 uses the same structure and shared biography for both streams', async () => {
+ for(const [html,section,slogan] of [[home,'stories','Live Better.'],[operations,'work','Perform Better.']]){
+   const order = [...html.matchAll(/<section[^>]* id="([^"]+)"/g)].map(m=>m[1]);
+   assert.deepEqual(order,['home','about','services','team',section,'contact']);
+   const about=html.slice(html.indexOf('id="about"'),html.indexOf('id="services"'));
+   assert.ok(about.includes('Slow Down. See Clearly. '+slogan));
+   assert.equal(html.match(/<article>/g).length,6);
+   assert.ok(!html.includes('nc-section__background'));
+ }
+ for(const html of [home,operations,liam]) assert.match(html,/<form[^>]*class="contactcard__form"[\s\S]*?name="company"/);
+ assert.ok(operations.includes('href="/liam/?from=operations"'));
+ assert.ok(operations.includes('Helping construction businesses manage workloads, improve operations and enhance performance.'));
+ assert.ok(home.includes('Helping individuals and teams navigate decisions, responsibilities and pressure with confidence.'));
+ for(const text of ['Project Management Support','Estimating Support','Operations Support','From quantity takeoffs']) assert.ok(operations.includes(text));
+ const rules=await readFile(new URL('../dist/_redirects',import.meta.url),'utf8');
+ assert.ok(rules.includes('/operations/liam /liam/?from=operations 301!'));
 });
 
 test('every page offers both divisions and names the current one', () => {
- for (const [html, current] of [[home,'/people/'],[operations,'/operations/'],[liam,'/people/'],[operationsLiam,'/operations/']]) {
+ for (const [html, current] of [[home,'/people/'],[operations,'/operations/'],[liam,'/people/']]) {
   for (const href of ['/people/','/operations/']) assert.ok(html.includes(`href="${href}"`), href);
   assert.match(html, new RegExp(`<a[^>]*class="switcher__item is-current"[^>]*href="${current}"`));
  }
- assert.ok(operationsLiam.includes('href="/operations/#team"'));
 });
 
 test('routing rules serve each prerendered division route', async () => {
  const rules = await readFile(new URL('../dist/_redirects', import.meta.url), 'utf8');
- for (const path of ['/people','/operations','/operations/liam','/liam','/privacy']) assert.ok(rules.includes(`${path} ${path}/index.html 200`), path);
+ for (const path of ['/people','/operations','/liam','/privacy']) assert.ok(rules.includes(`${path} ${path}/index.html 200`), path);
 });
 
 test('production builds stay indexable; preview builds opt out', async () => {

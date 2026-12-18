@@ -1,8 +1,5 @@
-import { operationsAbout, operationsImages } from "../content/operations";
-import type { DivisionKey } from "../divisions";
-import SectionCarousel from "../components/SectionCarousel";
 import type { CarouselSlide } from "../components/SectionCarousel";
-const slides: CarouselSlide[] = [
+export const peopleAbout: CarouselSlide[] = [
   {
     "title": "Our Vision",
     "lead": "Better communities built by people in construction.",
@@ -19,7 +16,3 @@ const slides: CarouselSlide[] = [
     "text": "Nostra Cura Consulting Group Inc. works with individuals, teams, and businesses throughout the construction industry. We provide consulting services focused on personal development, leadership, workplace challenges, and everyday decision-making.\n\nThrough one-on-one conversations, group discussions, and structured workbooks, we help people identify challenges, develop practical tools and systems, and find ways to improve how they work, lead, and manage their responsibilities."
   }
 ];
-export default function About({ division = "people" }: { division?: DivisionKey }) {
- if (division === "operations") return <SectionCarousel id="about" title="ABOUT US" background={operationsImages.about} slides={operationsAbout} />;
- return <SectionCarousel id="about" title="ABOUT US" background="https://res.cloudinary.com/dzytbkc5l/image/upload/v1760976788/liam/2nd_dag9lb.png" slides={slides} />;
-}

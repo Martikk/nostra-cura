@@ -1,7 +1,6 @@
-import { flushSync } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { scrollToSection } from "../hooks/useHashScroll";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import "./SectionCarousel.css";
 
 export type CarouselSlide = {
@@ -19,55 +18,26 @@ export function CardAction({ action }: { action: NonNullable<CarouselSlide["acti
  // Client-side navigation keeps the visitor inside the chosen division without a reload.
  return <Link className="nc-action" to={action.href} onClick={() => { if (hash && trim(path) === trim(pathname)) scrollToSection(hash); }}>{action.label}</Link>;
 }
-export default function SectionCarousel({ id, title, background, slides }: {
- id: string; title: string; background: string; slides: CarouselSlide[];
+export default function SectionCarousel({ id, title, slides }: {
+ id: string; title: string; slides: CarouselSlide[];
 }) {
  const [index, setIndex] = useState(0);
  const stageRef = useRef<HTMLDivElement>(null);
- const animation = useRef<Animation | null>(null);
  const requestedIndex = useRef(0);
- const swapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
- useEffect(() => () => { if (swapTimer.current) clearTimeout(swapTimer.current); animation.current?.cancel(); }, []);
  const uid = useId();
  const pointer = useRef<{x:number;y:number} | null>(null);
- const change = (next: number, dir: number, keyboard = false) => {
+ const change = (next: number) => {
    const target = (next + slides.length) % slides.length;
    requestedIndex.current = target;
-   const frame = stageRef.current;
-   const start = frame ? getComputedStyle(frame).transform : "none";
-   const startOpacity = frame ? getComputedStyle(frame).opacity : "1";
-   if (swapTimer.current) clearTimeout(swapTimer.current);
-   animation.current?.cancel();
-   if (!frame || keyboard) { setIndex(target); return; }
-   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-     setIndex(target);
-     animation.current = frame.animate([{opacity:.45},{opacity:1}],{duration:160});
-     return;
-   }
-   const distance = Math.min(frame.clientWidth * .16, 96);
-   // Animate the complete surface; switch content during its invisible midpoint.
-   animation.current = frame.animate([
-     {transform:start === "none" ? "translateX(0px)" : start, opacity:startOpacity, offset:0, easing:"cubic-bezier(.23,1,.32,1)"},
-     {transform:`translateX(${-dir*distance}px)`, opacity:0, offset:.4},
-     {transform:`translateX(${dir*distance}px)`, opacity:0, offset:.401, easing:"cubic-bezier(.23,1,.32,1)"},
-     {transform:"translateX(0px)", opacity:1, offset:1}
-   ], {duration:300,easing:"linear"});
-   // State changes remain reliable even if the browser pauses the animation timeline.
-   swapTimer.current = setTimeout(() => {
-     flushSync(() => setIndex(target));
-     swapTimer.current = null;
-   }, 120);
+   setIndex(target);
  };
 
  return <section id={id} className="nc-section" aria-labelledby={`${uid}-heading`}>
-  <img className="nc-section__background" src={background.replace("/image/upload/", "/image/upload/f_auto,q_auto,w_1600/")}
-   srcSet={`${background.replace("/image/upload/", "/image/upload/f_auto,q_auto,w_900/")} 900w, ${background.replace("/image/upload/", "/image/upload/f_auto,q_auto,w_1600/")} 1600w`}
-   sizes="100vw" width="1600" height="1000" alt="" aria-hidden="true" loading="lazy" decoding="async" />
   <h2 id={`${uid}-heading`} className="nc-section__title">{title}</h2>
   <div className="nc-carousel" role="group" aria-roledescription="carousel" aria-label={title} tabIndex={0}
    onKeyDown={e => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault(); const dir = e.key === "ArrowRight" ? 1 : -1; change(requestedIndex.current + dir,dir,true);
+    e.preventDefault(); const dir = e.key === "ArrowRight" ? 1 : -1; change(requestedIndex.current + dir);
    }}>
    <div className="nc-stage" ref={stageRef}
     onPointerDown={e => {
@@ -78,7 +48,7 @@ export default function SectionCarousel({ id, title, background, slides }: {
     onPointerUp={e => {
      const start=pointer.current; pointer.current=null; if (!start) return;
      const dx=e.clientX-start.x,dy=e.clientY-start.y;
-     if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) { const dir=dx<0?1:-1; change(requestedIndex.current+dir,dir); }
+     if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) { const dir=dx<0?1:-1; change(requestedIndex.current+dir); }
     }}>
     {slides.map((slide,i) => <div key={i} id={`${uid}-slide-${i}`} className="nc-card" data-active={index===i}
      aria-hidden={index!==i} inert={index!==i} role="group" aria-roledescription="slide" aria-label={`${i+1} of ${slides.length}`}>
@@ -96,9 +66,9 @@ export default function SectionCarousel({ id, title, background, slides }: {
     </div>)}
    </div>
    <div className="nc-controls">
-    <button className="nc-arrow" type="button" aria-label={`Previous ${title.toLowerCase()} slide`} onClick={()=>change(requestedIndex.current-1,-1)}><Chevron back /></button>
-    <div className="nc-dots" role="group" aria-label="Choose a slide">{slides.map((slide,i)=><button key={i} type="button" className="nc-dot" aria-label={`Show ${slide.title ?? `story ${i+1}`}`} aria-pressed={index===i} aria-controls={`${uid}-slide-${i}`} onClick={()=>change(i,i>index?1:-1)} />)}</div>
-    <button className="nc-arrow" type="button" aria-label={`Next ${title.toLowerCase()} slide`} onClick={()=>change(requestedIndex.current+1,1)}><Chevron /></button>
+    <button className="nc-arrow" type="button" aria-label={`Previous ${title.toLowerCase()} slide`} onClick={()=>change(requestedIndex.current-1)}><Chevron back /></button>
+    <div className="nc-dots" role="group" aria-label="Choose a slide">{slides.map((slide,i)=><button key={i} type="button" className="nc-dot" aria-label={`Show ${slide.title ?? `story ${i+1}`}`} aria-pressed={index===i} aria-controls={`${uid}-slide-${i}`} onClick={()=>change(i)} />)}</div>
+    <button className="nc-arrow" type="button" aria-label={`Next ${title.toLowerCase()} slide`} onClick={()=>change(requestedIndex.current+1)}><Chevron /></button>
    </div>
    <span className="nc-sr" aria-live="polite" aria-atomic="true">{slides[index]?.title ?? `Story ${index+1}`} — {index+1} of {slides.length}</span>
   </div>

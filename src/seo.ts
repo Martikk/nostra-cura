@@ -24,11 +24,6 @@ const pages: Record<string, Page> = {
     description: "Meet Liam Dillon, founder of Nostra Cura Consulting Group. Discover his journey from the trades to leadership and his approach to supporting people in construction.",
     url: "/liam/",
   },
-  "/operations/liam": {
-    title: "Liam Dillon — Operations Consulting | NCCG",
-    description: "Liam Dillon leads Operations Consulting at Nostra Cura Consulting Group, supporting construction businesses with project management, estimating and operations.",
-    url: "/operations/liam/",
-  },
   "/privacy": {
     title: "Privacy Policy | NCCG",
     description: "How NCCG handles website enquiries, contact details and technical information, including the role of Netlify and Resend. Contact us about privacy.",
@@ -55,7 +50,7 @@ export function structuredData(path: string) {
  const page = pageMetadata(path);
  const person = { "@type": "Person", "@id": origin + "/liam#person", name: "Liam Dillon", jobTitle: "Founder & Consultant", url: origin + "/liam/", worksFor: { "@id": origin + "/#organization" } };
  const { "@context": context, ...company } = organization;
- const profile = page.url === origin + "/liam/" || page.url === origin + "/operations/liam/";
+ const profile = page.url === origin + "/liam/";
  return { "@context": context, "@graph": [company,
   { "@type": "WebSite", "@id": origin + "/#website", name: "Nostra Cura Consulting Group", url: origin, inLanguage: "en-CA", publisher: { "@id": origin + "/#organization" } },
   { "@type": profile ? "ProfilePage" : "WebPage", "@id": page.url + "#webpage", url: page.url, name: page.title, description: page.description, inLanguage: "en-CA", isPartOf: { "@id": origin + "/#website" }, ...(profile ? { mainEntity: person } : { about: { "@id": origin + "/#organization" } }) }

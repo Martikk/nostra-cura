@@ -1,17 +1,14 @@
 import Seo from "./components/Seo";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { operationsWork } from "./content/operations";
+import Tiles from "./sections/Tiles";
+import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Hero from "./sections/Hero";
-import About from "./sections/About";
-import Services from "./sections/Services";
 import Team from "./sections/Team";
 import YourStories from "./sections/YourStories";
-import { OpsHero, OpsServices, OpsAbout, OpsApproach, OpsTeam } from "./sections/OperationsSections";
 import Contact from "./sections/Contact";
-import OpsContact from "./sections/OpsContact";
 import Footer from "./components/layout/Footer";
 import LiamStory from "./pages/LiamStory";
-import OperationsLiam from "./pages/OperationsLiam";
 import Entrance from "./pages/Entrance";
 import { useHashScroll } from "./hooks/useHashScroll";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -20,31 +17,23 @@ import type { DivisionKey } from "./divisions";
 
 /** One scrolling page per division, built from the shared sections. */
 function DivisionHome({ division }: { division: DivisionKey }) {
-  // Operations has its own page rhythm: services first, then who we are and how we work.
-  if (division === "operations") return (
-    <div className="ops">
-      <main id="main-content">
-        <OpsHero />
-        <OpsServices />
-        <OpsAbout />
-        <OpsApproach />
-        <OpsTeam />
-        <OpsContact />
-      </main>
-      <Footer social={false} />
-    </div>
-  );
   return (
     <>
       <main id="main-content">
         <Hero division={division} />
-        <About division={division} />
-        <Services division={division} />
+        <Tiles division={division} kind="about" />
+        <Tiles division={division} kind="services" />
         <Team division={division} />
-        <YourStories />
+        {division === "people" ? <YourStories /> : (
+          <section className="work" id="work">
+            <h2>Our Work</h2>
+            <p>{operationsWork}</p>
+            <a className="nc-action" href="#contact">Contact Us</a>
+          </section>
+        )}
         <Contact division={division} />
       </main>
-      <Footer />
+      <Footer social={false} />
     </>
   );
 }
@@ -64,12 +53,12 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<Entrance />} />
-        <Route path="/people" element={<DivisionHome division="people" />} />
-        <Route path="/operations" element={<DivisionHome division="operations" />} />
+        <Route path="/people" element={<DivisionHome key={pathname} division="people" />} />
+        <Route path="/operations" element={<DivisionHome key={pathname} division="operations" />} />
 
         {/* Biographies */}
         <Route path="/liam" element={<LiamStory />} />
-        <Route path="/operations/liam" element={<OperationsLiam />} />
+        <Route path="/operations/liam" element={<Navigate replace to="/liam/?from=operations" />} />
 
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="*" element={<NotFound />} />
