@@ -115,7 +115,13 @@ test('Rev1 uses the same structure and shared biography for both streams', async
    assert.deepEqual(order,['home','about','services','team',section,'contact']);
    const about=html.slice(html.indexOf('id="about"'),html.indexOf('id="services"'));
    assert.ok(about.includes('Slow Down. See Clearly. '+slogan));
-   assert.equal(html.match(/<article>/g).length,6);
+   assert.equal(html.match(/role="tabpanel"/g).length,6);
+   assert.equal(html.match(/role="tablist"/g).length,2);
+   assert.equal(html.match(/aria-selected="true"/g).length,2);
+   for (const id of ['about', 'services']) {
+     assert.match(html,new RegExp('id="'+id+'-tab-0"[^>]*aria-selected="true"'));
+     assert.match(html,new RegExp('id="'+id+'-panel-0"[^>]*aria-hidden="false"'));
+   }
    assert.ok(!html.includes('nc-section__background'));
  }
  for(const html of [home,operations,liam]) assert.match(html,/<form[^>]*class="contactcard__form"[\s\S]*?name="company"/);
@@ -125,6 +131,23 @@ test('Rev1 uses the same structure and shared biography for both streams', async
  for(const text of ['Project Management Support','Estimating Support','Operations Support','From quantity takeoffs']) assert.ok(operations.includes(text));
  const rules=await readFile(new URL('../dist/_redirects',import.meta.url),'utf8');
  assert.ok(rules.includes('/operations/liam /liam/?from=operations 301!'));
+});
+
+test('permission notices replace story and project cards and link to the matching contact form', () => {
+ for (const [html, id, stream, message] of [
+   [home, 'stories', 'people', 'We share the experiences of individuals and teams we work with, with their permission. Contact us to learn more about how we can support you.'],
+   [operations, 'work', 'operations', 'We share examples of our work with businesses, with their permission. Contact us to discuss how we can support your business.']
+ ]) {
+   const section = html.split('id="'+id+'"')[1].split('</section>')[0];
+   assert.ok(section.includes(message));
+   assert.ok(section.includes('href="/'+stream+'/#contact"'));
+   assert.ok(!section.includes('nc-carousel'));
+ }
+});
+test('Operations retains two paragraphs for each of the six selections', () => {
+ const panels = [...operations.matchAll(/<article [^>]*>(.*?)<\/article>/gs)];
+ assert.equal(panels.length,6);
+ for (const panel of panels) assert.equal(panel[1].match(/<p>/g).length,2);
 });
 
 test('every page offers both divisions and names the current one', () => {

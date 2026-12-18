@@ -23,26 +23,17 @@ body .footer {background:#04111c}
 .cover p {font:500 clamp(17px,1.44vw,22px)/1.55 var(--reading);max-width:44ch;margin:24px 0 32px}
 .cover-actions {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 body .nc-action,body .nc-action:visited {font:650 16px/1.35 var(--reading);background:var(--accent);color:var(--ink);min-height:48px}
-body .cover-actions .nc-action:nth-child(2){background:var(--ink);color:var(--paper);border:1px solid var(--paper)}
 .tile-section,.work,#team.nc-section,#contact.contact {background:var(--ink);color:var(--paper)}
 .tile-section h2,.work h2,body .nc-section__title {font:600 clamp(36px,4vw,56px)/1.14 var(--headline);text-align:center;letter-spacing:-.02em;text-shadow:none;margin:0;color:inherit}
 .philosophy {display:flex;align-items:center;justify-content:center;text-align:center;gap:18px;color:var(--accent);font:bold clamp(19px,2vw,28px)/1.4 Georgia,serif;margin:18px auto 0}
 .philosophy:before,.philosophy:after {content:"";width:6vw;height:1px;background:currentColor}
-.tile-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:4%;max-width:1320px;margin:52px auto 0}
-.tile-grid article {display:flex;flex-direction:column;border-top:1px solid #83909a;padding-top:24px;align-items:flex-start}
-.tile-grid h3 {font:600 clamp(24px,2.1vw,33px)/1.15 var(--headline);margin:0;text-wrap:balance}
-.tile-grid p,.work p {font:450 17px/1.65 var(--reading);margin:0 0 18px}
-.tile-grid .tile-lead {font-weight:700;color:var(--accent);margin:18px 0;line-height:1.45}
-.tile-grid .nc-action {margin-top:auto}
 #services,#stories,#work {background:var(--paper);color:var(--ink)}
 #services .tile-lead {color:#755705}
-body :is(#services,#work) .nc-action {background:var(--ink);color:var(--paper)}
-body .nc-action:hover,body :is(#services,#work) .nc-action:hover {background:#f6d88b;color:var(--ink)}
+body :is(#services,#work,#stories) .nc-action {background:var(--ink);color:var(--paper)}
+body .nc-action:hover,body :is(#services,#work,#stories) .nc-action:hover {background:#f6d88b;color:var(--ink)}
 body .nc-section {min-height:0;padding:clamp(72px,8vw,116px) 5vw}
 .nc-section:before,#contact.contact:before,#contact.contact:after,.footer__topline {display:none}
 body .nc-stage {background:none;border:0;backdrop-filter:none;perspective:none}
-#stories .nc-card__text,#stories .nc-card__copy,#stories .nc-card__text p {color:var(--ink);text-shadow:none}
-#stories :is(.nc-arrow,.nc-dot:before,.nc-dot:after) {background:var(--ink);color:var(--paper)}
 .work {text-align:center}
 .work p {max-width:58ch;margin:24px auto 32px;white-space:pre-line}
 #contact.contact {min-height:calc(100svh - 72px);padding:96px 5vw 34px;box-sizing:border-box}
@@ -62,7 +53,6 @@ body .liam.liam--light :is(h1,h2,h3,p,blockquote,.contactcard__info p,.contactca
 #contact-liam .contactcard__form .btn {background:var(--ink);color:var(--paper)}
 body .liam .reveal {opacity:1;transform:none;animation:none}
 @media(max-width:960px){
- .tile-grid {grid-template-columns:1fr;gap:28px;max-width:640px;margin-top:32px}
 }
 @media(max-width:700px){
  .cover--operations {background-image:url(/images/operations/hero-mobile.webp)}
@@ -73,18 +63,87 @@ body .liam .reveal {opacity:1;transform:none;animation:none}
 }
 /* Keep navigation and form contrast independent of the surface underneath. */
 body header.nav {background:var(--ink);backdrop-filter:none}
-#stories .nc-dot::after {background:#83909a}
-#stories .nc-dot[aria-pressed=true]::after {background:var(--ink)}
-#stories .nc-arrow svg {color:var(--paper)}
 #contact-liam .contactcard :is(p,label,a,.contactcard__icon,.contactcard__welcome strong,.contactcard__privacy,.contactcard__info h3) {color:var(--ink)}
 #contact-liam .contactcard :is(.contactcard__icon,.contactcard__form,.contactcard__email-row) {border-color:#ab9564}
 #contact-liam .contactcard__form :is(input,textarea)::placeholder {color:#455461;opacity:1}
 #contact-liam .contactcard__form :focus-visible,#services :focus-visible,#stories :focus-visible,#work :focus-visible {outline:3px solid #805b0a;outline-offset:3px}
 #contact .contactcard__form :is(input,textarea) {border-color:#82919e}
 #contact-liam .contactcard__form .btn:focus-visible {outline-color:#805b0a}
-.tile-grid h3,.tile-grid .tile-lead {text-wrap:pretty}
-@media(min-width:961px){
- .tile-grid {grid-template-rows:auto auto 1fr;column-gap:4%;row-gap:0}
- .tile-grid article {display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:start}
- .tile-grid .tile-body {display:flex;flex-direction:column;align-items:flex-start;height:100%}
+
+/* Each section fills the area below the fixed header but grows with text zoom. */
+.division-home {padding-top:var(--nav-h)}
+.division-home > section[id] {
+  box-sizing:border-box;
+  min-height:calc(100dvh - var(--nav-h));
+  scroll-margin-top:var(--nav-h);
+  padding-block:clamp(28px,5dvh,74px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.division-home > #home {align-items:flex-start}
+.division-home > #contact {overflow:visible}
+.division-home .work p {font:500 clamp(18px,1.5vw,23px)/1.6 var(--reading);text-wrap:balance;max-width:54ch}
+.cover-actions {gap:clamp(16px,2vw,36px)}
+body .cover-actions .nc-action:nth-child(2) {
+  border:0;box-shadow:none;background:none;color:#fff;padding-inline:2px;
+  text-decoration:underline;text-underline-offset:6px;text-decoration-color:#ffffff90;
+}
+.cover-actions .nc-action:nth-child(2)::after {content:"↓";font-size:1.25em;margin-left:8px}
+body .cover-actions .nc-action:nth-child(2):hover {color:var(--accent);text-decoration-color:currentColor}
+.selection {
+  width:min(1140px,100%);display:grid;grid-template-columns:30% 1fr;
+  gap:8%;align-items:start;margin-top:clamp(36px,7dvh,84px);
+}
+#services .selection {grid-template-columns:1fr 32%}
+#services [role=tablist] {grid-area:1/2}
+.selection [role=tablist] {display:flex;flex-direction:column;border-left:1px solid #87929b}
+.selection button {
+  background:none;border:0;color:inherit;cursor:pointer;text-align:left;
+  font:550 clamp(18px,1.52vw,24px)/1.35 var(--reading);
+  padding:17px 0 17px clamp(16px,2vw,34px);min-height:48px;
+  position:relative;transition:color 150ms ease;
+}
+.selection button[aria-selected=true] {font-weight:750}
+.selection button[aria-selected=true]::before {
+  content:"";position:absolute;inset:5px auto 5px -2px;width:4px;background:var(--accent);
+}
+/* Reserve the tallest panel on wide screens to keep the selector still. */
+.selection article {min-width:0;grid-area:1/2}
+#services article {grid-area:1/1}
+.selection article[aria-hidden=true] {visibility:hidden;pointer-events:none}
+.selection h3 {font:600 clamp(29px,2.7vw,42px)/1.15 var(--headline);margin:0;letter-spacing:-.015em}
+.selection p {font:450 clamp(16px,1.22vw,19px)/1.6 var(--reading);margin:16px 0 0;max-width:68ch}
+.selection .tile-lead {font-size:clamp(18px,1.42vw,22px);font-weight:650;line-height:1.4;margin-top:12px}
+.selection .nc-action {margin-top:26px}
+#about :is(.tile-lead,button[aria-selected=true]) {color:var(--accent)}
+#services button[aria-selected=true] {color:#755705}
+.division-home :is(button,a,[role=tabpanel]):focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+.division-home :is(#services,#stories,#work) :focus-visible {outline-color:#805b0a}
+@media(hover:hover) and (pointer:fine) {
+  #about .selection button:hover {color:var(--accent)}
+  #services .selection button:hover {color:#755705}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .selection:has(button:focus:not(:focus-visible)) article[aria-hidden=false] {animation:selection-in 160ms ease-out}
+}
+@keyframes selection-in {from {opacity:.55} to {opacity:1}}
+@media(min-width:901px) and (max-height:820px) {
+  .division-home > section[id] {padding-block:22px}
+  .selection {margin-top:32px;gap:5%}
+  .selection p {line-height:1.5;margin-top:12px;font-size:16px}
+  .selection .tile-lead {font-size:18px}
+  .selection .nc-action {margin-top:18px}
+  .tile-section h2,body .nc-section__title {font-size:42px}
+  .philosophy {margin-top:10px;font-size:22px}
+}
+@media(max-width:900px) {
+  .division-home > section[id]:not(#home) {min-height:0;padding-block:56px}
+  .selection,#services .selection {grid-template-columns:1fr;gap:28px;margin-top:32px;max-width:660px}
+  #services [role=tablist] {grid-area:auto}
+  .selection button {padding-block:11px;scroll-margin-top:calc(var(--nav-h) + 10px)}
+  .selection article[aria-hidden=true] {display:none}
+  .selection article,#services article {grid-area:auto;scroll-margin-top:calc(var(--nav-h) + 12px)}
+  .cover-actions {gap:12px 22px}
 }

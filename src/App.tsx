@@ -1,11 +1,10 @@
 import Seo from "./components/Seo";
-import { operationsWork } from "./content/operations";
+import { CardAction } from "./components/SectionCarousel";
 import Tiles from "./sections/Tiles";
 import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Hero from "./sections/Hero";
 import Team from "./sections/Team";
-import YourStories from "./sections/YourStories";
 import Contact from "./sections/Contact";
 import Footer from "./components/layout/Footer";
 import LiamStory from "./pages/LiamStory";
@@ -13,24 +12,25 @@ import Entrance from "./pages/Entrance";
 import { useHashScroll } from "./hooks/useHashScroll";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
-import type { DivisionKey } from "./divisions";
+import { sectionHref, type DivisionKey } from "./divisions";
 
 /** One scrolling page per division, built from the shared sections. */
 function DivisionHome({ division }: { division: DivisionKey }) {
+  const people = division === "people";
   return (
     <>
-      <main id="main-content">
+      <main id="main-content" className="division-home">
         <Hero division={division} />
         <Tiles division={division} kind="about" />
         <Tiles division={division} kind="services" />
         <Team division={division} />
-        {division === "people" ? <YourStories /> : (
-          <section className="work" id="work">
-            <h2>Our Work</h2>
-            <p>{operationsWork}</p>
-            <a className="nc-action" href="#contact">Contact Us</a>
-          </section>
-        )}
+        <section className="work" id={people ? "stories" : "work"}>
+          <h2>{people ? "Your Stories" : "Our Work"}</h2>
+          <p>{people
+            ? "We share the experiences of individuals and teams we work with, with their permission. Contact us to learn more about how we can support you."
+            : "We share examples of our work with businesses, with their permission. Contact us to discuss how we can support your business."}</p>
+          <CardAction action={{ label: "Contact Us", href: sectionHref(division, "contact") }} />
+        </section>
         <Contact division={division} />
       </main>
       <Footer social={false} />

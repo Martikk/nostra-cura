@@ -1,21 +1,10 @@
 import { scrollToSection } from "../../hooks/useHashScroll";
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { divisionFromLocation, divisionList, divisions, isDivisionHome, sectionHref, switchTarget } from "../../divisions";
 import type { DivisionKey } from "../../divisions";
 import { withViewTransition } from "../../lib/transition";
 import "./Navbar.css";
-
-/** Читаем CSS-переменную --nav-h (fallback 92px) */
-function useNavOffset(fallback = 92) {
-  return useMemo(() => {
-    if (typeof window === "undefined") return fallback;
-    const root = getComputedStyle(document.documentElement);
-    const raw = root.getPropertyValue("--nav-h").trim();
-    const px = parseInt(raw.replace("px", ""), 10);
-    return Number.isFinite(px) ? px + 12 /* небольшой зазор */ : fallback;
-  }, [fallback]);
-}
 
 function Check() {
   return <svg className="switcher__check" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>;
@@ -37,24 +26,27 @@ export default function Navbar() {
   const switchRef = useRef<HTMLDivElement>(null);
   const switchBtnRef = useRef<HTMLButtonElement>(null);
   const switchId = useId();
-  const NAV_OFFSET = useNavOffset();
-
-  // Подсветка текущей секции (работает только на главной странице дивизиона)
+  // Track the section at the centre of the usable viewport, including after resize.
   useEffect(() => {
     if (!isHome) return;
-    const observers: IntersectionObserver[] = [];
-    division.sections.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const io = new IntersectionObserver(
-        ([entry]) => entry.isIntersecting && setActive(id),
-        { threshold: 0, rootMargin: "-40% 0px -59% 0px" }
-      );
-      io.observe(el);
-      observers.push(io);
-    });
-    return () => observers.forEach((o) => o.disconnect());
-  }, [NAV_OFFSET, isHome, division]);
+    const header = document.querySelector("header.nav");
+    const sections = division.sections.map(({ id }) => document.getElementById(id));
+    const update = () => {
+      const mid = (window.innerHeight + (header?.clientHeight ?? 0)) / 2;
+      const current = sections.find(section => {
+        const bounds = section?.getBoundingClientRect();
+        return bounds && bounds.top <= mid && bounds.bottom > mid;
+      });
+      if (current) setActive(current.id);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [isHome, division]);
 
   // Блокируем скролл страницы при открытом меню
   useEffect(() => {

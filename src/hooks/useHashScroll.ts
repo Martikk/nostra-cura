@@ -4,8 +4,9 @@ import { useLocation } from "react-router-dom";
 export function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  // Sections reserve their own header space; Home must always return to zero.
-  const top = id === "home" ? 0 : el.getBoundingClientRect().top + window.scrollY;
+  const header = el.parentElement?.classList.contains("division-home")
+    ? document.querySelector("header.nav")?.getBoundingClientRect().height ?? 0 : 0;
+  const top = id === "home" ? 0 : el.getBoundingClientRect().top + window.scrollY - header;
   window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   // Keyboard and screen-reader users continue from the section they asked for.
   if (id !== "home") {
