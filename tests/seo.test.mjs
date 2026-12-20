@@ -62,7 +62,7 @@ test('home prioritizes responsive hero images and removes section backgrounds', 
  assert.ok(home.includes('fetchpriority="high"'));
  assert.ok(!home.includes('class="nc-section__background"'));
  assert.ok(home.includes('loading="lazy"'));
- assert.ok(home.includes('Read Liam’s Story'));
+ assert.ok(home.includes('Read Liam’s story'));
 });
 
 test('domain migration precedes local routing and preserves paths', async () => {
@@ -170,5 +170,22 @@ test('production builds stay indexable; preview builds opt out', async () => {
  } else {
   assert.ok(!robots.includes('Disallow: /'));
   for (const html of [entrance, home, operations]) assert.ok(html.includes('name="robots" content="index,follow'));
+ }
+});
+
+test('Rev2 separates recruitment from profiles and keeps full service headings', () => {
+ for (const html of [home,operations]) {
+   const team = html.split('id="team"')[1].split('</section>')[0];
+   assert.ok(team.includes('Join our team →'));
+   assert.ok(team.includes('aria-controls="team-stage"'));
+   assert.ok(!/nc-dots|nc-arrow|team-paging/.test(team));
+   assert.ok(team.includes('Read Liam’s story'));
+   assert.ok(html.includes('Explore services'));
+ }
+ for(const [i,label] of ['Projects','Estimating','Operations'].entries()) {
+   assert.match(operations, new RegExp('id="services-tab-'+i+'"[^>]*>'+label+'</button>'));
+ }
+ for(const heading of ['Project Management Support','Estimating Support','Operations Support']) {
+   assert.ok(operations.includes('<h3>'+heading+'</h3>'));
  }
 });

@@ -147,3 +147,53 @@ body .cover-actions .nc-action:nth-child(2):hover {color:var(--accent);text-deco
   .selection article,#services article {grid-area:auto;scroll-margin-top:calc(var(--nav-h) + 12px)}
   .cover-actions {gap:12px 22px}
 }
+
+/* Rev 2. Shared actions, balanced selectors and team states. */
+body :is(.division-home,.liam) .nc-action,
+body :is(#contact,#contact-liam) .contactcard :is(.btn--submit,.contact-confirmation .btn) {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;width:fit-content;
+  box-sizing:border-box;min-height:50px;padding:12px 27px;max-width:100%;
+  font:600 16px/1.4 var(--reading);letter-spacing:normal;text-transform:none;
+  border:0;border-radius:999px;box-shadow:none;text-decoration:none;
+  transition:color 150ms ease,background-color 150ms ease;
+}
+body #contact .contactcard :is(.btn--submit,.contact-confirmation .btn),
+body #home .nc-action:first-child,body #team .nc-action {color:var(--ink);background:#dfb539}
+body #contact-liam .contactcard :is(.btn--submit,.contact-confirmation .btn) {color:var(--paper);background:var(--ink)}
+body :is(#contact,#contact-liam) .contactcard :is(.btn--submit,.contact-confirmation .btn):hover,
+body #home .nc-action:first-child:hover,body #team .nc-action:hover {background:#f4d477;color:var(--ink)}
+body #home .cover-actions .nc-action:nth-child(2) {padding-inline:0;border:0;text-decoration:none;box-shadow:none}
+.cover-actions .nc-action:nth-child(2)::after {margin-left:0;font-size:1.15em}
+.selection {align-items:center}
+.selection button {font:500 clamp(16px,1.2vw,18px)/1.35 var(--reading);padding:10px 0 10px 22px;min-height:46px}
+.selection button[aria-selected=true] {font-weight:500}
+.selection button[aria-selected=true]::before {left:-1.5px;width:2px}
+.selection h3,.team-stage h3 {font:600 clamp(26px,2.05vw,32px)/1.15 var(--headline);margin:0}
+.selection p {font:450 clamp(16px,1.16vw,18px)/1.7 var(--reading);margin:20px 0 0;max-width:64ch}
+.selection .tile-lead {font-size:clamp(18px,1.34vw,20px);font-weight:600;line-height:1.45;margin-top:18px}
+@media(hover:hover) and (pointer:fine){
+  #about .selection button:not([aria-selected=true]):hover {color:#f8dc93}
+  #services .selection button:not([aria-selected=true]):hover {color:#936b16}
+}
+@media(min-width:901px){
+ .selection {width:min(986px,100%);grid-template-columns:3fr 7fr;gap:7%;margin-top:clamp(50px,8dvh,88px);min-height:clamp(360px,46dvh,460px)}
+ #services .selection {grid-template-columns:7fr 3fr;min-height:clamp(410px,52dvh,510px)}
+}
+@media(min-width:901px) and (max-height:820px){
+ .selection p {line-height:1.62;margin-top:17px}
+}
+#team .team-stage {display:grid;width:min(750px,100%);align-items:center;margin:clamp(12px,3vh,40px) auto}
+.team-stage > div {grid-area:1/1}
+.team-stage [aria-hidden=true] {visibility:hidden;pointer-events:none}
+.team-member {display:flex;justify-content:center;align-items:center;gap:clamp(38px,6vw,96px)}
+.team-member img {width:clamp(220px,18vw,264px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 30%}
+.team-member p {font:600 18px/1.5 var(--reading);color:var(--accent);margin:12px 0 26px}
+.team-invite {text-align:center}
+.team-invite p {font:450 17px/1.7 var(--reading);margin:20px auto 26px;max-width:56ch}
+#team button {min-height:46px;min-width:46px;padding:8px;border:0;background:none;color:var(--paper);font:600 16px/1.4 var(--reading);cursor:pointer;transition:color 150ms ease}
+#team button:hover {color:var(--accent)}
+#team .team-paging button {font-size:24px}
+@media(max-width:650px){
+ .team-member {flex-direction:column;text-align:center;gap:24px}
+ .team-member img {width:180px}
+}

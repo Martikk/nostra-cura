@@ -13,6 +13,7 @@ const content = {
 export default function Tiles({ division, kind }: { division: DivisionKey; kind: "about" | "services" }) {
   const stream = content[division];
   const items = stream[kind];
+  const labels = division === "operations" && kind === "services" ? ["Projects", "Estimating", "Operations"] : null;
   const [active, setActive] = useState(0);
   function move(event: KeyboardEvent<HTMLButtonElement>) {
     const last = items.length - 1;
@@ -40,7 +41,7 @@ export default function Tiles({ division, kind }: { division: DivisionKey; kind:
               id={kind + "-tab-" + i} aria-controls={kind + "-panel-" + i}
               aria-selected={i === active} tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)} onKeyDown={move}>
-              {item.title}
+              {labels?.[i] ?? item.title}
             </button>
           ))}
         </div>

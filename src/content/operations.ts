@@ -29,7 +29,7 @@ export const operationsAbout: CarouselSlide[] = [
   },
 ];
 
-const contact = { label: "Contact Us", href: "/operations/#contact" };
+const contact = { label: "Contact us", href: "/operations/#contact" };
 export const operationsServices: CarouselSlide[] = [
   {
     title: "Project Management Support",
@@ -47,21 +47,6 @@ export const operationsServices: CarouselSlide[] = [
     title: "Operations Support",
     lead: "Helping businesses improve processes and operational performance.",
     text: "We provide operational support to construction businesses looking to improve how they function, manage responsibilities and address challenges.\n\nFrom reviewing existing processes and developing systems to organizational structure and performance management, we work alongside business owners and management teams to identify and implement practical improvements. Our flexible approach provides access to professional experience and expertise without the need to expand existing management teams.",
-    action: contact,
-  },
-];
-
-export const operationsTeam: CarouselSlide[] = [
-  {
-    title: "Liam Dillon",
-    lead: "Founder & Consultant",
-    image: "https://res.cloudinary.com/dzytbkc5l/image/upload/f_auto,q_auto,w_440/liam/68ee59cb1509a05d8708757d_main_Liam_ewlmpq.jpg",
-    imageAlt: "Liam Dillon portrait",
-    action: { label: "Read Liam’s Story", href: "/liam/?from=operations" },
-  },
-  {
-    title: "Join our team",
-    text: "We’re always looking for dedicated people to grow with us. If you have experience in estimating, project management or construction operations and want to help businesses run better, let’s connect.",
     action: contact,
   },
 ];

@@ -159,7 +159,7 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
 
 
           <button type="submit" className="btn btn--submit" disabled={isSubmitting}>
-            <FiSend aria-hidden="true" />{isSubmitting ? "Sending..." : "Send Message"}
+            <FiSend aria-hidden="true" />{isSubmitting ? "Sending..." : "Send message"}
           </button>
 
           <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <a href={`/privacy/?from=${division}`}>Privacy Policy</a>.</p>

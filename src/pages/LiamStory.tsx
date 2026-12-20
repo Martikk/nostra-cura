@@ -274,7 +274,7 @@ export default function LiamStory() {
   {/* скрытое имя формы (дублируем для надёжности) */}
   <input type="hidden" name="form-name" value="contact-liam" />
 
-  <button type="submit" disabled={sending} className="btn btn--submit"><FiSend aria-hidden="true" />{sending ? "Sending..." : "Send Message"}</button>
+  <button type="submit" disabled={sending} className="btn btn--submit"><FiSend aria-hidden="true" />{sending ? "Sending..." : "Send message"}</button>
   <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <a href="/privacy/">Privacy Policy</a>.</p>
   {import.meta.env.VITE_STAGING === "true" && <p className="contactcard__preview">Preview only. No email will be sent.</p>}
 </form>

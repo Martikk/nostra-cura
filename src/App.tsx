@@ -29,7 +29,7 @@ function DivisionHome({ division }: { division: DivisionKey }) {
           <p>{people
             ? "We share the experiences of individuals and teams we work with, with their permission. Contact us to learn more about how we can support you."
             : "We share examples of our work with businesses, with their permission. Contact us to discuss how we can support your business."}</p>
-          <CardAction action={{ label: "Contact Us", href: sectionHref(division, "contact") }} />
+          <CardAction action={{ label: "Contact us", href: sectionHref(division, "contact") }} />
         </section>
         <Contact division={division} />
       </main>
