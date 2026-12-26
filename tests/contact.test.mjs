@@ -7,7 +7,7 @@ const request = (fields = {}, origin = 'https://nccg.ca') => new Request('https:
  body: new URLSearchParams({ 'form-name': 'contact-main', name: 'Test Visitor', email: 'visitor@example.com', message: 'A website enquiry.', ...fields }),
 });
 test('routes each form to its fixed recipient and puts visitor in Reply-To', async () => {
- for (const [form, to] of [['contact-main','info@nccg.ca'],['contact-operations','info@nccg.ca'],['contact-liam','liam@nccg.ca']]) {
+ for (const [form, to] of [['contact-main','info@nccg.ca'],['contact-operations','info@nccg.ca'],['contact-liam','liam@nccg.ca'],['contact-workbooks','info@nccg.ca']]) {
   let payload;
   const handler=createContactHandler({ env, send: async (url, options) => {
    assert.equal(url,'https://api.resend.com/emails'); payload=JSON.parse(options.body);
@@ -54,4 +54,13 @@ test('preview dry run validates same-origin requests and never sends email', asy
  assert.equal((await handler(preview())).status,200);
  assert.equal((await handler(preview({email:'invalid'}))).status,400);
  assert.equal((await handler(preview({},'https://other.example'))).status,403);
+});
+
+test('workbook enquiry is routed and labelled without accepting a client recipient', async () => {
+ let payload;
+ const handler=createContactHandler({env,send:async(_,options)=>{payload=JSON.parse(options.body);return Response.json({id:'accepted'});}});
+ assert.equal((await handler(request({'form-name':'contact-workbooks',to:'other@example.com'}))).status,200);
+ assert.deepEqual(payload.to,['info@nccg.ca']);
+ assert.match(payload.subject,/Workbook/);
+ assert.match(payload.text,/https:\/\/nccg.ca\/workbooks\//);
 });

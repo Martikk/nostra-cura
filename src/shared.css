@@ -184,7 +184,7 @@ body #home .cover-actions .nc-action:nth-child(2) {padding-inline:0;border:0;tex
 }
 #team .team-stage {display:grid;width:min(750px,100%);align-items:center;margin:clamp(12px,3vh,40px) auto}
 .team-stage > div {grid-area:1/1}
-.team-stage [aria-hidden=true] {visibility:hidden;pointer-events:none}
+.team-stage > [aria-hidden=true] {visibility:hidden;pointer-events:none}
 .team-member {display:flex;justify-content:center;align-items:center;gap:clamp(38px,6vw,96px)}
 .team-member img {width:clamp(220px,18vw,264px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 30%}
 .team-member p {font:600 18px/1.5 var(--reading);color:var(--accent);margin:12px 0 26px}
@@ -196,4 +196,79 @@ body #home .cover-actions .nc-action:nth-child(2) {padding-inline:0;border:0;tex
 @media(max-width:650px){
  .team-member {flex-direction:column;text-align:center;gap:24px}
  .team-member img {width:180px}
+}
+
+/* Revision 3 V1.1 — restrained shared interaction, surfaces and page typography. */
+body :is(.nav,.footer) .brand {background:none;box-shadow:none;transform:none;transition:none}
+body :is(.nav,.footer) .brand::after {display:none;animation:none}
+body :is(.nav,.footer) .brand img {transform:none;filter:none}
+body :is(.nav,.footer) .brand:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+body .nav .switcher__btn,body .nav .switcher__btn[aria-expanded=true] {border:0;box-shadow:none;background:transparent;transform:none}
+body .nav .switcher__btn:hover {color:var(--accent)}
+body .nav .switcher__btn:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+body .nav .switcher__chevron {color:var(--accent)}
+/* Subtle contextual linework only on the two requested section types. */
+.division-home--people #about {background:radial-gradient(ellipse at 100% 10%,transparent 48%,rgba(230,186,67,.055) 48.2%,transparent 48.5%),radial-gradient(ellipse at 100% 10%,transparent 66%,rgba(230,186,67,.05) 66.2%,transparent 66.5%),var(--ink);}
+.division-home--people #stories {background:radial-gradient(ellipse at 0 100%,transparent 40%,rgba(8,27,41,.055) 40.2%,transparent 40.5%),radial-gradient(ellipse at 0 100%,transparent 60%,rgba(8,27,41,.04) 60.2%,transparent 60.5%),var(--paper);}
+.division-home--operations #about {background:linear-gradient(135deg,transparent 72%,rgba(230,186,67,.055) 72.1%,transparent 72.25%),linear-gradient(90deg,transparent 87%,rgba(230,186,67,.045) 87.1%,transparent 87.25%),var(--ink);}
+.division-home--operations #work {background:linear-gradient(135deg,transparent 72%,rgba(8,27,41,.055) 72.1%,transparent 72.25%),linear-gradient(90deg,transparent 87%,rgba(8,27,41,.05) 87.1%,transparent 87.25%),var(--paper);}
+body .nc-action.nc-action--secondary,body .nc-action.nc-action--secondary:visited,
+body #home .cover-actions .nc-action:nth-child(2),body #team button.nc-action--secondary {
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;
+ width:fit-content;max-width:100%;padding:12px 27px;box-sizing:border-box;
+ border:1px solid rgba(245,243,238,.56);border-radius:999px;background:transparent;color:var(--paper);
+ box-shadow:none;text-decoration:none;transform:none;font:600 16px/1.4 var(--reading);
+}
+body #home .cover-actions .nc-action:nth-child(2)::after {content:none}
+body .nc-action.nc-action--secondary:hover,body #home .cover-actions .nc-action:nth-child(2):hover,body #team button.nc-action--secondary:hover {border-color:var(--accent);color:var(--accent);background:transparent;transform:none}
+body :is(.privacy-page,#services,#work,#stories) .nc-action.nc-action--secondary {border-color:var(--ink);color:var(--ink);background:transparent}
+body :is(.privacy-page,#services,#work,#stories) .nc-action.nc-action--secondary:hover {border-color:#755705;color:#755705}
+.action-chevron {flex:none;color:var(--accent)}
+.action-chevron--right {transform:rotate(-90deg)}
+.action-chevron--left {transform:rotate(90deg)}
+.action-chevron--down {transform:none}
+.team-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.team-actions--center {justify-content:center}
+#team .team-stage {width:min(960px,100%);}
+#team .team-member > div {min-width:0}
+body .footer {background:#04111c;opacity:1;transform:none}
+body .footer__inner {display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:16px;min-height:72px;height:auto;padding:6px clamp(16px,3vw,40px);}
+body .brand--footer {justify-self:start;padding:0}
+body .brand--footer .brand__nccg {width:176px;height:60px}
+body .footer__legal {margin:0;padding:0;justify-self:center}
+body .footer__legal a {font:500 14px/1.5 var(--reading);color:var(--paper);padding:6px}
+body .footer .social {justify-self:end;gap:18px}
+body .footer .social__link {font-size:18px;color:var(--paper);transform:none;filter:none;transition:color 150ms ease}
+body .footer .social__link:hover {color:var(--accent);transform:none;filter:none}
+body .privacy-page {background:var(--paper);color:var(--ink);}
+body .privacy-page h1,body .privacy-page h2 {color:var(--ink);font-family:var(--headline);font-weight:600}
+body .privacy-page p,body .privacy-page li {color:var(--ink);font:450 17px/1.75 var(--reading)}
+body .privacy-page .privacy-page__updated {color:#52616a}
+body .privacy-page a {color:#755705}
+body .privacy-page a:hover {color:var(--ink)}
+body .privacy-page .privacy-page__back {margin-top:22px}
+body .liam .welcome__title,body .liam .liam__title,body .liam .chapter__content h2,body .liam .liam__quote blockquote,body .liam .contactcard__info h2 {
+ font-family:var(--headline);font-weight:600;letter-spacing:-.015em;
+}
+body .liam .welcome__title {font-size:clamp(36px,4.4vw,58px);margin:0 0 20px;}
+body .liam:not(.workbooks) .welcome__lead,body .liam:not(.workbooks) .lead,body .liam:not(.workbooks) .chapter__content p {font:450 17px/1.7 var(--reading);}
+body .liam:not(.workbooks) .liam__hero {min-height:0;padding:clamp(32px,5vw,70px) 24px}
+body .liam .liam__badges {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:min(970px,100%);margin:35px auto 0}
+body .liam .liam__badges .badge {border:0;border-radius:0;box-shadow:none;background:transparent;transform:none;padding:10px 16px;white-space:normal;display:block;font:700 16px/1.4 var(--reading);color:var(--ink) !important;}
+body .liam .liam__badges .badge + .badge {border-left:1px solid rgba(8,27,41,.22)}
+body .liam .liam__badges .badge em {display:block;font:450 14px/1.5 var(--reading);margin-top:5px;color:#52616a;}
+body .liam .liam__intro {padding-block:clamp(24px,4vw,48px)}
+body .liam .liam__chapters {padding-block:clamp(30px,5vw,65px)}
+body .liam .liam__contact {min-height:0;padding-block:clamp(42px,6vw,90px);}
+body #contact-liam .contactcard__info h2 {font-family:var(--headline);font-weight:600}
+body #contact-liam .contactcard__privacy {color:var(--ink)}
+@media(max-width:720px){
+ .team-actions {justify-content:center}
+ body .footer__inner {grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px 18px}
+ body .brand--footer .brand__nccg {width:132px;height:44px}
+ body .footer__legal {justify-self:end}
+ body .footer .social {grid-column:1/-1;justify-self:center;gap:24px}
+ body .liam .liam__badges {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+ body .liam .liam__badges .badge:nth-child(3) {border-left:0}
+ body .liam .liam__badges .badge {padding:8px}
 }

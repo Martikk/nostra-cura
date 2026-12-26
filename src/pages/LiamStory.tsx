@@ -37,10 +37,8 @@ export default function LiamStory() {
 </div>
 
           <div className="welcome__content">
-            <span className="chip">Welcome</span>
-
             <h1 className="welcome__title">
-              Meet <span className="accent">Liam Dillon</span>
+              Meet Liam Dillon
             </h1>
 
             <p className="welcome__lead">I've spent over 15 years working in the construction industry, starting in the trades and eventually moving into project management and leadership.</p>
@@ -51,7 +49,7 @@ export default function LiamStory() {
       </section>
 
       {/* ===== HERO ===== */}
-      <section className="liam__hero" style={{ minHeight: "380px" }}>
+      <section className="liam__hero">
         <div className="liam__hero-bg" aria-hidden />
         <div className="liam__hero-glow" aria-hidden />
         <div className="liam__hero-inner reveal up">
@@ -284,7 +282,7 @@ export default function LiamStory() {
         </div>
       </section>
 <Toaster position="top-right" />
-      <Footer social={false} />
+      <Footer />
     </main>
   );
 }

@@ -27,7 +27,7 @@ test('routes have distinct titles and descriptions before JavaScript runs', () =
 test('404 is excluded from indexing and sitemap has exactly the live routes', async () => {
   assert.ok(notFound.includes(preview ? 'content="noindex,nofollow"' : 'content="noindex,follow"'));
   const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url),'utf8');
-  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),['https://nccg.ca/','https://nccg.ca/liam/','https://nccg.ca/operations/','https://nccg.ca/people/','https://nccg.ca/privacy/']);
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),['https://nccg.ca/','https://nccg.ca/liam/','https://nccg.ca/operations/','https://nccg.ca/people/','https://nccg.ca/privacy/','https://nccg.ca/workbooks/']);
 });
 test('service calls to action do not link to missing pages', () => {
   assert.ok(home.includes('href="/people/#contact"'));
@@ -35,7 +35,7 @@ test('service calls to action do not link to missing pages', () => {
   assert.ok(operations.includes('href="/operations/#contact"'));
   assert.ok(!operations.includes('href="/people/#'));
   assert.ok(!home.includes('href="/Contact-Us"'));
-  assert.ok(!home.includes('href="/workbooks"'));
+  assert.ok(home.includes('href="/workbooks/"'));
 });
 test('both Netlify forms include discoverable honeypot declarations', () => {
   for (const name of ['contact-main','contact-liam']) {
@@ -80,7 +80,7 @@ test('privacy policy is prerendered and linked from both forms and footers', asy
  assert.ok(privacy.includes('<h1>Privacy Policy</h1>'));
  assert.ok(privacy.includes('rel="canonical" href="https://nccg.ca/privacy/"'));
  assert.ok(privacy.includes(preview ? 'name="robots" content="noindex,nofollow' : 'name="robots" content="index,follow'));
- for (const term of ['Netlify','Resend','Microsoft 365','local storage','outside Canada','info@nccg.ca']) assert.ok(privacy.includes(term),term);
+ for (const term of ['Netlify','Resend','Microsoft 365','Workbooks','outside Canada','info@nccg.ca']) assert.ok(privacy.includes(term),term);
  for (const html of [home,liam]) assert.ok((html.match(/href="\/privacy\/["?]/g)||[]).length >= 2);
 });
 
@@ -159,7 +159,7 @@ test('every page offers both divisions and names the current one', () => {
 
 test('routing rules serve each prerendered division route', async () => {
  const rules = await readFile(new URL('../dist/_redirects', import.meta.url), 'utf8');
- for (const path of ['/people','/operations','/liam','/privacy']) assert.ok(rules.includes(`${path} ${path}/index.html 200`), path);
+ for (const path of ['/people','/operations','/liam','/privacy','/workbooks']) assert.ok(rules.includes(`${path} ${path}/index.html 200`), path);
 });
 
 test('production builds stay indexable; preview builds opt out', async () => {
@@ -176,7 +176,7 @@ test('production builds stay indexable; preview builds opt out', async () => {
 test('Rev2 separates recruitment from profiles and keeps full service headings', () => {
  for (const html of [home,operations]) {
    const team = html.split('id="team"')[1].split('</section>')[0];
-   assert.ok(team.includes('Join our team →'));
+   assert.ok(team.includes('Join our team'));
    assert.ok(team.includes('aria-controls="team-stage"'));
    assert.ok(!/nc-dots|nc-arrow|team-paging/.test(team));
    assert.ok(team.includes('Read Liam’s story'));
@@ -188,4 +188,17 @@ test('Rev2 separates recruitment from profiles and keeps full service headings',
  for(const heading of ['Project Management Support','Estimating Support','Operations Support']) {
    assert.ok(operations.includes('<h3>'+heading+'</h3>'));
  }
+});
+
+test('workbook guide is a shared People page with three covers and its enquiry form', async () => {
+ const html = await readFile(new URL('../dist/workbooks/index.html', import.meta.url), 'utf8');
+ assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
+ assert.ok(html.includes('rel="canonical" href="https://nccg.ca/workbooks/"'));
+ assert.ok(html.includes('The NCCG Workbooks'));
+ assert.equal((html.match(/class="workbook-cover"/g)||[]).length,3);
+ for(const term of ['The Purpose Plan: For You','Phase 1 — Observation','Phase 2 — Decisions','Better decisions begin with a better understanding.','Tell us a little about your workbook enquiry...','contact-workbooks','info@nccg.ca','/privacy/?from=workbooks']) assert.ok(html.includes(term),term);
+ assert.ok(home.includes('View workbooks'));
+ assert.ok(home.includes('href="/workbooks/"'));
+ assert.ok(!operations.includes('View workbooks'));
+ assert.ok(!html.includes('name="topic"'));
 });

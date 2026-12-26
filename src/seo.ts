@@ -24,6 +24,11 @@ const pages: Record<string, Page> = {
     description: "Meet Liam Dillon, founder of Nostra Cura Consulting Group. Discover his journey from the trades to leadership and his approach to supporting people in construction.",
     url: "/liam/",
   },
+  "/workbooks": {
+    title: "The NCCG Workbooks | NCCG",
+    description: "Practical resources for personal and professional development: The Purpose Plan and The People Plan for management.",
+    url: "/workbooks/",
+  },
   "/privacy": {
     title: "Privacy Policy | NCCG",
     description: "How NCCG handles website enquiries, contact details and technical information, including the role of Netlify and Resend. Contact us about privacy.",

@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 
 // Operations enquiries share the main inbox until Liam confirms a dedicated recipient.
-const recipients = { 'contact-main': 'info@nccg.ca', 'contact-operations': 'info@nccg.ca', 'contact-liam': 'liam@nccg.ca' };
-const subjects = { 'contact-main': 'NCCG — New website enquiry', 'contact-operations': 'NCCG Operations — New website enquiry', 'contact-liam': 'NCCG — New enquiry for Liam' };
-const pages = { 'contact-main': 'https://nccg.ca/people/', 'contact-operations': 'https://nccg.ca/operations/', 'contact-liam': 'https://nccg.ca/liam/' };
+const recipients = { 'contact-main': 'info@nccg.ca', 'contact-operations': 'info@nccg.ca', 'contact-liam': 'liam@nccg.ca', 'contact-workbooks': 'info@nccg.ca' };
+const subjects = { 'contact-main': 'NCCG — New website enquiry', 'contact-operations': 'NCCG Operations — New website enquiry', 'contact-liam': 'NCCG — New enquiry for Liam', 'contact-workbooks': 'NCCG — Workbook enquiry' };
+const pages = { 'contact-main': 'https://nccg.ca/people/', 'contact-operations': 'https://nccg.ca/operations/', 'contact-liam': 'https://nccg.ca/liam/', 'contact-workbooks': 'https://nccg.ca/workbooks/' };
 const topics = { consultation: 'Request a consultation', proposal: 'Request a proposal', question: 'Ask a question' };
 const services = { 'project-management': 'Project Management Support', estimating: 'Estimating Support', operations: 'Operations Support' };
 const allowedOrigins = new Set(['https://nccg.ca', 'https://www.nccg.ca']);

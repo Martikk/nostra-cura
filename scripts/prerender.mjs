@@ -13,6 +13,7 @@ try {
   const preloads = {
     '/': preload(`${cloud}f_auto,q_auto,w_700/${peopleHero}`, ' media="(max-width:720px)"') + preload(`${cloud}f_auto,q_auto,w_1200/${peopleHero}`, ' media="(min-width:721px)"') + preload(operationsLanding),
     '/people': preload(`${cloud}f_auto,q_auto,w_900/${peopleHero}`, ' media="(max-width:700px)"') + preload(`${cloud}f_auto,q_auto,w_1600/${peopleHero}`, ' media="(min-width:701px)"'),
+    '/workbooks': preload('/images/workbooks/notebook.webp'),
     '/operations': preload('/images/operations/hero-mobile.webp', ' media="(max-width:700px)"') + preload('/images/operations/hero.webp', ' media="(min-width:701px)"'),
   };
   for (const path of [...publicPaths, '/404']) {

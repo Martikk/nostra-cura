@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CardAction } from "../components/SectionCarousel";
+import { ActionChevron, CardAction } from "../components/SectionCarousel";
 import { divisions, sectionHref, type DivisionKey } from "../divisions";
 
 const members = [{
@@ -30,13 +30,19 @@ export default function Team({ division }: { division: DivisionKey }) {
           <div>
             <h3>{member.name}</h3>
             <p>{member.role}</p>
-            <CardAction action={{ label: member.label, href: member.href(division) }} />
+            <div className="team-actions">
+              <CardAction action={{ label: member.label, href: member.href(division) }} />
+              <button type="button" className="nc-action nc-action--secondary team-toggle" aria-controls="team-stage" aria-expanded={joining} onClick={() => setJoining(true)}>Join our team <ActionChevron /></button>
+            </div>
           </div>
         </div>
         <div className="team-invite" aria-hidden={!joining} inert={!joining}>
           <h3>Join our team</h3>
           <p>{recruitment[division]}</p>
-          <CardAction action={{ label: "Contact us", href: sectionHref(division, "contact") }} />
+          <div className="team-actions team-actions--center">
+            <CardAction action={{ label: "Contact us", href: sectionHref(division, "contact") }} />
+            <button type="button" className="nc-action nc-action--secondary team-toggle" aria-controls="team-stage" aria-expanded={joining} onClick={() => setJoining(false)}><ActionChevron direction="left" /> Back to our team</button>
+          </div>
         </div>
       </div>
       {members.length > 1 && !joining && (
@@ -45,9 +51,6 @@ export default function Team({ division }: { division: DivisionKey }) {
           <button aria-label="Next team member" onClick={() => move(1)}>→</button>
         </div>
       )}
-      <button className="team-toggle" aria-controls="team-stage" onClick={() => setJoining(!joining)}>
-        {joining ? "← Back to our team" : "Join our team →"}
-      </button>
     </section>
   );
 }

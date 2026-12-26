@@ -11,12 +11,17 @@ function Chevron({ back = false }: { back?: boolean }) {
  return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d={back ? "m15 5-7 7 7 7" : "m9 5 7 7-7 7"} /></svg>;
 }
 const trim = (path: string) => path.replace(/\/+$/, "") || "/";
-export function CardAction({ action }: { action: NonNullable<CarouselSlide["action"]> }) {
+export function ActionChevron({ direction = "right" }: { direction?: "right" | "down" | "left" }) {
+ return <svg className={"action-chevron action-chevron--" + direction} viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m1 1.5 5 5 5-5" /></svg>;
+}
+export function CardAction({ action, secondary = false, direction = "right" }: { action: NonNullable<CarouselSlide["action"]>; secondary?: boolean; direction?: "right" | "down" | "left" }) {
  const { pathname } = useLocation();
- if (!action.href.startsWith("/")) return <a className="nc-action" href={action.href}>{action.label}</a>;
+ const className = "nc-action" + (secondary ? " nc-action--secondary" : "");
+ const label = <>{action.label}{secondary && <ActionChevron direction={direction} />}</>;
+ if (!action.href.startsWith("/")) return <a className={className} href={action.href}>{label}</a>;
  const [path, hash] = action.href.split("#");
  // Client-side navigation keeps the visitor inside the chosen division without a reload.
- return <Link className="nc-action" to={action.href} onClick={() => { if (hash && trim(path) === trim(pathname)) scrollToSection(hash); }}>{action.label}</Link>;
+ return <Link className={className} to={action.href} onClick={() => { if (hash && trim(path) === trim(pathname)) scrollToSection(hash); }}>{label}</Link>;
 }
 export default function SectionCarousel({ id, title, slides }: {
  id: string; title: string; slides: CarouselSlide[];

@@ -8,6 +8,7 @@ import Team from "./sections/Team";
 import Contact from "./sections/Contact";
 import Footer from "./components/layout/Footer";
 import LiamStory from "./pages/LiamStory";
+import Workbooks from "./pages/Workbooks";
 import Entrance from "./pages/Entrance";
 import { useHashScroll } from "./hooks/useHashScroll";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -19,7 +20,7 @@ function DivisionHome({ division }: { division: DivisionKey }) {
   const people = division === "people";
   return (
     <>
-      <main id="main-content" className="division-home">
+      <main id="main-content" className={"division-home division-home--" + division}>
         <Hero division={division} />
         <Tiles division={division} kind="about" />
         <Tiles division={division} kind="services" />
@@ -33,7 +34,7 @@ function DivisionHome({ division }: { division: DivisionKey }) {
         </section>
         <Contact division={division} />
       </main>
-      <Footer social={false} />
+      <Footer />
     </>
   );
 }
@@ -60,6 +61,7 @@ export default function App() {
         <Route path="/liam" element={<LiamStory />} />
         <Route path="/operations/liam" element={<Navigate replace to="/liam/?from=operations" />} />
 
+        <Route path="/workbooks" element={<Workbooks />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

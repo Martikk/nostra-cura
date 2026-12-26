@@ -16,7 +16,7 @@ export default function Hero({ division }: { division: DivisionKey }) {
           : "Helping construction businesses manage workloads, improve operations and enhance performance."}</p>
         <div className="cover-actions">
           <CardAction action={contact} />
-          <CardAction action={services} />
+          <CardAction action={services} secondary direction="down" />
         </div>
       </div>
     </section>

@@ -57,10 +57,10 @@ export function divisionFromLocation(pathname: string, search = ""): DivisionKey
   const path = clean(pathname);
   if (path === "/operations" || path.startsWith("/operations/")) return "operations";
   if (path === "/liam" && new URLSearchParams(search).get("from") === "operations") return "operations";
-  if (path === "/people" || path === "/liam") return "people";
+  if (path === "/people" || path === "/liam" || path === "/workbooks") return "people";
   if (path === "/privacy") {
     const from = new URLSearchParams(search).get("from");
-    return from === "operations" || from === "people" ? from : null;
+    return from === "workbooks" ? "people" : from === "operations" || from === "people" ? from : null;
   }
   return null;
 }

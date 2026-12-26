@@ -23,8 +23,8 @@ export const peopleServices: CarouselSlide[] = [
     "lead": "Practical tools for personal and professional development.",
     "text": "Our workbooks provide a structured approach to working through personal and professional challenges. Each workbook is organized into eight sessions with straightforward questions, exercises, and practical tools that help people better understand their circumstances, responsibilities, and goals.\n\nDesigned for everyday use, they can be completed independently or alongside our consulting services, giving individuals and teams the flexibility to work at their own pace.",
     "action": {
-      "label": "Ask about workbooks",
-      "href": "/people/#contact"
+      "label": "View workbooks",
+      "href": "/workbooks/"
     }
   }
 ];

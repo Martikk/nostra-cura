@@ -20,8 +20,8 @@ type FormData = {
   company?: string;
 };
 
-export default function Contact({ division = "people" }: { division?: DivisionKey }) {
-  const formName = divisions[division].form;
+export default function Contact({ division = "people", workbook = false }: { division?: DivisionKey; workbook?: boolean }) {
+  const formName = workbook ? "contact-workbooks" : divisions[division].form;
   const [sent, setSent] = useState(false);
   const {
     register,
@@ -59,14 +59,13 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
   };
 
   return (
-    <section className={"contact contact--" + division} id="contact">
+    <section className={workbook ? "liam__contact workbook-contact" : "contact contact--" + division} id={workbook ? "contact-liam" : "contact"}>
       {/* <h2 className="contact__title">Get in touch</h2> */}
 
       <div className="contactcard">
         <div className="contactcard__info">
-          <p className="contactcard__division">{divisions[division].name}</p>
-          <h2>Start a Conversation</h2>
-          <p>{operations
+          <h2>{workbook ? "Workbook Enquiries" : "Start a Conversation"}</h2>
+          <p>{workbook ? "Interested in our workbooks for yourself, your team or your organization? We would be happy to discuss how these resources may be of benefit to you." : operations
             ? "Tell us about your company and where you need support. We will get in touch to discuss your next steps."
             : "Whether you have a question, an idea, or would like to learn more about our services, we would be happy to hear from you."}</p>
 
@@ -74,7 +73,7 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
             <span className="contactcard__icon"><FiMail aria-hidden="true" /></span>
             <div><h3>Email</h3><a href="mailto:info@nccg.ca" className="contactcard__email">info@nccg.ca</a></div>
           </div>
-
+          {workbook && <p className="contactcard__thankyou">Thank you for reaching out.</p>}
         </div>
 
         {/* ВАЖНО: имя формы и атрибуты Netlify */}
@@ -97,7 +96,7 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
           <input type="hidden" name="form-name" value={formName} />
 
           <label>
-            Name
+            {workbook ? "Name*" : "Name"}
             <input
               {...register("name", { required: "Name is required" })}
               autoComplete="name" enterKeyHint="next" placeholder="Your name"
@@ -128,7 +127,7 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
           </label>
 
           <label>
-            Email Address
+            {workbook ? "Email Address*" : "Email Address"}
             <input
               {...register("email", {
                 required: "Email is required",
@@ -146,10 +145,10 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
           </label>
 
           <label>
-            {operations ? "What do you need support with?" : "What would you like to discuss?"}
+            {workbook ? "What would you like to discuss?*" : operations ? "What do you need support with?" : "What would you like to discuss?"}
             <textarea
               {...register("message", { required: "Message is required" })}
-              placeholder={operations ? "Project type, timelines and where your team needs help." : "Tell us about your situation, question, or how we can help."}
+              placeholder={workbook ? "Tell us a little about your workbook enquiry..." : operations ? "Project type, timelines and where your team needs help." : "Tell us about your situation, question, or how we can help."}
               rows={4}
             />
             {errors.message && <span className="error">{errors.message.message}</span>}
@@ -162,7 +161,7 @@ export default function Contact({ division = "people" }: { division?: DivisionKe
             <FiSend aria-hidden="true" />{isSubmitting ? "Sending..." : "Send message"}
           </button>
 
-          <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <a href={`/privacy/?from=${division}`}>Privacy Policy</a>.</p>
+          <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <a href={`/privacy/?from=${workbook ? "workbooks" : division}`}>Privacy Policy</a>.</p>
           {staging && <p className="contactcard__preview">Preview site: this form is in test mode and does not send email.</p>}
         </form>
         )}

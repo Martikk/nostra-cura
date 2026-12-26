@@ -65,6 +65,15 @@
       <textarea name="message"></textarea>
     </form>
 
+    <form name="contact-workbooks" netlify netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="company" />
+      <input name="phone" type="tel" />
+      <input name="email" type="email" />
+      <textarea name="message"></textarea>
+    </form>
+
     <div id="root"></div>
 
     <!-- В DEV — Vite, в PROD — сборочные assets; если билд, Vite сам подставит /assets/... -->
