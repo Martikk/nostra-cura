@@ -223,3 +223,19 @@ test('Rev6 preserves the original notebook proportions and new Phase 1 copy',asy
  for (const sentence of ['Understanding your people and organization.', 'Phase 1 is designed for business owners, managers and leaders looking to better understand their organizations.', 'Through eight structured sessions, the workbook explores leadership practices, workplace conditions, relationships and responsibilities.', 'The emphasis is on developing a clear understanding before making decisions or introducing changes.']) assert.ok(html.includes(sentence));
  assert.ok(!html.includes('Through eight structured sessions, the workbook encourages reflection on leadership practices'));
 });
+
+test('entrance preloads a single responsive People photo and one Operations photo', () => {
+ const hints = entrance.split('</head>')[0].match(/<link rel="preload" as="image"[^>]+>/gi) || [];
+ const people = hints.filter(tag => tag.includes('hero_2'));
+ assert.equal(people.length, 1);
+ assert.match(people[0], /imagesrcset=/i);
+ assert.match(people[0], /imagesizes=/i);
+ assert.equal(hints.filter(tag => tag.includes('landing.webp')).length, 1);
+});
+
+test('workbook schema points to the three visible sections',async()=>{
+ const html=await readFile(new URL('../dist/workbooks/index.html',import.meta.url),'utf8');
+ const list=JSON.parse(html.match(/data-nccg-schema>(.*?)<\/script>/s)[1])['@graph'].at(-1).mainEntity;
+ assert.equal(list.itemListElement.length,3);
+ for(const {item} of list.itemListElement) assert.ok(html.includes('<h2 id="'+new URL(item.url).hash.slice(1)+'">'));
+});

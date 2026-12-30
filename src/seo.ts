@@ -1,3 +1,4 @@
+import { workbooks } from "./content/workbooks";
 export const origin = "https://nccg.ca";
 /** Preview builds (VITE_STAGING=true) must never be indexed. */
 export const staging = import.meta.env?.VITE_STAGING === "true";
@@ -5,7 +6,7 @@ export const staging = import.meta.env?.VITE_STAGING === "true";
 type Page = { title: string; description: string; url: string };
 const pages: Record<string, Page> = {
   "/": {
-    title: "People and Operations Consulting for Construction | NCCG",
+    title: "Construction Consulting for People & Operations | NCCG",
     description: "Nostra Cura Consulting Group helps construction teams develop leaders, support their people and improve estimating, project management and operations.",
     url: "/",
   },
@@ -26,7 +27,7 @@ const pages: Record<string, Page> = {
   },
   "/workbooks": {
     title: "Personal Development and Management Workbooks | NCCG",
-    description: "Practical resources for personal and professional development: The Purpose Plan and The People Plan for management.",
+    description: "Explore The Purpose Plan for individuals and both phases of The People Plan for managers. Each NCCG workbook guides you through eight practical sessions.",
     url: "/workbooks/",
   },
   "/privacy": {
@@ -47,7 +48,7 @@ export function pageMetadata(path: string) {
 export const organization = {
   "@context": "https://schema.org", "@type": "Organization",
   "@id": origin + "/#organization", name: "Nostra Cura Consulting Group Inc.",
-  alternateName: "NCCG", url: origin, logo: origin + "/icons/nccg-gold-512.png",
+  alternateName: "NCCG", description: pages["/"].description, url: origin + "/", logo: origin + "/icons/nccg-gold-512.png",
   email: "info@nccg.ca", founder: { "@type": "Person", "@id": origin + "/liam/#person", name: "Liam Dillon", url: origin + "/liam/", jobTitle: "Founder & Consultant" }
 };
 
@@ -57,7 +58,16 @@ export function structuredData(path: string) {
  const { "@context": context, ...company } = organization;
  const profile = page.url === origin + "/liam/";
  const service = page.url === origin + "/people/" ? "People Consulting" : page.url === origin + "/operations/" ? "Operations Consulting" : null;
- const entity = service ? { "@type": "Service", name: service, serviceType: service, provider: { "@id": company["@id"] }, url: page.url, description: page.description } : null;
+ const collection = page.url === origin + "/workbooks/" ? {
+   "@type": "ItemList", name: "The NCCG Workbooks",
+   itemListElement: workbooks.map((book, index) => ({
+     "@type": "ListItem", position: index + 1,
+     item: { "@type": "CreativeWork", url: page.url + "#" + book.key,
+       name: [book.title, book.phase].filter(Boolean).join(" – "),
+       description: book.lead, inLanguage: "en-CA" }
+   }))
+ } : null;
+ const entity = collection ?? (service ? { "@type": "Service", name: service, serviceType: service, provider: { "@id": company["@id"] }, url: page.url, description: page.description } : null);
  return { "@context": context, "@graph": [company,
   { "@type": "WebSite", "@id": origin + "/#website", name: "Nostra Cura Consulting Group", alternateName: "NCCG", url: origin + "/", inLanguage: "en-CA", publisher: { "@id": origin + "/#organization" } },
   { "@type": profile ? "ProfilePage" : page.url === origin + "/workbooks/" ? "CollectionPage" : "WebPage", "@id": page.url + "#webpage", url: page.url, name: page.title, description: page.description, inLanguage: "en-CA", isPartOf: { "@id": origin + "/#website" }, ...(entity ? { mainEntity: entity } : profile ? { mainEntity: person } : { about: { "@id": origin + "/#organization" } }) }

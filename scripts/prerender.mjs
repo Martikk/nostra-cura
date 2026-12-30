@@ -12,13 +12,12 @@ try {
   const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
   const cloud = 'https://res.cloudinary.com/dzytbkc5l/image/upload/';
   const peopleHero = 'v1766885184/liam/hero_2_m5kicm.png';
-  const operationsLanding = '/images/operations/landing.webp';
+
   const preload = (href, extra = '') => `<link rel="preload" as="image" href="${href}"${extra} fetchpriority="high">`;
   // Each route preloads only the photograph it paints first.
   const preloads = {
-    '/': preload(`${cloud}f_auto,q_auto,w_700/${peopleHero}`, ' media="(max-width:720px)"') + preload(`${cloud}f_auto,q_auto,w_1200/${peopleHero}`, ' media="(min-width:721px)"') + preload(operationsLanding),
     '/people': preload(`${cloud}f_auto,q_auto,w_900/${peopleHero}`, ' media="(max-width:700px)"') + preload(`${cloud}f_auto,q_auto,w_1600/${peopleHero}`, ' media="(min-width:701px)"'),
-    '/workbooks': preload('/images/workbooks/notebook.webp'),
+
     '/operations': preload('/images/operations/hero-mobile.webp', ' media="(max-width:700px)"') + preload('/images/operations/hero.webp', ' media="(min-width:701px)"'),
   };
   for (const path of [...publicPaths, '/404']) {
@@ -28,7 +27,14 @@ try {
       html = html.replace(new RegExp(`(<meta (?:name|property)="${key}" content=")[^"]*("\\s*/?>)`), (_, a, b) => a + escape(value) + b);
     }
     html = html.replace(/(<link rel="canonical" href=")[^"]*/, '$1' + meta.url).replace(/(<link rel="alternate" href=")[^"]*/, '$1' + meta.url);
-    html = html.replace('<div id="root"></div>', () => `<div id="root">${render(path)}</div>`);
+    // Reuse React's responsive hints so the preload and the image choose the same width at every DPR.
+    const hints = [];
+    const body = render(path).replace(/<link rel="preload" as="image"[^>]*>/gi, tag => {
+      hints.push(tag);
+      return '';
+    });
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+    html = html.replace('</head>', () => hints.join('') + '</head>');
     if (preloads[path]) html = html.replace('</head>', `${preloads[path]}</head>`);
     html = html.replace('</head>',  `<script type="application/ld+json" data-nccg-schema>${JSON.stringify(structuredData(path)).replaceAll('<', '\\u003c')}</script></head>`);
     if (path === '/404') html = html.replace(/<link rel="(?:canonical|alternate)"[^>]*>/g, '').replace(/<script type="application\/ld\+json" data-nccg-schema>.*?<\/script>/s, '');
