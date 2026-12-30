@@ -29,7 +29,7 @@ export const operationsAbout: CarouselSlide[] = [
   },
 ];
 
-const contact = { label: "Contact us", href: "/operations/#contact" };
+const contact = { label: "Contact Us", href: "/operations/#contact" };
 export const operationsServices: CarouselSlide[] = [
   {
     title: "Project Management Support",

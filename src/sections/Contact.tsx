@@ -1,9 +1,9 @@
+import PrivacyLink from '../components/PrivacyLink';
 import ContactSuccess from "../components/ContactSuccess";
 import { submitContact } from "../contact";
-import { FiMail, FiSend, FiLock } from "react-icons/fi";
+import { FiMail, FiLock } from "react-icons/fi";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Toaster, toast } from "react-hot-toast";
 import { divisions } from "../divisions";
 import type { DivisionKey } from "../divisions";
 
@@ -20,8 +20,11 @@ type FormData = {
   company?: string;
 };
 
-export default function Contact({ division = "people", workbook = false }: { division?: DivisionKey; workbook?: boolean }) {
-  const formName = workbook ? "contact-workbooks" : divisions[division].form;
+export default function Contact({ division = "people", workbook = false, personal = false }: { division?: DivisionKey; workbook?: boolean; personal?: boolean }) {
+  const light = workbook || personal;
+  const address = personal ? "liam@nccg.ca" : "info@nccg.ca";
+  const [failure, setFailure] = useState("");
+  const formName = personal ? "contact-liam" : workbook ? "contact-workbooks" : divisions[division].form;
   const [sent, setSent] = useState(false);
   const {
     register,
@@ -32,14 +35,13 @@ export default function Contact({ division = "people", workbook = false }: { div
   } = useForm<FormData>();
 
   const operations = division === "operations";
-  // helper: url-encode
   const encode = (data: Record<string, string>) =>
     Object.keys(data)
       .map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(data[k] ?? ""))
       .join("&");
 
   const onSubmit = async (data: FormData) => {
-    setSent(false);
+    setFailure("");
     const payload = {
       "form-name": formName, // ОБЯЗАТЕЛЬНО: имя формы для Netlify
       ...data,
@@ -48,57 +50,48 @@ export default function Contact({ division = "people", workbook = false }: { div
     try {
       await submitContact(encode(payload));
 
-      // (опц.) toast.dismiss(); toast.success("Message sent!");
       reset();
       setSent(true);
     } catch (e) {
-      toast.dismiss(); toast.error(e instanceof Error ? e.message : "Failed to send. Try again later.");
-      console.error(e);
+      setFailure(e instanceof Error && e.name === "Error" ? e.message : "Unable to confirm delivery. Check your connection and try again.");
 
     }
   };
 
   return (
-    <section className={workbook ? "liam__contact workbook-contact" : "contact contact--" + division} id={workbook ? "contact-liam" : "contact"}>
-      {/* <h2 className="contact__title">Get in touch</h2> */}
+    <section className={light ? "liam__contact workbook-contact" : "contact contact--" + division} id={light ? "contact-liam" : "contact"}>
 
       <div className="contactcard">
         <div className="contactcard__info">
-          <h2>{workbook ? "Workbook Enquiries" : "Start a Conversation"}</h2>
-          <p>{workbook ? "Interested in our workbooks for yourself, your team or your organization? We would be happy to discuss how these resources may be of benefit to you." : operations
+          <h2>{personal ? "Contact Liam" : workbook ? "Workbook Enquiries" : "Start a Conversation"}</h2>
+          <p>{personal ? "Have a question, an idea, or something you'd like to discuss? I'd be happy to hear from you." : workbook ? "Interested in our workbooks for yourself, your team or your organization? We would be happy to discuss how these resources may be of benefit to you." : operations
             ? "Tell us about your company and where you need support. We will get in touch to discuss your next steps."
             : "Whether you have a question, an idea, or would like to learn more about our services, we would be happy to hear from you."}</p>
 
           <div className="contactcard__email-row">
             <span className="contactcard__icon"><FiMail aria-hidden="true" /></span>
-            <div><h3>Email</h3><a href="mailto:info@nccg.ca" className="contactcard__email">info@nccg.ca</a></div>
+            <div><h3>Email</h3><a href={"mailto:" + address} className="contactcard__email">{address}</a></div>
           </div>
-          {workbook && <p className="contactcard__thankyou">Thank you for reaching out.</p>}
         </div>
 
-        {/* ВАЖНО: имя формы и атрибуты Netlify */}
         {sent ? <ContactSuccess onReset={() => setSent(false)} /> : (
         <form
           name={formName}
           method="POST"
-          data-netlify="true"
-          data-netlify-honeypot="bot-field"
           className="contactcard__form"
           onSubmit={handleSubmit(onSubmit)}
           noValidate
         >
-          {/* honeypot */}
           <p hidden>
             <label>Don’t fill this out: <input {...register("bot-field")} /></label>
           </p>
 
-          {/* скрытое поле form-name для Netlify */}
           <input type="hidden" name="form-name" value={formName} />
 
           <label>
-            {workbook ? "Name*" : "Name"}
+            Name*
             <input
-              {...register("name", { required: "Name is required" })}
+              required {...register("name", { required: "Name is required" })}
               autoComplete="name" enterKeyHint="next" placeholder="Your name"
             />
             {errors.name && <span className="error">{errors.name.message}</span>}
@@ -112,7 +105,7 @@ export default function Contact({ division = "people", workbook = false }: { div
             </label>
 
           <label>
-            <span>Phone (optional)</span>
+            <span>Phone <span className="contactcard__optional">(optional)</span></span>
             <input
               {...register("phone", {
 
@@ -127,9 +120,9 @@ export default function Contact({ division = "people", workbook = false }: { div
           </label>
 
           <label>
-            {workbook ? "Email Address*" : "Email Address"}
+            Email Address*
             <input
-              {...register("email", {
+              required {...register("email", {
                 required: "Email is required",
                 pattern: {
                   value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
@@ -145,29 +138,29 @@ export default function Contact({ division = "people", workbook = false }: { div
           </label>
 
           <label>
-            {workbook ? "What would you like to discuss?*" : operations ? "What do you need support with?" : "What would you like to discuss?"}
+            {operations ? "What do you need support with?*" : "What would you like to discuss?*"}
             <textarea
-              {...register("message", { required: "Message is required" })}
-              placeholder={workbook ? "Tell us a little about your workbook enquiry..." : operations ? "Project type, timelines and where your team needs help." : "Tell us about your situation, question, or how we can help."}
+              required {...register("message", { required: "Message is required" })}
+              placeholder={personal ? "Tell me a little about what you’re looking for..." : workbook ? "Tell us a little about your workbook enquiry..." : operations ? "Project type, timelines and where your team needs help." : "Tell us about your situation, question, or how we can help."}
               rows={4}
             />
             {errors.message && <span className="error">{errors.message.message}</span>}
           </label>
 
-          {/* (опц.) reCAPTCHA — перед кнопкой */}
 
 
+          {failure && <p className="submission-error" role="alert">{failure}</p>}
+          <div className="visitor-check" role="status" aria-live="polite" />
           <button type="submit" className="btn btn--submit" disabled={isSubmitting}>
-            <FiSend aria-hidden="true" />{isSubmitting ? "Sending..." : "Send message"}
+            {isSubmitting ? "Sending..." : "Send Message"}
           </button>
 
-          <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <a href={`/privacy/?from=${workbook ? "workbooks" : division}`}>Privacy Policy</a>.</p>
+          <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <PrivacyLink />.</p>
           {staging && <p className="contactcard__preview">Preview site: this form is in test mode and does not send email.</p>}
         </form>
         )}
       </div>
 
-      <Toaster position="top-right" />
     </section>
   );
 }

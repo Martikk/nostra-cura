@@ -12,6 +12,7 @@
 }
 
 .entrance__header {
+  background: var(--bar-navy);
   display: flex;
   justify-content: center;
   padding: calc(clamp(14px, 3vh, 30px) + env(safe-area-inset-top)) 24px clamp(14px, 3vh, 30px);

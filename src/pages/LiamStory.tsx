@@ -1,15 +1,8 @@
-import ContactSuccess from "../components/ContactSuccess";
-import { submitContact } from "../contact";
-import { FiMail, FiUsers, FiSend, FiLock } from "react-icons/fi";
-import { useState } from "react";
+import Contact from "../sections/Contact";
 import Footer from "../components/layout/Footer";
 import "./LiamStory.css";
-import { Toaster, toast } from 'react-hot-toast';
 
 export default function LiamStory() {
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-
   return (
     <main
       id="main-content"
@@ -53,7 +46,6 @@ export default function LiamStory() {
         <div className="liam__hero-bg" aria-hidden />
         <div className="liam__hero-glow" aria-hidden />
         <div className="liam__hero-inner reveal up">
-          <p className="eyebrow">Liam Dillon — My Story</p>
           <h2 className="liam__title">
             From the trades to leadership. <br className="md" />
             A different perspective on success.
@@ -194,94 +186,7 @@ export default function LiamStory() {
       </section>
 
       {/* ===== CONTACT ===== */}
-      <section className="liam__contact" id="contact-liam">
-        <div className="contactcard">
-          <div className="contactcard__info">
-            <h2>Contact Liam</h2>
-            <p>Have a question, an idea, or something you'd like to discuss? I'd be happy to hear from you.</p>
-            <div className="contactcard__email-row"><span className="contactcard__icon"><FiMail aria-hidden="true" /></span><div><h3>Email</h3><a className="contactcard__email" href="mailto:liam@nccg.ca">liam@nccg.ca</a></div></div>
-            <div className="contactcard__welcome"><FiUsers aria-hidden="true" /><div><p>I value every conversation and will respond as soon as possible.</p><strong>Thank you for reaching out.</strong></div></div>
-          </div>
-          <div className="liam-contact__fields">
-
-          {sent ? (
-            <ContactSuccess personal onReset={() => setSent(false)} />
-          ) : (
-
-<form
-  name="contact-liam"
-  method="POST"
-  data-netlify="true"
-  data-netlify-honeypot="bot-field"
-  className="contactcard__form"
-  onSubmit={async (e) => {
-    e.preventDefault();
-    if (sending) return;
-    const form = e.currentTarget;
-    const fd = new FormData(form);
-
-    const name = fd.get('name')?.toString().trim();
-    const email = fd.get('email')?.toString().trim();
-    const message = fd.get('message')?.toString().trim();
-    if (!name || !email || !message) {
-      toast.error('Please fill in all required fields.');
-      return;
-    }
-
-    setSending(true);
-    toast.loading('Sending...');
-
-    try {
-
-      fd.set('form-name', 'contact-liam');
-
-      await submitContact(new URLSearchParams(Array.from(fd.entries(), ([key, value]) => [key, String(value)])).toString());
-      toast.dismiss();
-
-      setSent(true);
-      form.reset();
-    } catch (error) {
-      toast.dismiss();
-      toast.error(error instanceof Error ? error.message : 'Failed to send. Try again later.');
-    } finally {
-      setSending(false);
-    }
-  }}
->
-  {/* honeypot для антиспама */}
-  <p hidden>
-    <label>Don’t fill this out: <input name="bot-field" /></label>
-  </p>
-
-  <label htmlFor="name">Name*
-    <input id="name" name="name" type="text" autoComplete="name" enterKeyHint="next" required placeholder="Your name" />
-  </label>
-  <label htmlFor="company">Company (optional)
-    <input id="company" name="company" autoComplete="organization" maxLength={160} placeholder="Your company" />
-  </label>
-  <label htmlFor="phone">Phone (optional)
-    <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" placeholder="Your phone number" />
-  </label>
-  <label htmlFor="email">Email Address*
-    <input id="email" name="email" type="email" inputMode="email" autoComplete="email" enterKeyHint="next" required placeholder="Your email address" />
-  </label>
-  <label htmlFor="message">What would you like to discuss?*
-    <textarea id="message" name="message" required placeholder="Tell me a little about what you’re looking for..." rows={4} />
-  </label>
-
-  {/* скрытое имя формы (дублируем для надёжности) */}
-  <input type="hidden" name="form-name" value="contact-liam" />
-
-  <button type="submit" disabled={sending} className="btn btn--submit"><FiSend aria-hidden="true" />{sending ? "Sending..." : "Send message"}</button>
-  <p className="contactcard__privacy"><FiLock aria-hidden="true" />We use your details to respond to your enquiry. <a href="/privacy/">Privacy Policy</a>.</p>
-  {import.meta.env.VITE_STAGING === "true" && <p className="contactcard__preview">Preview only. No email will be sent.</p>}
-</form>
-
-          )}
-          </div>
-        </div>
-      </section>
-<Toaster position="top-right" />
+      <Contact personal />
       <Footer />
     </main>
   );

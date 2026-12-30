@@ -37,12 +37,14 @@ test('service calls to action do not link to missing pages', () => {
   assert.ok(!home.includes('href="/Contact-Us"'));
   assert.ok(home.includes('href="/workbooks/"'));
 });
-test('both Netlify forms include discoverable honeypot declarations', () => {
-  for (const name of ['contact-main','contact-liam']) {
-    const form=home.match(new RegExp(`<form name="${name}"[^>]*hidden[^>]*>([\\s\\S]*?)<\\/form>`));
-    assert.ok(form, name);
-    assert.ok(form[1].includes('name="bot-field"'));
-  }
+test('only protected forms are rendered, without legacy Netlify registration', async () => {
+ const books = await readFile(new URL('../dist/workbooks/index.html', import.meta.url), 'utf8');
+ for (const html of [home,operations,liam,books]) {
+   assert.equal(html.match(/<form /g)?.length,1);
+   assert.doesNotMatch(html,/<form[^>]*netlify/);
+   assert.match(html,/name="bot-field"/);
+   assert.match(html,/class="visitor-check"/);
+ }
 });
 
 test('all carousel content is present without waiting for user interaction', () => {
@@ -62,7 +64,7 @@ test('home prioritizes responsive hero images and removes section backgrounds', 
  assert.ok(home.includes('fetchpriority="high"'));
  assert.ok(!home.includes('class="nc-section__background"'));
  assert.ok(home.includes('loading="lazy"'));
- assert.ok(home.includes('Read Liam’s story'));
+ assert.ok(home.includes('Read More'));
 });
 
 test('domain migration precedes local routing and preserves paths', async () => {
@@ -145,7 +147,7 @@ test('permission notices replace story and project cards and link to the matchin
  }
 });
 test('Operations retains two paragraphs for each of the six selections', () => {
- const panels = [...operations.matchAll(/<article [^>]*>(.*?)<\/article>/gs)];
+ const panels = [...operations.matchAll(/<div [^>]*role="tabpanel"[^>]*>(.*?)<\/div>/gs)];
  assert.equal(panels.length,6);
  for (const panel of panels) assert.equal(panel[1].match(/<p>/g).length,2);
 });
@@ -176,11 +178,11 @@ test('production builds stay indexable; preview builds opt out', async () => {
 test('Rev2 separates recruitment from profiles and keeps full service headings', () => {
  for (const html of [home,operations]) {
    const team = html.split('id="team"')[1].split('</section>')[0];
-   assert.ok(team.includes('Join our team'));
+   assert.ok(team.includes('Join Our Team'));
    assert.ok(team.includes('aria-controls="team-stage"'));
    assert.ok(!/nc-dots|nc-arrow|team-paging/.test(team));
-   assert.ok(team.includes('Read Liam’s story'));
-   assert.ok(html.includes('Explore services'));
+   assert.ok(team.includes('Read More'));
+   assert.ok(html.includes('Explore Services'));
  }
  for(const [i,label] of ['Projects','Estimating','Operations'].entries()) {
    assert.match(operations, new RegExp('id="services-tab-'+i+'"[^>]*>'+label+'</button>'));
@@ -196,9 +198,28 @@ test('workbook guide is a shared People page with three covers and its enquiry f
  assert.ok(html.includes('rel="canonical" href="https://nccg.ca/workbooks/"'));
  assert.ok(html.includes('The NCCG Workbooks'));
  assert.equal((html.match(/class="workbook-cover"/g)||[]).length,3);
- for(const term of ['The Purpose Plan: For You','Phase 1 — Observation','Phase 2 — Decisions','Better decisions begin with a better understanding.','Tell us a little about your workbook enquiry...','contact-workbooks','info@nccg.ca','/privacy/?from=workbooks']) assert.ok(html.includes(term),term);
- assert.ok(home.includes('View workbooks'));
+ for(const term of ['The Purpose Plan: For You','Phase 1 – Observation','Phase 2 — Decisions','Better decisions begin with a better understanding.','Tell us a little about your workbook enquiry...','contact-workbooks','info@nccg.ca','href="/privacy/"']) assert.ok(html.includes(term),term);
+ assert.ok(home.includes('View Workbooks'));
  assert.ok(home.includes('href="/workbooks/"'));
- assert.ok(!operations.includes('View workbooks'));
+ assert.ok(!operations.includes('View Workbooks'));
  assert.ok(!html.includes('name="topic"'));
+});
+
+test('Rev5 removes duplicate introductions and shares the enquiry template', async () => {
+ const books = await readFile(new URL('../dist/workbooks/index.html', import.meta.url),'utf8');
+ assert.doesNotMatch(books,/Understanding where we are\.|>Our Workbooks</);
+ assert.doesNotMatch(liam,/class="eyebrow">Liam Dillon|I value every conversation/);
+ for(const html of [home,operations,books,liam]){
+  assert.doesNotMatch(html,/switcher__check|switcher__title|Thank you for reaching out\.|Message Received/);
+  assert.match(html,/<button type="submit"[^>]*>Send Message<\/button>/);
+  assert.match(html,/Name\*/);
+  assert.match(html,/Email Address\*/);
+ }
+});
+
+test('Rev6 preserves the original notebook proportions and new Phase 1 copy',async()=>{
+ const html=await readFile(new URL('../dist/workbooks/index.html',import.meta.url),'utf8');
+ assert.match(html,/notebook.webp[^>]+width="1100" height="576"/);
+ for (const sentence of ['Understanding your people and organization.', 'Phase 1 is designed for business owners, managers and leaders looking to better understand their organizations.', 'Through eight structured sessions, the workbook explores leadership practices, workplace conditions, relationships and responsibilities.', 'The emphasis is on developing a clear understanding before making decisions or introducing changes.']) assert.ok(html.includes(sentence));
+ assert.ok(!html.includes('Through eight structured sessions, the workbook encourages reflection on leadership practices'));
 });

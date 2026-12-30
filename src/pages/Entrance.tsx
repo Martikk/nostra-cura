@@ -1,3 +1,4 @@
+import { ActionChevron } from "../components/SectionCarousel";
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { divisions } from "../divisions";
@@ -7,13 +8,7 @@ import "./Entrance.css";
 const peopleImage = (width: number) =>
   `https://res.cloudinary.com/dzytbkc5l/image/upload/f_auto,q_auto,w_${width}/v1766885184/liam/hero_2_m5kicm.png`;
 
-function Arrow() {
-  return (
-    <svg className="entrance__arrow" viewBox="0 0 48 24" width="48" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M2 12h43M35 3l10 9-10 9" />
-    </svg>
-  );
-}
+function Arrow() { return <span className="entrance__arrow"><ActionChevron /></span>; }
 
 /** The entrance: one firm, two equally weighted ways in. */
 export default function Entrance() {

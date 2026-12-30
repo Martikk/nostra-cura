@@ -59,7 +59,9 @@ export function divisionFromLocation(pathname: string, search = ""): DivisionKey
   if (path === "/liam" && new URLSearchParams(search).get("from") === "operations") return "operations";
   if (path === "/people" || path === "/liam" || path === "/workbooks") return "people";
   if (path === "/privacy") {
-    const from = new URLSearchParams(search).get("from");
+    const params = new URLSearchParams(search);
+    const from = params.get("from")?.replace(/^\/|\/$/g, "");
+    if (from === "liam") return params.get("stream") === "operations" ? "operations" : "people";
     return from === "workbooks" ? "people" : from === "operations" || from === "people" ? from : null;
   }
   return null;

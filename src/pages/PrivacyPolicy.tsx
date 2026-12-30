@@ -1,14 +1,16 @@
 import Footer from '../components/layout/Footer';
-import { useLocation } from 'react-router-dom';
-import { divisionFromLocation, divisions, sectionHref } from '../divisions';
+import { useClientSearch } from '../hooks/useClientSearch';
+
 import { ActionChevron } from '../components/SectionCarousel';
 import './PrivacyPolicy.css';
 
 export default function PrivacyPolicy() {
-  const { pathname, search } = useLocation();
-  // Visitors arriving from a form get an explicit way back to it.
-  const from = divisionFromLocation(pathname, search);
-  const fromWorkbooks = new URLSearchParams(search).get("from") === "workbooks";
+  const params = new URLSearchParams(useClientSearch());
+  const from = params.get("from") || "";
+  const valid = /^\/(people|operations|liam|workbooks)\/?$/.test(from);
+  const y = Number(params.get("y"));
+  const bottom = Number(params.get("bottom") ?? -1);
+  const back = valid && Number.isSafeInteger(y) && y >= 0 ? from + (from.startsWith("/liam") && params.get("stream") === "operations" ? "?from=operations" : "") + "#return-" + y + (Number.isSafeInteger(bottom) && bottom >= 0 ? "-" + bottom : "") : "/";
   return <>
     <main className="privacy-page" id="main-content">
       <article>
@@ -22,6 +24,7 @@ export default function PrivacyPolicy() {
         <p>We use your contact details and message to respond to your enquiry, discuss our services and follow up on your request. Submitting a form does not subscribe you to a marketing mailing list.</p>
         <h2>Services that process information</h2>
         <ul>
+          <li><strong>Cloudflare Turnstile</strong> checks for automated submissions when you send a form. Cloudflare processes technical information such as your IP address and browser characteristics. Our server verifies the resulting token before sending your enquiry. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy information</a>.</li>
           <li><strong>Netlify</strong> hosts the website and runs the server function that validates and processes contact requests and applies rate limits. <a href="https://www.netlify.com/privacy/">Netlify privacy information</a>.</li>
           <li><strong>Resend</strong> delivers form messages to our business email addresses. It processes message content, recipient details, your reply-to email address and delivery events. <a href="https://resend.com/legal/privacy-policy">Resend privacy information</a>.</li>
           <li><strong>Microsoft 365</strong> provides our business email service, where enquiry emails and subsequent correspondence may be stored. <a href="https://privacy.microsoft.com/privacystatement">Microsoft privacy information</a>.</li>
@@ -38,11 +41,7 @@ export default function PrivacyPolicy() {
         <h2>Your choices and privacy questions</h2>
         <p>You can choose not to submit a form. To ask about information you have provided, request access or correction, request deletion, or ask us to stop further follow-up, email <a href="mailto:info@nccg.ca">info@nccg.ca</a>. We may need to verify your identity. Some information may need to be retained for legal or business-record purposes.</p>
         <p>We may update this policy when the website or our information-handling practices change. The date above identifies the latest version.</p>
-        {fromWorkbooks
-          ? <a className="privacy-page__back nc-action nc-action--secondary" href="/workbooks/#contact-liam"><ActionChevron direction="left" /> Back to workbook enquiries</a>
-          : from
-            ? <a className="privacy-page__back nc-action nc-action--secondary" href={sectionHref(from, "contact")}><ActionChevron direction="left" /> Back to {divisions[from].name} contact form</a>
-            : <a className="privacy-page__back nc-action nc-action--secondary" href="/"><ActionChevron direction="left" /> Back to NCCG</a>}
+        <a className="privacy-page__back nc-action nc-action--secondary" href={back}><ActionChevron direction="left" /> {valid ? "Back" : "Back To NCCG"}</a>
       </article>
     </main>
     <Footer />

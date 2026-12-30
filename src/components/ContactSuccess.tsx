@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { FiCheck } from 'react-icons/fi';
 
-export default function ContactSuccess({ personal = false, onReset }: { personal?: boolean; onReset: () => void }) {
+
+export default function ContactSuccess({ onReset }: { onReset: () => void }) {
   const confirmation = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = confirmation.current;
@@ -10,10 +10,11 @@ export default function ContactSuccess({ personal = false, onReset }: { personal
   }, []);
   return (
     <div className="contact-confirmation" role="status" tabIndex={-1} ref={confirmation}>
-      <span className="contact-confirmation__icon"><FiCheck aria-hidden="true" /></span>
-      <h3>{import.meta.env.VITE_STAGING === "true" ? "Test complete — no email sent" : "Message sent"}</h3>
-      {import.meta.env.VITE_STAGING !== "true" && <p>Thank you for reaching out.<br />{personal ? 'I’ll' : 'We’ll'} get back to you as soon as possible.</p>}
-      <button type="button" className="btn" onClick={onReset}>Send another message</button>
+      <h3>Message Received</h3>
+      <p>Thank you for reaching out.</p>
+      <p>Your message has been successfully submitted. We will be in touch as soon as possible.</p>
+      {import.meta.env.VITE_STAGING === "true" && <p className="contactcard__preview">Preview only. No email was sent.</p>}
+      <button type="button" className="btn" onClick={onReset}>Send Another Message</button>
     </div>
   );
 }

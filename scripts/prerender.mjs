@@ -1,9 +1,14 @@
 import { createServer } from 'vite';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
 try {
   const { render, pageMetadata, structuredData, publicPaths, staging } = await server.ssrLoadModule('/src/entry-server.tsx');
-  const template = await readFile('dist/index.html', 'utf8');
+  let template = await readFile('dist/index.html', 'utf8');
+  if (staging && process.env.VITE_PREVIEW_ORIGIN) {
+    const preview = new URL(process.env.VITE_PREVIEW_ORIGIN);
+    if (preview.protocol !== 'https:' || !preview.hostname.endsWith('.netlify.app')) throw Error('Invalid preview host');
+    template = template.replaceAll('https://nccg.ca/images/nccg-social.png', preview.origin + '/images/nccg-social.png');
+  }
   const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
   const cloud = 'https://res.cloudinary.com/dzytbkc5l/image/upload/';
   const peopleHero = 'v1766885184/liam/hero_2_m5kicm.png';
@@ -26,6 +31,7 @@ try {
     html = html.replace('<div id="root"></div>', () => `<div id="root">${render(path)}</div>`);
     if (preloads[path]) html = html.replace('</head>', `${preloads[path]}</head>`);
     html = html.replace('</head>',  `<script type="application/ld+json" data-nccg-schema>${JSON.stringify(structuredData(path)).replaceAll('<', '\\u003c')}</script></head>`);
+    if (path === '/404') html = html.replace(/<link rel="(?:canonical|alternate)"[^>]*>/g, '').replace(/<script type="application\/ld\+json" data-nccg-schema>.*?<\/script>/s, '');
     const file = path === '/' ? 'dist/index.html' : path === '/404' ? 'dist/404.html' : `dist${path}/index.html`;
     if (path !== '/' && path !== '/404') await mkdir(`dist${path}`, { recursive: true });
     await writeFile(file, html);

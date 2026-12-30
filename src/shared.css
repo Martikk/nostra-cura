@@ -1,6 +1,7 @@
 :root {
   --paper: #f5f3ee;
   --ink: #081b29;
+  --bar-navy: #04131f;
   --accent: #e6ba43;
   --reading: "Manrope Variable", system-ui, sans-serif;
   --headline: "Source Serif 4 Variable", Georgia, serif;
@@ -62,7 +63,7 @@ body .liam .reveal {opacity:1;transform:none;animation:none}
  .cover h1 {font-size:clamp(32px,9.5vw,50px)}
 }
 /* Keep navigation and form contrast independent of the surface underneath. */
-body header.nav {background:var(--ink);backdrop-filter:none}
+
 #contact-liam .contactcard :is(p,label,a,.contactcard__icon,.contactcard__welcome strong,.contactcard__privacy,.contactcard__info h3) {color:var(--ink)}
 #contact-liam .contactcard :is(.contactcard__icon,.contactcard__form,.contactcard__email-row) {border-color:#ab9564}
 #contact-liam .contactcard__form :is(input,textarea)::placeholder {color:#455461;opacity:1}
@@ -110,9 +111,9 @@ body .cover-actions .nc-action:nth-child(2):hover {color:var(--accent);text-deco
   content:"";position:absolute;inset:5px auto 5px -2px;width:4px;background:var(--accent);
 }
 /* Reserve the tallest panel on wide screens to keep the selector still. */
-.selection article {min-width:0;grid-area:1/2}
-#services article {grid-area:1/1}
-.selection article[aria-hidden=true] {visibility:hidden;pointer-events:none}
+.selection [role="tabpanel"] {min-width:0;grid-area:1/2}
+#services [role="tabpanel"] {grid-area:1/1}
+.selection [role="tabpanel"][aria-hidden=true] {visibility:hidden;pointer-events:none}
 .selection h3 {font:600 clamp(29px,2.7vw,42px)/1.15 var(--headline);margin:0;letter-spacing:-.015em}
 .selection p {font:450 clamp(16px,1.22vw,19px)/1.6 var(--reading);margin:16px 0 0;max-width:68ch}
 .selection .tile-lead {font-size:clamp(18px,1.42vw,22px);font-weight:650;line-height:1.4;margin-top:12px}
@@ -126,7 +127,7 @@ body .cover-actions .nc-action:nth-child(2):hover {color:var(--accent);text-deco
   #services .selection button:hover {color:#755705}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .selection:has(button:focus:not(:focus-visible)) article[aria-hidden=false] {animation:selection-in 160ms ease-out}
+  .selection:has(button:focus:not(:focus-visible)) [role="tabpanel"][aria-hidden=false] {animation:selection-in 160ms ease-out}
 }
 @keyframes selection-in {from {opacity:.55} to {opacity:1}}
 @media(min-width:901px) and (max-height:820px) {
@@ -143,8 +144,8 @@ body .cover-actions .nc-action:nth-child(2):hover {color:var(--accent);text-deco
   .selection,#services .selection {grid-template-columns:1fr;gap:28px;margin-top:32px;max-width:660px}
   #services [role=tablist] {grid-area:auto}
   .selection button {padding-block:11px;scroll-margin-top:calc(var(--nav-h) + 10px)}
-  .selection article[aria-hidden=true] {display:none}
-  .selection article,#services article {grid-area:auto;scroll-margin-top:calc(var(--nav-h) + 12px)}
+  .selection [role="tabpanel"][aria-hidden=true] {display:none}
+  .selection [role="tabpanel"],#services [role="tabpanel"] {grid-area:auto;scroll-margin-top:calc(var(--nav-h) + 12px)}
   .cover-actions {gap:12px 22px}
 }
 
@@ -208,10 +209,25 @@ body .nav .switcher__btn:hover {color:var(--accent)}
 body .nav .switcher__btn:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 body .nav .switcher__chevron {color:var(--accent)}
 /* Subtle contextual linework only on the two requested section types. */
-.division-home--people #about {background:radial-gradient(ellipse at 100% 10%,transparent 48%,rgba(230,186,67,.055) 48.2%,transparent 48.5%),radial-gradient(ellipse at 100% 10%,transparent 66%,rgba(230,186,67,.05) 66.2%,transparent 66.5%),var(--ink);}
-.division-home--people #stories {background:radial-gradient(ellipse at 0 100%,transparent 40%,rgba(8,27,41,.055) 40.2%,transparent 40.5%),radial-gradient(ellipse at 0 100%,transparent 60%,rgba(8,27,41,.04) 60.2%,transparent 60.5%),var(--paper);}
-.division-home--operations #about {background:linear-gradient(135deg,transparent 72%,rgba(230,186,67,.055) 72.1%,transparent 72.25%),linear-gradient(90deg,transparent 87%,rgba(230,186,67,.045) 87.1%,transparent 87.25%),var(--ink);}
-.division-home--operations #work {background:linear-gradient(135deg,transparent 72%,rgba(8,27,41,.055) 72.1%,transparent 72.25%),linear-gradient(90deg,transparent 87%,rgba(8,27,41,.05) 87.1%,transparent 87.25%),var(--paper);}
+.division-home--people #about {background:radial-gradient(ellipse at 96% 86%,transparent 34%,rgba(230,186,67,.04) 34.15%,transparent 34.35%),radial-gradient(ellipse at 100% 10%,transparent 48%,rgba(230,186,67,.055) 48.2%,transparent 48.5%),radial-gradient(ellipse at 100% 10%,transparent 66%,rgba(230,186,67,.05) 66.2%,transparent 66.5%),var(--ink);}
+.division-home--people #stories {background:radial-gradient(ellipse at 96% 86%,transparent 34%,rgba(8,27,41,.04) 34.15%,transparent 34.35%),radial-gradient(ellipse at 0 100%,transparent 40%,rgba(8,27,41,.055) 40.2%,transparent 40.5%),radial-gradient(ellipse at 0 100%,transparent 60%,rgba(8,27,41,.04) 60.2%,transparent 60.5%),var(--paper);}
+/* Architectural lines with fixed stroke widths on narrow and wide screens. */
+.division-home--operations #about {
+  --rule:rgb(230 186 67 / 8%);
+  background:
+    linear-gradient(135deg,transparent calc(70% - 1.5px),var(--rule) 70%,transparent calc(70% + 1.5px)),
+    linear-gradient(135deg,transparent calc(77% - 1.5px),var(--rule) 77%,transparent calc(77% + 1.5px)),
+    linear-gradient(90deg,transparent 86%,var(--rule) 86% calc(86% + 1px),transparent calc(86% + 1px)),
+    linear-gradient(0deg,transparent 19%,var(--rule) 19% calc(19% + 1px),transparent calc(19% + 1px)),var(--ink);
+}
+.division-home--operations #work {
+  --rule:rgb(8 27 41 / 7%);
+  background:
+    linear-gradient(55deg,transparent calc(31% - 1.5px),var(--rule) 31%,transparent calc(31% + 1.5px)),
+    linear-gradient(125deg,transparent calc(20% - 1.5px),var(--rule) 20%,transparent calc(20% + 1.5px)),
+    linear-gradient(90deg,transparent 12%,var(--rule) 12% calc(12% + 1px),transparent calc(12% + 1px)),
+    linear-gradient(0deg,transparent 78%,var(--rule) 78% calc(78% + 1px),transparent calc(78% + 1px)),var(--paper);
+}
 body .nc-action.nc-action--secondary,body .nc-action.nc-action--secondary:visited,
 body #home .cover-actions .nc-action:nth-child(2),body #team button.nc-action--secondary {
  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;
@@ -256,7 +272,7 @@ body .liam:not(.workbooks) .liam__hero {min-height:0;padding:clamp(32px,5vw,70px
 body .liam .liam__badges {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:min(970px,100%);margin:35px auto 0}
 body .liam .liam__badges .badge {border:0;border-radius:0;box-shadow:none;background:transparent;transform:none;padding:10px 16px;white-space:normal;display:block;font:700 16px/1.4 var(--reading);color:var(--ink) !important;}
 body .liam .liam__badges .badge + .badge {border-left:1px solid rgba(8,27,41,.22)}
-body .liam .liam__badges .badge em {display:block;font:450 14px/1.5 var(--reading);margin-top:5px;color:#52616a;}
+body .liam .liam__badges .badge em {display:block;font:450 14px/1.5 var(--reading);margin-top:5px;color:#52616a;opacity:1;}
 body .liam .liam__intro {padding-block:clamp(24px,4vw,48px)}
 body .liam .liam__chapters {padding-block:clamp(30px,5vw,65px)}
 body .liam .liam__contact {min-height:0;padding-block:clamp(42px,6vw,90px);}
@@ -271,4 +287,62 @@ body #contact-liam .contactcard__privacy {color:var(--ink)}
  body .liam .liam__badges {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
  body .liam .liam__badges .badge:nth-child(3) {border-left:0}
  body .liam .liam__badges .badge {padding:8px}
+}
+
+#team > .team-toggle {align-self:center;justify-self:center;margin:clamp(28px,5vh,64px) auto 0}
+body .footer__inner {height:var(--nav-h);min-height:0;padding-block:0}
+body .footer .social {color:var(--paper);font-size:18px;grid-column:auto;justify-self:end}
+@media(max-width:760px){
+ body .footer__inner {grid-template-columns:1fr auto 1fr;gap:6px;padding-inline:10px}
+ body .brand--footer .brand__nccg {width:min(27vw,132px);height:auto}
+ body .footer .social {gap:clamp(7px,2vw,14px);font-size:16px}
+ body .footer__legal a {padding:2px;font-size:13px;white-space:nowrap}
+}
+@media(prefers-reduced-motion:no-preference){
+ body :is(.nav,.footer) .brand img {transition:transform 180ms ease}
+ body :is(.nav,.footer) .brand:is(:hover,:focus-visible) img {transform:translateY(-2px)}
+}
+body .footer {border-top:0}
+.visitor-check {grid-column:1/-1;max-width:100%} .visitor-check:empty {display:none}
+
+/* Revision 5: shared navigation, introductions and enquiry states */
+body header.nav, body header.nav:hover, body header.nav:focus-within, body .footer {
+  background:var(--bar-navy);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  height:var(--nav-h);border:0;transition:none;
+}
+body .nav .switcher__menu {min-width:0;width:max-content;padding:5px;background:var(--ink);border-radius:9px;box-shadow:0 6px 16px #00122320}
+body :is(.nav,.nav__sheet) :is(.switcher__item,.nav__service) {font:600 17px/1.35 var(--reading);background:transparent;min-height:44px;transition:color .16s ease}
+body :is(.nav,.nav__sheet) :is(.switcher__item,.nav__service):is(.is-current,:hover,:focus-visible){color:var(--accent);background:transparent}
+body .entrance__arrow {display:grid;place-items:center;width:clamp(26px,2.3vw,38px)}
+body .entrance__arrow svg {width:100%;height:auto;color:inherit}
+body .liam .liam__welcome {padding:var(--nav-h) 0 0}
+body .liam .welcome__inner {
+ display:grid;align-items:center;grid-template-columns:4fr 5fr;gap:clamp(32px,5vw,72px);
+ width:min(1100px,calc(100% - 64px));max-width:none;margin:auto;box-sizing:border-box;
+ min-height:calc(100svh - var(--nav-h));padding:clamp(28px,5svh,60px) 0;
+}
+body .liam .welcome__photo {
+ width:min(100%,38svh,390px);max-width:none;aspect-ratio:2/3;height:auto;object-fit:cover;
+ justify-self:center;border-radius:12px;overflow:hidden;margin:0;
+}
+body .liam .welcome__photo img {width:100%;height:100%;max-height:none;object-fit:cover}
+body .liam .welcome__lead:last-child {margin-bottom:0}
+body .workbooks__collection {padding-top:clamp(36px,5vw,70px)}
+body :is(#contact,#contact-liam) .contact-confirmation h3 {font:600 clamp(28px,3vw,36px)/1.2 var(--headline)}
+body :is(#contact,#contact-liam) .contact-confirmation p {font:450 17px/1.55 var(--reading)}
+body #contact-liam .contact-confirmation :is(h3,p){color:var(--ink)}
+body .contactcard .submission-error {grid-column:1/-1;margin:0;font:600 15px/1.5 var(--reading);border-left:3px solid var(--accent);padding-left:12px}
+@media(max-width:850px) {
+ body .liam .welcome__inner {grid-template-columns:1fr;min-height:0;width:min(580px,calc(100% - 40px));gap:28px;padding:32px 0}
+ body .liam .welcome__photo {width:min(70vw,260px)}
+}
+body :is(#contact,#contact-liam) .contactcard__info h2 {font:600 clamp(30px,3vw,38px)/1.15 var(--headline);letter-spacing:-.018em;margin:8px 0 20px;max-width:none}
+body :is(#contact,#contact-liam) .contactcard__info > p {font:450 16px/1.6 var(--reading);margin:0}
+body :is(#contact,#contact-liam) .contactcard__email-row h3 {font:650 17px/1.35 var(--reading);margin:0 0 6px}
+body :is(#contact,#contact-liam) .contactcard__email {font:500 16px/1.4 var(--reading)}
+body :is(#contact,#contact-liam) .contactcard__form .contactcard__privacy {margin:0;font:500 14px/1.5 var(--reading)}
+body :is(#contact,#contact-liam) .contactcard__form label {font-weight:600}
+body .liam #contact-liam.liam__contact {padding-inline:5vw}
+@media(min-width:851px){
+ body .liam .welcome__inner {grid-template-columns:min(38svh,390px,36%) minmax(0,580px);justify-content:center}
 }

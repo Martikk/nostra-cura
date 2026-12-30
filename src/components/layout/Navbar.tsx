@@ -1,3 +1,4 @@
+import { useClientSearch } from "../../hooks/useClientSearch";
 import { scrollToSection } from "../../hooks/useHashScroll";
 import React, { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -6,14 +7,12 @@ import type { DivisionKey } from "../../divisions";
 import { withViewTransition } from "../../lib/transition";
 import "./Navbar.css";
 
-function Check() {
-  return <svg className="switcher__check" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>;
-}
+
 
 export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
-  const current = divisionFromLocation(location.pathname, location.search);
+  const current = divisionFromLocation(location.pathname, useClientSearch());
   // Shared pages without a known division (404, bare privacy link) fall back to People links.
   const division = divisions[current ?? "people"];
   const isHome = isDivisionHome(location.pathname, division.key);
@@ -145,7 +144,6 @@ export default function Navbar() {
       onClick={(e) => switchTo(item.key, e)}
     >
       <span>{item.name}</span>
-      {item.key === current && <Check />}
     </Link>
   ));
 
@@ -168,12 +166,11 @@ export default function Navbar() {
             aria-controls={switchId}
             onClick={() => setSwitching((v) => !v)}
           >
-            <span className="switcher__label">{current ? division.name : "Choose a service"}</span>
+            <span className="switcher__label">{current ? division.name : "Choose A Service"}</span>
             <svg className="switcher__chevron" viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m1 1.5 5 5 5-5" /></svg>
           </button>
           <div id={switchId} className={"switcher__menu" + (switching ? " is-open" : "")} inert={!switching}>
-            <p className="switcher__title" id={switchId + "-title"}>NCCG services</p>
-            <nav aria-labelledby={switchId + "-title"}>{divisionLinks("switcher__item")}</nav>
+            <nav aria-label="Consulting streams">{divisionLinks("switcher__item")}</nav>
           </div>
         </div>
 
@@ -214,7 +211,7 @@ export default function Navbar() {
         aria-modal="true"
         aria-label="Mobile navigation"
       >
-        <nav className="nav__services" aria-label="NCCG services">{divisionLinks("nav__service")}</nav>
+        <nav className="nav__services" aria-label="Consulting streams">{divisionLinks("nav__service")}</nav>
         {sectionLinks("nav__links--mobile")}
       </div>
     </>

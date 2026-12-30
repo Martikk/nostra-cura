@@ -6,7 +6,7 @@ const members = [{
   name: "Liam Dillon",
   role: "Founder & Consultant",
   image: "https://res.cloudinary.com/dzytbkc5l/image/upload/f_auto,q_auto,w_440/liam/68ee59cb1509a05d8708757d_main_Liam_ewlmpq.jpg",
-  label: "Read Liam’s story",
+  label: "Read More",
   href: (division: DivisionKey) => divisions[division].profile,
 }];
 
@@ -32,16 +32,15 @@ export default function Team({ division }: { division: DivisionKey }) {
             <p>{member.role}</p>
             <div className="team-actions">
               <CardAction action={{ label: member.label, href: member.href(division) }} />
-              <button type="button" className="nc-action nc-action--secondary team-toggle" aria-controls="team-stage" aria-expanded={joining} onClick={() => setJoining(true)}>Join our team <ActionChevron /></button>
             </div>
           </div>
         </div>
         <div className="team-invite" aria-hidden={!joining} inert={!joining}>
-          <h3>Join our team</h3>
+          <h3>Join Our Team</h3>
           <p>{recruitment[division]}</p>
           <div className="team-actions team-actions--center">
-            <CardAction action={{ label: "Contact us", href: sectionHref(division, "contact") }} />
-            <button type="button" className="nc-action nc-action--secondary team-toggle" aria-controls="team-stage" aria-expanded={joining} onClick={() => setJoining(false)}><ActionChevron direction="left" /> Back to our team</button>
+            <CardAction action={{ label: "Contact Us", href: sectionHref(division, "contact") }} />
+            <button type="button" className="nc-action nc-action--secondary team-toggle" aria-controls="team-stage" aria-expanded={joining} onClick={() => setJoining(false)}><ActionChevron direction="left" /> Back To Our Team</button>
           </div>
         </div>
       </div>
@@ -51,6 +50,7 @@ export default function Team({ division }: { division: DivisionKey }) {
           <button aria-label="Next team member" onClick={() => move(1)}>→</button>
         </div>
       )}
+      {!joining && (<button type="button" className="nc-action nc-action--secondary team-toggle" aria-controls="team-stage" aria-expanded={joining} onClick={() => setJoining(true)}>Join Our Team <ActionChevron /></button>)}
     </section>
   );
 }

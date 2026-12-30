@@ -39,7 +39,7 @@ export function OpsHero() {
         <div className="o-hero__actions">
           <ContactLink className="o-btn" intent={{ topic: "consultation" }}>Request a consultation</ContactLink>
           <Link className="o-textlink" to="/operations/#services" onClick={() => scrollToSection("services")}>
-            Explore services
+            Explore Services
             <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13l5-4.5" /></svg>
           </Link>
         </div>

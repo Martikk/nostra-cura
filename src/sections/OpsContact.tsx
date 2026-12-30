@@ -1,3 +1,4 @@
+import PrivacyLink from '../components/PrivacyLink';
 import { useEffect, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
@@ -257,6 +258,7 @@ export default function OpsContact() {
 
             {failure && <p className="oc-alert" role="alert">{failure}</p>}
 
+            <div className="visitor-check" role="status" aria-live="polite" />
             <button type="submit" className="oc-submit" disabled={isSubmitting}>
               <span>{received ? "Request received" : isSubmitting ? "Sending your request…" : text.button}</span>
               {received
@@ -264,7 +266,7 @@ export default function OpsContact() {
                 : isSubmitting ? <span className="oc-spinner" aria-hidden="true" /> : <Arrow />}
             </button>
 
-            <p className="oc-note">We use your details only to reply to your enquiry. <a href="/privacy/?from=operations">Privacy Policy</a></p>
+            <p className="oc-note">We use your details only to reply to your enquiry. <PrivacyLink /></p>
             {staging && <p className="oc-note">Preview site: this form is in test mode and does not send email.</p>}
           </form>
         )}

@@ -4,26 +4,26 @@
 .workbooks h1 {font-size:clamp(36px,4.4vw,58px)}
 .workbooks p {margin:16px 0 0;}
 .workbooks .wb-lead {font:650 clamp(18px,1.65vw,21px)/1.45 var(--reading);color:#755705 !important;margin:16px 0 22px;}
-.workbooks__intro {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,84px);align-items:center;padding-block:clamp(40px,6vw,84px);}
-.workbooks__intro-photo {width:100%;max-width:420px;aspect-ratio:2/3;height:auto;object-fit:cover;object-position:50% center;justify-self:center;border-radius:12px;}
-.workbooks__approach {padding-block:clamp(42px,6vw,84px);text-align:center;}
-.workbooks .wb-statement {font:600 clamp(26px,3vw,39px)/1.25 var(--headline);margin:20px auto 30px;}
-.wb-statement span {color:#755705;}
-.wb-reading {max-width:760px;margin:auto;text-align:left;}
+.workbooks__intro {min-height:calc(100svh - var(--nav-h));padding-block:clamp(28px,5svh,60px);}
+/* The copy sets the desktop row height. Keep the portrait centred as text reflows. */
+.workbooks__intro {align-content:center;}
+.workbooks__photo-frame {display:grid;place-items:center;align-self:stretch;container-type:size;}
+.workbooks__intro-photo {display:block;width:min(100%,365px,70cqh);height:min(100cqh,160cqw,584px);object-fit:cover;object-position:center;border-radius:12px;}
 .workbooks__collection {padding-block:clamp(32px,5vw,70px);}
-.workbooks__collection > h2 {text-align:center;margin-bottom:clamp(36px,6vw,74px);}
-.workbook-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(32px,7vw,92px);margin-bottom:clamp(70px,10vw,126px);}
+.workbooks__collection > .collection-title {text-align:center;margin-bottom:clamp(36px,6vw,74px);}
+.workbooks__intro,.workbook-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(32px,7vw,92px);}
+.workbook-row {margin-bottom:clamp(70px,10vw,126px);}
 .workbook-row:last-child {margin-bottom:0;}
 .workbook-row--reverse {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);}
 .workbook-row--reverse .workbook-cover {grid-column:2;grid-row:1;}
 .workbook-row--reverse .workbook-row__copy {grid-column:1;grid-row:1;}
-.workbook-row h3 {font-size:clamp(28px,3vw,40px);}
+.workbook-row h2 {font-size:clamp(28px,3vw,40px);}
 .workbooks .workbook-row__phase {font:600 19px/1.4 var(--reading);margin:10px 0 0;}
 /* Original US Letter proportions, alignment, typographic design and supplied eagle/key art.
    The line and artwork are masked with the shared exact brand colour. */
 .workbook-cover {background:var(--ink);color:white;aspect-ratio:8.5/11;width:min(100%,365px);justify-self:center;position:relative;container-type:inline-size;overflow:hidden;}
 .workbook-cover__details {position:absolute;inset:0;background:var(--accent);mask:url("/images/workbooks/cover-details.png") center/100% 100% no-repeat;}
-.workbook-cover__type {position:absolute;left:12%;right:5%;top:25%;font-family:Arial,Helvetica,sans-serif;line-height:1;color:white;}
+.workbook-cover__type {background:var(--ink);position:absolute;left:12%;right:5%;top:25%;font-family:Arial,Helvetica,sans-serif;line-height:1;color:white;}
 .workbook-cover__type span {display:block;}
 .workbook-cover__the {font-size:7.7cqw;font-weight:700;line-height:1.1;margin-bottom:2.4cqw;}
 .workbook-cover__name {font-size:13.56cqw;font-weight:700;line-height:.97;letter-spacing:-.035em;}
@@ -33,12 +33,12 @@
 .workbooks__closing blockquote {font:600 clamp(28px,3.7vw,48px)/1.22 var(--headline);max-width:740px;margin:auto;text-wrap:balance;}
 body .workbooks #contact-liam {min-height:0;padding:clamp(42px,6vw,90px) 24px;box-sizing:border-box;}
 .workbooks .contactcard__info h2 {max-width:none;}
-.workbooks #contact-liam .contactcard__thankyou {font-weight:650;color:var(--ink);}
-.workbooks #contact-liam .contactcard__form label {font-weight:600;}
 @media(max-width:760px) {
  .wb-container {width:calc(100% - 36px);}
  .workbooks__intro,.workbook-row,.workbook-row--reverse {grid-template-columns:1fr;gap:28px;}
  .workbook-row--reverse .workbook-cover,.workbook-row--reverse .workbook-row__copy {grid-column:auto;grid-row:auto;}
- .workbooks__intro-photo {width:min(100%,340px);aspect-ratio:3/4;}
+ .workbooks__photo-frame {container-type:normal;}
+ .workbooks__intro-photo {width:min(100%,300px);height:auto;aspect-ratio:2/3;}
+ .workbooks__intro {min-height:0;padding-block:32px;}
  .workbook-cover {width:min(100%,300px);}
 }

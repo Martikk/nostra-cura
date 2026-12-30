@@ -6,12 +6,24 @@ export default function Seo() {
   useEffect(() => {
     const meta = pageMetadata(pathname);
     document.title = meta.title;
+    if (meta.title === 'Page Not Found | NCCG') {
+      document.querySelectorAll('script[data-nccg-schema],link[rel="canonical"],link[hreflang]').forEach(tag => tag.remove());
+    } else {
     let schema = document.querySelector<HTMLScriptElement>('script[data-nccg-schema]');
     if (!schema) {
       schema = document.createElement('script'); schema.type = 'application/ld+json';
       schema.dataset.nccgSchema = ''; document.head.appendChild(schema);
     }
     schema.textContent = JSON.stringify(structuredData(pathname));
+    for (const rel of ['canonical','alternate']) {
+      if (!document.querySelector('link[rel="' + rel + '"]')) {
+        const link = document.createElement('link');
+        link.rel = rel;
+        if (rel === 'alternate') link.hreflang = 'en-CA';
+        document.head.appendChild(link);
+      }
+    }
+    }
     const set = (selector: string, content: string) => document.querySelector(selector)?.setAttribute("content", content);
     set('meta[name="description"]', meta.description);
     set('meta[name="robots"]', meta.robots);

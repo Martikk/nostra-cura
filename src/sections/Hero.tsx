@@ -5,8 +5,8 @@ import "@fontsource-variable/manrope";
 
 export default function Hero({ division }: { division: DivisionKey }) {
   const people = division === "people";
-  const services = { label: "Explore services", href: sectionHref(division, "services") };
-  const contact = { label: people ? "Contact us" : "Request a consultation", href: sectionHref(division, "contact") };
+  const services = { label: "Explore Services", href: sectionHref(division, "services") };
+  const contact = { label: "Contact Us", href: sectionHref(division, "contact") };
   return (
     <section id="home" className={"cover cover--" + division}>
       <div>

@@ -46,13 +46,13 @@ export default function Tiles({ division, kind }: { division: DivisionKey; kind:
           ))}
         </div>
         {items.map((item, i) => (
-          <article key={item.title} id={kind + "-panel-" + i} role="tabpanel"
+          <div key={item.title} id={kind + "-panel-" + i} role="tabpanel"
             aria-labelledby={kind + "-tab-" + i} aria-hidden={i !== active} inert={i !== active} tabIndex={i === active ? 0 : -1}>
             <h3>{item.title}</h3>
             <p className="tile-lead">{item.lead}</p>
             {item.text?.split("\n\n").map(text => <p key={text}>{text}</p>)}
             {item.action && <CardAction action={item.action} />}
-          </article>
+          </div>
         ))}
       </div>
     </section>

@@ -35,7 +35,7 @@ export default function NotFound() {
         </p>
 
         <div className="nf__actions">
-          <a className="btn btn--primary" href="/">Go home</a>
+          <a className="btn btn--primary" href="/">Go Home</a>
           <a className="btn btn--ghost" href="/people/#contact">Contact Us</a>
         </div>
 
